@@ -1,0 +1,23 @@
+name = "triple_or_subtract_one_and_flip"
+version = "0.1.0"
+defaultTargets = ["TripleOrFlip", "TripleOrFlip.PaperDraft3", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "TripleOrFlip"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

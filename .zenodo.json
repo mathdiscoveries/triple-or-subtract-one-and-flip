@@ -1,0 +1,31 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Structural Bounds and Evidence for the Triple-or-Subtract-One-and-Flip Map (Lean 4 Formalization)",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering all 5/5 proved main results (100%) and all 5/5 proved abstract claims (100%) with zero external certificates (152 compared theorems in Challenge.lean / Solution.lean; 208/208 audited public declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only): flip height descent H(B(x)) <= H(x) - 1, canonical continued-fraction shift, finite return to (0, 1], and golden-ratio uniqueness on R_{>1}; Fibonacci projective matrix identities, |tr| <= |det| + 1, non-existence of rational 1-circuits B^n A^m, and the two-alternating-runs lower bound; complete global convergence and sharp height bound 2H(x) - 2 (x != 1, attained at 249/499) for T_2; in-degree asymmetry (2 on (0, 3], 1 on (3, infty)) and non-conjugacy to Javaheri's 2-to-1 maps theta and phi_{a,b}; and pure-kernel 6-state DFA cycle exclusion for all 1 <= L <= 20, height-ball totient count, repelling real 2-cycle x* = (1 + sqrt(13))/6, sibling 5-cycle, Conjecture 6 equivalence, worked orbits including 1189/1549, sharp-edge T_3 records, T_4 40-cycles and 34-digit climber 82/457, and the mut2 26-cycle mutation control. Conjecture 6 (global convergence of T to 1) remains open. Generated and checked by AI research systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "Collatz-like maps",
+    "piecewise Mobius maps",
+    "rational dynamics",
+    "continued fractions",
+    "cycle equations"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/triple-or-subtract-one-and-flip",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI research systems."
+}
