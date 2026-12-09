@@ -271,35 +271,14 @@ theorem fiveCycle_nodup : fiveCycle.Nodup := sorry
 
 theorem fiveCycle_step_mem {x : ℚ} (hx : x ∈ fiveCycle) : T x ∈ fiveCycle := sorry
 
-theorem sqrt13_gt_three : (3 : ℝ) < Real.sqrt 13 := sorry
-
-theorem sqrt13_lt_four : Real.sqrt 13 < 4 := sorry
-
-theorem xStar_pos : 0 < xStar := sorry
-
-theorem xStar_lt_one : xStar < 1 := sorry
-
-theorem three_mul_xStar_gt_one : 1 < 3 * xStar := sorry
-
-theorem xStar_quadratic : 3 * xStar ^ 2 - xStar - 1 = 0 := sorry
-
-theorem B_real_A_real_xStar : B_real (A_real xStar) = xStar := sorry
-
 theorem T_real_xStar : T_real xStar = 3 * xStar := sorry
 
 theorem T_real_three_xStar : T_real (3 * xStar) = xStar := sorry
 
 theorem T_real_two_cycle_xStar : T_real^[2] xStar = xStar := sorry
 
-theorem xStar_multiplier_eq :
-    -(3 : ℝ) * xStar ^ 2 = -(7 + Real.sqrt 13) / 6 := sorry
-
-theorem xStar_multiplier_lt_neg_one : -(7 + Real.sqrt 13) / 6 < -1 := sorry
-
 theorem hasDerivAt_BA_xStar :
     HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar := sorry
-
-theorem inv_xStar_eq : 1 / xStar = (Real.sqrt 13 - 1) / 2 := sorry
 
 theorem matBA_eigenvector_xStar :
     Matrix.mulVec !![(0 : ℝ), 1; 3, -1] ![xStar, 1] = (1 / xStar) • ![xStar, 1] := sorry
@@ -345,18 +324,6 @@ theorem flip_finite_return {x : ℚ} (hx : 1 < x) :
 
 theorem no_rational_infinite_flip_orbit {x : ℚ} (hx : 1 < x) :
     ¬ (∀ n : ℕ, 1 < B^[n] x) := sorry
-
-theorem sqrt5_gt_two : (2 : ℝ) < Real.sqrt 5 := sorry
-
-theorem sqrt5_lt_three : Real.sqrt 5 < 3 := sorry
-
-theorem phi_gt_one : 1 < phi := sorry
-
-theorem phi_lt_two : phi < 2 := sorry
-
-theorem phi_sq : phi ^ 2 = phi + 1 := sorry
-
-theorem B_real_phi : B_real phi = phi := sorry
 
 theorem B_real_iterate_phi (n : ℕ) : B_real^[n] phi = phi := sorry
 

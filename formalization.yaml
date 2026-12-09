@@ -27,15 +27,43 @@ sources:
     note: >-
       Companion version 3 preprint. Covers all 5/5 proved main results and all 5/5 proved
       abstract claims unconditionally in pure-kernel Lean 4 with zero external certificates
-      (152 compared theorems in this repository; 208/208 audited public declarations in the
+      (136 compared theorems in this repository; 208/208 audited public declarations in the
       companion verification archive). Conjecture 6 (global convergence of every positive
       rational to 1 under T) remains explicitly open. Generated and checked by AI research
       systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed
       the proof.
+  - title: "A Collatz-type conjecture on the set of rational numbers"
+    authors:
+      - "Mohammad Javaheri"
+    id: "https://arxiv.org/abs/1010.3692"
+    type: paper
+    location: "https://doi.org/10.1016/j.jnt.2012.05.005"
+    relationship: background
+    author_endorsement: n/a
+    note: "Javaheri (2012), J. Number Theory 132(11), 2582-2594 (DOI 10.1016/j.jnt.2012.05.005; arXiv:1010.3692), introduces threshold-switched rational Collatz-type maps phi_{a,b}; Proposition 4 proves T is not bijectively conjugate to any phi_{a,b}."
+  - title: "Optimal bounds for the length of rational Collatz cycles"
+    authors:
+      - "Lorenz Halbeisen"
+      - "Norbert Hungerbühler"
+    id: "https://doi.org/10.4064/aa-78-3-227-239"
+    type: paper
+    location: "https://doi.org/10.4064/aa-78-3-227-239"
+    relationship: background
+    author_endorsement: n/a
+    note: "Halbeisen and Hungerbühler (1997), Acta Arith. 78(3), 227-239 (DOI 10.4064/aa-78-3-227-239; abstract read via CORE), study rational Collatz cycle arithmetic contrasted with piecewise Möbius maps on Q_{>0}."
+  - title: "The 3x+1 problem: An annotated bibliography (1963-1999) and II (2000-2009)"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "https://arxiv.org/abs/math/0309224"
+    type: paper
+    location: "https://arxiv.org/abs/math/0608208"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lagarias annotated 3x+1 bibliographies (arXiv:math/0309224 and arXiv:math/0608208) searched for prior occurrences of T."
 
 status:
   scope: >-
-    All 152 compared theorems in comparator.json (and all TripleOrFlip modules in this
+    All 136 compared theorems in comparator.json (and all TripleOrFlip modules in this
     repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero
     native_decide, and only standard axioms [propext, Classical.choice, Quot.sound]; all 208/208
     public declarations of the companion manuscript snapshot are axiom-audited in the
@@ -71,7 +99,7 @@ review:
     All 5/5 Lean-proved main results passed an independent blind read-only cross-family OpenAI
     statement-fidelity audit (against the Google formalizer) covering every theorem, proposition,
     abstract claim, and the full 208-declaration axiom transcript, plus Palomar Comparator
-    verification across all 152 compared theorems. No human mathematician has yet refereed the
+    verification across all 136 compared theorems. No human mathematician has yet refereed the
     proof.
 
 alignment:
@@ -225,34 +253,6 @@ alignment:
       lean: "TripleOrFlipChallenge.fiveCycle_step_mem"
       module: "Solution"
       status: proved
-    - source: "sqrt13_gt_three"
-      lean: "TripleOrFlipChallenge.sqrt13_gt_three"
-      module: "Solution"
-      status: proved
-    - source: "sqrt13_lt_four"
-      lean: "TripleOrFlipChallenge.sqrt13_lt_four"
-      module: "Solution"
-      status: proved
-    - source: "xStar_pos"
-      lean: "TripleOrFlipChallenge.xStar_pos"
-      module: "Solution"
-      status: proved
-    - source: "xStar_lt_one"
-      lean: "TripleOrFlipChallenge.xStar_lt_one"
-      module: "Solution"
-      status: proved
-    - source: "three_mul_xStar_gt_one"
-      lean: "TripleOrFlipChallenge.three_mul_xStar_gt_one"
-      module: "Solution"
-      status: proved
-    - source: "xStar_quadratic"
-      lean: "TripleOrFlipChallenge.xStar_quadratic"
-      module: "Solution"
-      status: proved
-    - source: "B_real_A_real_xStar"
-      lean: "TripleOrFlipChallenge.B_real_A_real_xStar"
-      module: "Solution"
-      status: proved
     - source: "T_real_xStar"
       lean: "TripleOrFlipChallenge.T_real_xStar"
       module: "Solution"
@@ -265,20 +265,8 @@ alignment:
       lean: "TripleOrFlipChallenge.T_real_two_cycle_xStar"
       module: "Solution"
       status: proved
-    - source: "xStar_multiplier_eq"
-      lean: "TripleOrFlipChallenge.xStar_multiplier_eq"
-      module: "Solution"
-      status: proved
-    - source: "xStar_multiplier_lt_neg_one"
-      lean: "TripleOrFlipChallenge.xStar_multiplier_lt_neg_one"
-      module: "Solution"
-      status: proved
     - source: "hasDerivAt_BA_xStar"
       lean: "TripleOrFlipChallenge.hasDerivAt_BA_xStar"
-      module: "Solution"
-      status: proved
-    - source: "inv_xStar_eq"
-      lean: "TripleOrFlipChallenge.inv_xStar_eq"
       module: "Solution"
       status: proved
     - source: "matBA_eigenvector_xStar"
@@ -327,30 +315,6 @@ alignment:
       status: proved
     - source: "no_rational_infinite_flip_orbit"
       lean: "TripleOrFlipChallenge.no_rational_infinite_flip_orbit"
-      module: "Solution"
-      status: proved
-    - source: "sqrt5_gt_two"
-      lean: "TripleOrFlipChallenge.sqrt5_gt_two"
-      module: "Solution"
-      status: proved
-    - source: "sqrt5_lt_three"
-      lean: "TripleOrFlipChallenge.sqrt5_lt_three"
-      module: "Solution"
-      status: proved
-    - source: "phi_gt_one"
-      lean: "TripleOrFlipChallenge.phi_gt_one"
-      module: "Solution"
-      status: proved
-    - source: "phi_lt_two"
-      lean: "TripleOrFlipChallenge.phi_lt_two"
-      module: "Solution"
-      status: proved
-    - source: "phi_sq"
-      lean: "TripleOrFlipChallenge.phi_sq"
-      module: "Solution"
-      status: proved
-    - source: "B_real_phi"
-      lean: "TripleOrFlipChallenge.B_real_phi"
       module: "Solution"
       status: proved
     - source: "B_real_iterate_phi"
