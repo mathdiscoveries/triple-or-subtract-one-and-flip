@@ -2,6 +2,7 @@
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
+Generated and checked by AI systems.
 -/
 module
 
@@ -10,6 +11,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Data.Nat.Totient
@@ -17,357 +19,403 @@ public import Mathlib.Data.Rat.Floor
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.SetTheory.Cardinal.Finite
+
+import Mathlib.Tactic
 
 /-!
-# Palomar Challenge: Triple-or-Subtract-One-and-Flip (152 Compared Theorems)
+# Palomar Challenge: Structural Bounds and Evidence for the Triple-or-Subtract-One-and-Flip Map
 
-Self-contained Lean 4.35 + Mathlib specification of the piecewise Möbius map
-`T : ℚ_{>0} → ℚ_{>0}` given by `T(x) = 3x` (`x ≤ 1`) and `T(x) = 1 / (x - 1)` (`x > 1`),
-together with the one-parameter family `T_k`, covering all five proved main results
-(Theorems 1–3 and Propositions 4–5): flip height descent, continued-fraction shift, and
-golden-ratio uniqueness on `ℝ_{>1}`; non-existence of rational 1-circuits and the
-two-alternating-runs lower bound; complete global convergence and sharp height bound
-`2 H(x) - 2` for `T_2`; in-degree asymmetry and non-conjugacy to Javaheri's `2`-to-`1`
-maps `θ` and `φ_{a,b}`; pure-kernel cycle exclusion for all `1 ≤ L ≤ 20`, exact worked
-orbits, `T_4` 40-cycles and 34-digit climber, and negative-mutation control. Conjecture 6
-(`Conjecture6`, global convergence of `T` to `1`) remains explicitly open.
+Statement-first specification for the 53 compared headline theorems of `TripleOrFlip`,
+covering all 5 proved main results of version 3:
+- Theorem 1 (`B_num_den`, `B_coprime`, `flip_height_descent`, `flip_finite_return`,
+  `no_rational_infinite_flip_orbit`, `irrational_phi`, `real_infinite_flip_orbit_iff_phi`,
+  `isCanonicalCF_contFrac`, `evalCF_contFrac`, `flip_cf_shift`): lowest-terms flip descent,
+  finite return to `(0, 1]`, irrationality and real uniqueness of the golden ratio `phi`,
+  and exact canonical continued-fraction shift under `B`.
+- Theorem 2 (`matB_pow`, `trace_matB_pow_mul_matA_pow`, `det_matB_pow_mul_matA_pow`,
+  `int_eigenvalues_of_rat_fixed_point`, `no_rat_fixed_point_Bn_Am`, `cycle_has_two_circuits`,
+  `fiveCycle_is_two_circuit`): Fibonacci matrix power law, integer-eigenvalue bound, exclusion
+  of all rational `B^n ∘ A^m` fixed points, and the `≥ 2` alternating-runs lower bound on
+  every rational cycle of `T` (attained by the 5-cycle).
+- Theorem 3 (`T2_reaches_one`, `T2_two_cycle_closes`, `T2_unique_cycle`, `T2_height_bound`,
+  `T2_tightness_249_499`): complete global convergence, unique 2-cycle, global orbit height
+  bound `2 * height x - 2` (`x ≠ 1`), and exact sharpness witness `249/499` for `T_2`.
+- Proposition 4 (`card_preimage_TPos_le_three`, `card_preimage_TPos_gt_three`,
+  `T_no_fixed_point`, `javaheriPhiNonneg_fixes_zero`, `card_preimage_javaheriPhi`,
+  `not_conjugate_javaheriPhi`, `javaheriThetaNonneg_fixes_zero`,
+  `card_preimage_javaheriTheta`, `not_conjugate_javaheriTheta`): in-degree asymmetry of `T`,
+  absence of fixed points, and non-conjugacy to Javaheri's `φ_{a,b}` and `θ`.
+- Proposition 5 (`T_fiveCycle_closes`, `fiveCycle_nodup`, `card_posRatsLeHeight`,
+  `T_real_two_cycle_xStar`, `hasDerivAt_BA_xStar`, `matBA_eigenvector_xStar`,
+  `siblingT_fiveCycle`, `siblingT_fiveCycle_closes`,
+  `siblingFiveCycle_nodup`, `conjecture6_iff_bounded_and_unique_cycle`,
+  `unique_cycle_len_le_20`, `worked_orbit_4_7`, `worked_orbit_2_7`, `worked_orbit_5`,
+  `worked_orbit_1189_1549`, `record_orbit_40_469`, `record_orbit_901_864`,
+  `T4_seven_cycle`, `T4_extra_40_cycle_203_605`, `T4_extra_40_cycle_2216_919`,
+  `T4_record_climber_82_457`, `mut2_extra_26_cycle_25_41`): pure-kernel cycle uniqueness
+  through length `L ≤ 20`, structural witnesses, worked and record orbits, `T_4` witnesses,
+  and the `mut2` negative-mutation control.
+
+The 53 compared theorem bodies carry intentional `sorry` specification placeholders (plus
+4 proved helper lemmas required inside subtype/Fintype definitions); the complete
+zero-`sorry`, zero-`native_decide` proofs live in `Solution.lean` and the `TripleOrFlip`
+library. Open Conjecture 6 is stated faithfully as a `Prop` (`Conjecture6`) without being
+claimed proved.
 -/
 
 @[expose] public section
 
-namespace TripleOrFlipChallenge
+namespace TripleOrFlip
 
 open scoped BigOperators
 
-/-! ### Core definitions -/
+/-! ### Core maps, subtypes, height, cycles, and continued fractions -/
 
+/-- Branch `A` for `T`: tripling `x ↦ 3x`. -/
 def A (x : ℚ) : ℚ := 3 * x
 
+/-- Branch `B`: subtract one and invert, `x ↦ 1 / (x - 1)`. -/
 def B (x : ℚ) : ℚ := 1 / (x - 1)
 
+/-- One-parameter family `T_k : ℚ → ℚ`: `k * x` if `x ≤ 1`, else `1 / (x - 1)`. -/
 def Tk (k : ℕ) (x : ℚ) : ℚ :=
   if x ≤ 1 then (k : ℚ) * x else 1 / (x - 1)
 
+/-- The triple-or-subtract-one-and-flip map `T := T_3`. -/
 def T (x : ℚ) : ℚ := Tk 3 x
 
-abbrev T2 (x : ℚ) : ℚ := Tk 2 x
-
-abbrev T4 (x : ℚ) : ℚ := Tk 4 x
-
-def mut2 (x : ℚ) : ℚ :=
-  if x ≤ 1 then 3 * x else 1 / (2 * x - 2)
-
+/-- Positive rational numbers `ℚ_{>0}`. -/
 abbrev PosRat : Type := {x : ℚ // 0 < x}
 
-abbrev NonnegRat : Type := {x : ℚ // 0 ≤ x}
+/-- Helper positivity lemma guaranteeing well-definedness of `TkPos`. -/
+theorem Tk_pos {k : ℕ} (hk : 1 ≤ k) {x : ℚ} (hx : 0 < x) : 0 < Tk k x := by
+  unfold Tk
+  split_ifs with h
+  · have hk' : (0 : ℚ) < (k : ℚ) := by exact_mod_cast (Nat.lt_of_lt_of_le Nat.zero_lt_one hk)
+    exact mul_pos hk' hx
+  · have hgt : 1 < x := lt_of_not_ge h
+    exact one_div_pos.mpr (sub_pos.mpr hgt)
 
+/-- `Tk` restricted to `PosRat` (for `k ≥ 1`). -/
 def TkPos (k : ℕ) (hk : 1 ≤ k) (x : PosRat) : PosRat :=
-  if h : x.val ≤ 1 then
-    ⟨(k : ℚ) * x.val, mul_pos (Nat.cast_pos.mpr hk) x.property⟩
-  else
-    ⟨1 / (x.val - 1), one_div_pos.mpr (sub_pos.mpr (lt_of_not_ge h))⟩
+  ⟨Tk k x.1, Tk_pos hk x.2⟩
 
+/-- `T` restricted to `PosRat`. -/
 def TPos (x : PosRat) : PosRat :=
-  TkPos 3 (Nat.succ_le_succ (Nat.zero_le 2)) x
+  TkPos 3 (id (α := 1 ≤ 3) (Nat.le_succ_of_le (Nat.le_succ_of_le Nat.le.refl))) x
 
-def stepPair (k p q : ℕ) : ℕ × ℕ :=
-  if p ≤ q then
-    let g := Nat.gcd k q
-    ((k / g) * p, q / g)
-  else
-    (q, p - q)
-
+/-- Rational height `H(x) = max(|num(x)|, den(x))`. -/
 def height (x : ℚ) : ℕ := max x.num.natAbs x.den
 
-def heightPair (p q : ℕ) : ℕ := max p q
-
+/-- The finite set of all positive rationals of height at most `H`. -/
 def posRatsLeHeight (H : ℕ) : Finset ℚ :=
   (((Finset.Icc 1 H) ×ˢ (Finset.Icc 1 H)).filter (fun pq => Nat.Coprime pq.1 pq.2)).image
     (fun pq => (pq.1 : ℚ) / (pq.2 : ℚ))
 
+/-- The canonical 5-cycle list `[1, 3, 1/2, 3/2, 2]`. -/
 def fiveCycle : List ℚ := [1, 3, 1 / 2, 3 / 2, 2]
 
-def fiveCycleFinset : Finset ℚ := {1, 3, 1 / 2, 3 / 2, 2}
-
+/-- Branch `A` on `ℝ`. -/
 def A_real (x : ℝ) : ℝ := 3 * x
 
+/-- Branch `B` on `ℝ`. -/
 noncomputable def B_real (x : ℝ) : ℝ := 1 / (x - 1)
 
+/-- The map `T` extended to `ℝ`. -/
 noncomputable def T_real (x : ℝ) : ℝ :=
   if x ≤ 1 then 3 * x else 1 / (x - 1)
 
+/-- The repelling 2-cycle point `x* = (1 + √13) / 6`. -/
 noncomputable def xStar : ℝ := (1 + Real.sqrt 13) / 6
 
-noncomputable def phi : ℝ := (1 + Real.sqrt 5) / 2
-
+/-- Sibling piecewise Möbius map: `2x` for `x ≤ 1`, `1/(3x - 3)` for `x > 1`. -/
 def siblingT (x : ℚ) : ℚ :=
   if x ≤ 1 then 2 * x else 1 / (3 * x - 3)
 
+/-- The 5-cycle `[1, 2, 1/3, 2/3, 4/3]` of `siblingT`. -/
 def siblingFiveCycle : List ℚ := [1, 2, 1 / 3, 2 / 3, 4 / 3]
 
+/-- The golden ratio `φ = (1 + √5) / 2`. -/
+noncomputable def phi : ℝ := (1 + Real.sqrt 5) / 2
+
+/-- Evaluate a finite simple continued fraction `[a₀; a₁, ..., aᵣ]` as a rational number. -/
 def evalCF : List ℕ → ℚ
   | [] => 0
   | [a] => (a : ℚ)
   | a :: b :: rest => (a : ℚ) + 1 / evalCF (b :: rest)
 
+/-- Canonical tail condition for `[a₁, ..., aᵣ]`: every term is `≥ 1` and the final term is `≥ 2`. -/
 def IsCanonicalTail : List ℕ → Prop
   | [] => True
   | [a] => 2 ≤ a
   | a :: b :: rest => 1 ≤ a ∧ IsCanonicalTail (b :: rest)
 
+/-- Canonical finite simple continued fraction: nonempty, all terms after `a₀` are `≥ 1`,
+and the final term is `≥ 2` whenever length `≥ 2`. -/
 def IsCanonicalCF : List ℕ → Prop
   | [] => False
   | [_] => True
   | _ :: b :: rest => IsCanonicalTail (b :: rest)
 
-def contFracAuxFuel : ℕ → ℕ → ℕ → List ℕ
-  | 0, _, _ => []
-  | fuel + 1, p, q =>
-    if q = 0 then []
-    else (p / q) :: contFracAuxFuel fuel q (p % q)
+/-- Computable Euclidean simple continued fraction of `p / q`. -/
+def contFracAux (p q : ℕ) : List ℕ :=
+  if _hq : q = 0 then []
+  else (p / q) :: contFracAux q (p % q)
+termination_by q
+decreasing_by exact Nat.mod_lt p (Nat.pos_of_ne_zero ‹q ≠ 0›)
 
+/-- Canonical simple continued fraction of a nonnegative rational `x`. -/
 def contFrac (x : ℚ) : List ℕ :=
-  contFracAuxFuel (x.den + 1) x.num.natAbs x.den
+  contFracAux x.num.natAbs x.den
 
+/-- Projective integer matrix for `A(x) = 3x`. -/
 def matA : Matrix (Fin 2) (Fin 2) ℤ := !![3, 0; 0, 1]
 
+/-- Projective integer matrix for `B(x) = 1/(x - 1)`. -/
 def matB : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, -1]
 
-def mobius (M : Matrix (Fin 2) (Fin 2) ℤ) (x : ℚ) : ℚ :=
-  ((M 0 0 : ℚ) * x + (M 0 1 : ℚ)) / ((M 1 0 : ℚ) * x + (M 1 1 : ℚ))
+/-- Branch taken by `T` at a point: `.A` (`x ≤ 1`) or `.B` (`x > 1`). -/
+inductive Branch : Type where
+  | A : Branch
+  | B : Branch
+  deriving DecidableEq, Repr, BEq
 
-abbrev Branch : Type := Bool
-
-abbrev Branch.A : Branch := true
-
-abbrev Branch.B : Branch := false
-
+/-- The branch taken by `T` at `x : ℚ`. -/
 def branchOf (x : ℚ) : Branch :=
-  if x ≤ 1 then Branch.A else Branch.B
+  if x ≤ 1 then .A else .B
 
+/-- Number of `A → B` transitions around a periodic orbit of length `L` starting at `x`. -/
 def abTransitions (x : ℚ) (L : ℕ) : ℕ :=
   ((Finset.range L).filter (fun i =>
-    branchOf (T^[i] x) = Branch.A ∧ branchOf (T^[(i + 1) % L] x) = Branch.B)).card
+    branchOf (T^[i] x) = .A ∧ branchOf (T^[(i + 1) % L] x) = .B)).card
 
+/-- Number of `B → A` transitions around a periodic orbit of length `L` starting at `x`. -/
 def baTransitions (x : ℚ) (L : ℕ) : ℕ :=
   ((Finset.range L).filter (fun i =>
-    branchOf (T^[i] x) = Branch.B ∧ branchOf (T^[(i + 1) % L] x) = Branch.A)).card
+    branchOf (T^[i] x) = .B ∧ branchOf (T^[(i + 1) % L] x) = .A)).card
 
+/-- The companion multiplier-2 map `T_2(x) = 2x` (`x ≤ 1`), `1/(x - 1)` (`x > 1`). -/
+abbrev T2 (x : ℚ) : ℚ := Tk 2 x
+
+/-- Nonnegative rational numbers `ℚ_{≥0}`. -/
+abbrev NonnegRat : Type := {x : ℚ // 0 ≤ x}
+
+/-- The unique `B`-preimage `1 + 1/y` of any `y : PosRat`. -/
+def preB (y : PosRat) : PosRat :=
+  ⟨1 + 1 / y.val, id (α := 0 < 1 + 1 / y.val) (add_pos zero_lt_one (one_div_pos.mpr y.property))⟩
+
+/-- The `A`-preimage `y / 3` of `y : PosRat`. -/
+def preA (y : PosRat) : PosRat :=
+  ⟨y.val / 3, id (α := 0 < y.val / 3) (div_pos y.property (Nat.cast_pos.mpr (Nat.succ_pos 2)))⟩
+
+/-- Explicit finite set of preimages of `y : PosRat` under `TPos`. -/
+def preimagesTPos (y : PosRat) : Finset PosRat :=
+  if y.val ≤ 3 then {preA y, preB y} else {preB y}
+
+/-- Helper membership characterization required by `instFintypePreimageTPos`. -/
+theorem mem_preimagesTPos (x y : PosRat) : x ∈ preimagesTPos y ↔ TPos x = y := by
+  have hpreB_gt : 1 < (preB y).val := by
+    simp only [preB]
+    have : 0 < 1 / y.val := one_div_pos.mpr y.property
+    linarith
+  have hTPos_preB : TPos (preB y) = y := by
+    apply Subtype.ext
+    change Tk 3 (preB y).val = y.val
+    simp only [Tk, not_le.mpr hpreB_gt, ↓reduceIte]
+    simp only [preB]
+    have hy : y.val ≠ 0 := ne_of_gt y.property
+    field_simp
+    ring
+  unfold preimagesTPos
+  split_ifs with hy
+  · simp only [Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · rintro (rfl | rfl)
+      · apply Subtype.ext
+        change Tk 3 (preA y).val = y.val
+        have hle : (preA y).val ≤ 1 := by simp only [preA]; linarith
+        simp only [Tk, hle, ↓reduceIte]
+        simp only [preA]
+        norm_num; ring
+      · exact hTPos_preB
+    · intro hT
+      have hTval : Tk 3 x.val = y.val := congrArg Subtype.val hT
+      by_cases hx1 : x.val ≤ 1
+      · left
+        simp only [Tk, hx1, ↓reduceIte] at hTval
+        norm_num at hTval
+        apply Subtype.ext
+        simp only [preA]; linarith
+      · right
+        have hgt : 1 < x.val := lt_of_not_ge hx1
+        simp only [Tk, not_le.mpr hgt, ↓reduceIte] at hTval
+        apply Subtype.ext
+        simp only [preB]
+        have hxne : x.val - 1 ≠ 0 := by linarith
+        have hyne : y.val ≠ 0 := ne_of_gt y.property
+        have hmul : 1 = y.val * (x.val - 1) := (div_eq_iff hxne).mp hTval
+        field_simp
+        linarith
+  · simp only [Finset.mem_singleton]
+    have hgt3 : 3 < y.val := lt_of_not_ge hy
+    constructor
+    · rintro rfl; exact hTPos_preB
+    · intro hT
+      have hTval : Tk 3 x.val = y.val := congrArg Subtype.val hT
+      by_cases hx1 : x.val ≤ 1
+      · simp only [Tk, hx1, ↓reduceIte] at hTval
+        norm_num at hTval
+        linarith
+      · have hgt : 1 < x.val := lt_of_not_ge hx1
+        simp only [Tk, not_le.mpr hgt, ↓reduceIte] at hTval
+        apply Subtype.ext
+        simp only [preB]
+        have hxne : x.val - 1 ≠ 0 := by linarith
+        have hyne : y.val ≠ 0 := ne_of_gt y.property
+        have hmul : 1 = y.val * (x.val - 1) := (div_eq_iff hxne).mp hTval
+        field_simp
+        linarith
+
+instance instFintypePreimageTPos (y : PosRat) : Fintype {x : PosRat // TPos x = y} :=
+  Fintype.ofFinset (preimagesTPos y) (fun x => mem_preimagesTPos x y)
+
+/-- Javaheri's two-parameter rational map `φ_{a,b}` (`a, b > 0`):
+`(x - 1) / a` for `x ≥ 1` and `b * x / (1 - x)` for `0 ≤ x < 1`. -/
 def javaheriPhi (a b x : ℚ) : ℚ :=
   if 1 ≤ x then (x - 1) / a else (b * x) / (1 - x)
 
-def javaheriTheta (x : ℚ) : ℚ :=
-  javaheriPhi 3 2 x
+/-- Helper nonnegativity lemma guaranteeing well-definedness of `javaheriPhiNonneg`. -/
+theorem javaheriPhi_nonneg {a b : ℚ} (ha : 0 < a) (hb : 0 < b) {x : ℚ} (hx : 0 ≤ x) :
+    0 ≤ javaheriPhi a b x := by
+  unfold javaheriPhi
+  split_ifs with h
+  · exact div_nonneg (sub_nonneg.mpr h) (le_of_lt ha)
+  · have hlt : x < 1 := lt_of_not_ge h
+    exact div_nonneg (mul_nonneg (le_of_lt hb) hx) (le_of_lt (sub_pos.mpr hlt))
 
+/-- `φ_{a,b}` restricted to `NonnegRat`. -/
 def javaheriPhiNonneg (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (x : NonnegRat) : NonnegRat :=
-  if h : 1 ≤ x.val then
-    ⟨(x.val - 1) / a, div_nonneg (sub_nonneg.mpr h) (le_of_lt ha)⟩
-  else
-    ⟨(b * x.val) / (1 - x.val),
-      div_nonneg (mul_nonneg (le_of_lt hb) x.property)
-        (le_of_lt (sub_pos.mpr (lt_of_not_ge h)))⟩
+  ⟨javaheriPhi a b x.val, javaheriPhi_nonneg ha hb x.property⟩
 
+/-- `θ = φ_{3,2}` restricted to `NonnegRat`. -/
 abbrev javaheriThetaNonneg : NonnegRat → NonnegRat :=
-  javaheriPhiNonneg 3 2 (Nat.cast_pos.mpr (Nat.succ_pos 2)) (Nat.cast_pos.mpr (Nat.succ_pos 1))
+  javaheriPhiNonneg 3 2 (id (α := (0 : ℚ) < 3) (Nat.cast_pos.mpr (Nat.succ_pos 2)))
+    (id (α := (0 : ℚ) < 2) (Nat.cast_pos.mpr (Nat.succ_pos 1)))
 
-/-- Open Conjecture 6: every positive rational reaches `1` under `T` (stated as `Prop`, not proved). -/
+/-- First inverse branch of `φ_{a,b}`: `y ↦ a * y + 1 ∈ [1, ∞)`. -/
+def javaheriPre1 (a : ℚ) (ha : 0 < a) (y : NonnegRat) : NonnegRat :=
+  ⟨a * y.val + 1, id (α := 0 ≤ a * y.val + 1) (add_nonneg (mul_nonneg (le_of_lt ha) y.property) zero_le_one)⟩
+
+/-- Second inverse branch of `φ_{a,b}`: `y ↦ y / (y + b) ∈ [0, 1)`. -/
+def javaheriPre2 (b : ℚ) (hb : 0 < b) (y : NonnegRat) : NonnegRat :=
+  ⟨y.val / (y.val + b), div_nonneg y.property (add_nonneg y.property (le_of_lt hb))⟩
+
+/-- Explicit 2-element preimage set of `y` under `φ_{a,b}`. -/
+def preimagesJavaheri (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (y : NonnegRat) : Finset NonnegRat :=
+  {javaheriPre1 a ha y, javaheriPre2 b hb y}
+
+/-- Helper membership characterization required by `instFintypePreimageJavaheri`. -/
+theorem mem_preimagesJavaheri {a b : ℚ} (ha : 0 < a) (hb : 0 < b) (x y : NonnegRat) :
+    x ∈ preimagesJavaheri a b ha hb y ↔ javaheriPhiNonneg a b ha hb x = y := by
+  unfold preimagesJavaheri
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  constructor
+  · rintro (rfl | rfl)
+    · apply Subtype.ext
+      have hge : 1 ≤ (javaheriPre1 a ha y).val := by simp only [javaheriPre1]; have := y.property; nlinarith
+      simp only [javaheriPhiNonneg, javaheriPhi, hge, ↓reduceIte]
+      simp only [javaheriPre1]
+      have ha0 : a ≠ 0 := ne_of_gt ha
+      field_simp; ring
+    · apply Subtype.ext
+      have hden : 0 < y.val + b := by have := y.property; linarith
+      have hlt : ¬ (1 ≤ (javaheriPre2 b hb y).val) :=
+        not_le.mpr ((div_lt_one hden).mpr (by linarith))
+      simp only [javaheriPhiNonneg, javaheriPhi, hlt, ↓reduceIte]
+      simp only [javaheriPre2]
+      have hden0 : y.val + b ≠ 0 := ne_of_gt hden
+      have hb0 : b ≠ 0 := ne_of_gt hb
+      have hsub : 1 - y.val / (y.val + b) = b / (y.val + b) := by field_simp; ring
+      rw [hsub]; field_simp
+  · intro h
+    have hval : javaheriPhi a b x.val = y.val := congrArg Subtype.val h
+    unfold javaheriPhi at hval
+    split_ifs at hval with hx1
+    · left
+      apply Subtype.ext
+      simp only [javaheriPre1]
+      have ha0 : a ≠ 0 := ne_of_gt ha
+      have hmul := (div_eq_iff ha0).mp hval
+      linarith
+    · right
+      apply Subtype.ext
+      simp only [javaheriPre2]
+      have hlt : x.val < 1 := lt_of_not_ge hx1
+      have hsub : 1 - x.val ≠ 0 := by linarith
+      have hden : y.val + b ≠ 0 := by have := y.property; linarith
+      have hmul := (div_eq_iff hsub).mp hval
+      rw [eq_div_iff hden]
+      linarith
+
+instance instFintypePreimageJavaheri (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (y : NonnegRat) :
+    Fintype {x : NonnegRat // javaheriPhiNonneg a b ha hb x = y} :=
+  Fintype.ofFinset (preimagesJavaheri a b ha hb y) (fun x => mem_preimagesJavaheri ha hb x y)
+
+/-- The canonical 5-cycle as a `Finset ℚ`: `{1, 3, 1/2, 3/2, 2}`. -/
+def fiveCycleFinset : Finset ℚ := {1, 3, 1 / 2, 3 / 2, 2}
+
+/-- Open Conjecture 6 (unsettled; stated as a `Prop` only):
+every positive rational reaches `1` under `T` (and hence enters the 5-cycle
+`1 → 3 → 1/2 → 3/2 → 2 → 1`). -/
 def Conjecture6 : Prop :=
   ∀ x : PosRat, ∃ t : ℕ, T^[t] x.val = 1
 
-/-! ### Part 1: Basic dynamics, pair representation, height, 5-cycle, real 2-cycle, sibling map -/
+/-- Companion multiplier-4 map `T_4 := Tk 4`. -/
+abbrev T4 (x : ℚ) : ℚ := Tk 4 x
 
-theorem Tk_of_le_one (k : ℕ) {x : ℚ} (hx : x ≤ 1) : Tk k x = (k : ℚ) * x := sorry
+/-- Negative-mutation control map: `3x` if `x ≤ 1`, `1 / (2x - 2)` if `x > 1`. -/
+def mut2 (x : ℚ) : ℚ :=
+  if x ≤ 1 then 3 * x else 1 / (2 * x - 2)
 
-theorem Tk_of_gt_one (k : ℕ) {x : ℚ} (hx : 1 < x) : Tk k x = 1 / (x - 1) := sorry
-
-theorem T_of_le_one {x : ℚ} (hx : x ≤ 1) : T x = A x := sorry
-
-theorem T_of_gt_one {x : ℚ} (hx : 1 < x) : T x = B x := sorry
-
-theorem Tk_pos {k : ℕ} (hk : 1 ≤ k) {x : ℚ} (hx : 0 < x) : 0 < Tk k x := sorry
-
-theorem T_pos {x : ℚ} (hx : 0 < x) : 0 < T x := sorry
-
-theorem Tk_iterate_pos {k : ℕ} (hk : 1 ≤ k) {x : ℚ} (hx : 0 < x) (n : ℕ) :
-    0 < (Tk k)^[n] x := sorry
-
-theorem T_iterate_pos {x : ℚ} (hx : 0 < x) (n : ℕ) : 0 < T^[n] x := sorry
-
-theorem TkPos_val (k : ℕ) (hk : 1 ≤ k) (x : PosRat) :
-    (TkPos k hk x).val = Tk k x.val := sorry
-
-theorem TPos_val (x : PosRat) : (TPos x).val = T x.val := sorry
-
-theorem TkPos_iterate_val (k : ℕ) (hk : 1 ≤ k) (n : ℕ) (x : PosRat) :
-    ((TkPos k hk)^[n] x).val = (Tk k)^[n] x.val := sorry
-
-theorem TPos_iterate_val (n : ℕ) (x : PosRat) :
-    (TPos^[n] x).val = T^[n] x.val := sorry
-
-theorem rat_num_pos_of_pos {x : ℚ} (hx : 0 < x) : 0 < x.num := sorry
-
-theorem rat_num_natAbs_pos {x : ℚ} (hx : 0 < x) : 0 < x.num.natAbs := sorry
-
-theorem rat_num_natAbs_eq {x : ℚ} (hx : 0 < x) : (x.num.natAbs : ℤ) = x.num := sorry
-
-theorem rat_eq_div_natAbs {x : ℚ} (hx : 0 < x) :
-    ((x.num.natAbs : ℚ) / (x.den : ℚ)) = x := sorry
-
-theorem rat_le_one_iff_num_le_den {x : ℚ} (hx : 0 < x) :
-    x ≤ 1 ↔ x.num.natAbs ≤ x.den := sorry
-
-theorem rat_gt_one_iff_den_lt_num {x : ℚ} (hx : 0 < x) :
-    1 < x ↔ x.den < x.num.natAbs := sorry
-
-theorem div_num_natAbs_den_of_coprime {p q : ℕ} (hq : 0 < q) (hcop : Nat.Coprime p q) :
-    (((p : ℚ) / (q : ℚ)).num.natAbs = p) ∧ (((p : ℚ) / (q : ℚ)).den = q) := sorry
-
-theorem div_num_den_of_coprime {p q : ℕ} (hq : 0 < q) (hcop : Nat.Coprime p q) :
-    (((p : ℚ) / (q : ℚ)).num = (p : ℤ)) ∧ (((p : ℚ) / (q : ℚ)).den = q) := sorry
-
-theorem stepPair_pos_coprime {k p q : ℕ} (hk : 1 ≤ k) (hp : 0 < p) (hq : 0 < q)
-    (hcop : Nat.Coprime p q) :
-    0 < (stepPair k p q).1 ∧ 0 < (stepPair k p q).2 ∧
-      Nat.Coprime (stepPair k p q).1 (stepPair k p q).2 := sorry
-
-theorem toRat_stepPair {k p q : ℕ} (hk : 1 ≤ k) (hp : 0 < p) (hq : 0 < q) :
-    ((stepPair k p q).1 : ℚ) / ((stepPair k p q).2 : ℚ) = Tk k ((p : ℚ) / (q : ℚ)) := sorry
-
-theorem Tk_num_den_eq_stepPair {k : ℕ} (hk : 1 ≤ k) {x : ℚ} (hx : 0 < x) :
-    (Tk k x).num.natAbs = (stepPair k x.num.natAbs x.den).1 ∧
-    (Tk k x).den = (stepPair k x.num.natAbs x.den).2 := sorry
-
-theorem height_pos {x : ℚ} (hx : 0 < x) : 1 ≤ height x := sorry
-
-theorem height_div_of_coprime {p q : ℕ} (hq : 0 < q) (hcop : Nat.Coprime p q) :
-    height ((p : ℚ) / (q : ℚ)) = max p q := sorry
-
-theorem height_eq_one_iff {x : ℚ} (hx : 0 < x) : height x = 1 ↔ x = 1 := sorry
-
-theorem height_Tk_eq_stepPair {k : ℕ} (hk : 1 ≤ k) {x : ℚ} (hx : 0 < x) :
-    height (Tk k x) =
-      heightPair (stepPair k x.num.natAbs x.den).1 (stepPair k x.num.natAbs x.den).2 := sorry
-
-theorem mem_posRatsLeHeight {H : ℕ} {x : ℚ} :
-    x ∈ posRatsLeHeight H ↔ 0 < x ∧ height x ≤ H := sorry
-
-theorem card_posRatsLeHeight {H : ℕ} (hH : 1 ≤ H) :
-    (posRatsLeHeight H).card = 2 * (∑ h ∈ Finset.Icc 1 H, Nat.totient h) - 1 := sorry
-
-theorem T_one : T 1 = 3 := sorry
-
-theorem T_three : T 3 = 1 / 2 := sorry
-
-theorem T_half : T (1 / 2) = 3 / 2 := sorry
-
-theorem T_three_halves : T (3 / 2) = 2 := sorry
-
-theorem T_two : T 2 = 1 := sorry
-
-theorem T_fiveCycle_closes : T^[5] 1 = 1 := sorry
-
-theorem fiveCycle_nodup : fiveCycle.Nodup := sorry
-
-theorem fiveCycle_step_mem {x : ℚ} (hx : x ∈ fiveCycle) : T x ∈ fiveCycle := sorry
-
-theorem T_real_xStar : T_real xStar = 3 * xStar := sorry
-
-theorem T_real_three_xStar : T_real (3 * xStar) = xStar := sorry
-
-theorem T_real_two_cycle_xStar : T_real^[2] xStar = xStar := sorry
-
-theorem hasDerivAt_BA_xStar :
-    HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar := sorry
-
-theorem matBA_eigenvector_xStar :
-    Matrix.mulVec !![(0 : ℝ), 1; 3, -1] ![xStar, 1] = (1 / xStar) • ![xStar, 1] := sorry
-
-theorem siblingT_fiveCycle :
-    siblingT 1 = 2 ∧
-    siblingT 2 = 1 / 3 ∧
-    siblingT (1 / 3) = 2 / 3 ∧
-    siblingT (2 / 3) = 4 / 3 ∧
-    siblingT (4 / 3) = 1 := sorry
-
-theorem siblingT_fiveCycle_closes : siblingT^[5] 1 = 1 := sorry
-
-theorem siblingFiveCycle_nodup : siblingFiveCycle.Nodup := sorry
-
-/-! ### Part 2: Theorem 1 — Flip Height Descent, Golden Ratio, and Continued Fractions -/
+/-! ### Theorem 1: Flip Height Descent, Continued-Fraction Shift, and Finite Return -/
 
 theorem B_num_den {x : ℚ} (hx : 1 < x) :
-    (B x).num.natAbs = x.den ∧ (B x).den = x.num.natAbs - x.den := sorry
-
-theorem B_eq_div {x : ℚ} (hx : 1 < x) :
-    B x = (x.den : ℚ) / ((x.num.natAbs - x.den : ℕ) : ℚ) := sorry
+    (B x).num.natAbs = x.den ∧ (B x).den = x.num.natAbs - x.den := by
+  sorry
 
 theorem B_coprime {x : ℚ} (hx : 1 < x) :
-    Nat.Coprime x.den (x.num.natAbs - x.den) := sorry
-
-theorem height_of_gt_one {x : ℚ} (hx : 1 < x) :
-    height x = x.num.natAbs := sorry
-
-theorem height_ge_two_of_gt_one {x : ℚ} (hx : 1 < x) :
-    2 ≤ height x := sorry
+    Nat.Coprime x.den (x.num.natAbs - x.den) := by
+  sorry
 
 theorem flip_height_descent {x : ℚ} (hx : 1 < x) :
     height (B x) = max x.den (x.num.natAbs - x.den) ∧
     height (B x) ≤ height x - 1 ∧
-    height (B x) < height x := sorry
+    height (B x) < height x := by
+  sorry
 
 theorem flip_finite_return {x : ℚ} (hx : 1 < x) :
     ∃ k : ℕ, 1 ≤ k ∧ k ≤ height x - 1 ∧
       0 < B^[k] x ∧ B^[k] x ≤ 1 ∧
       (∀ j < k, 1 < B^[j] x) ∧
-      (∀ j ≤ k, T^[j] x = B^[j] x) := sorry
+      (∀ j ≤ k, T^[j] x = B^[j] x) := by
+  sorry
 
 theorem no_rational_infinite_flip_orbit {x : ℚ} (hx : 1 < x) :
-    ¬ (∀ n : ℕ, 1 < B^[n] x) := sorry
+    ¬ (∀ n : ℕ, 1 < B^[n] x) := by
+  sorry
 
-theorem B_real_iterate_phi (n : ℕ) : B_real^[n] phi = phi := sorry
-
-theorem irrational_phi : Irrational phi := sorry
+theorem irrational_phi : Irrational phi := by
+  sorry
 
 theorem real_infinite_flip_orbit_iff_phi {x : ℝ} (hx : 1 < x) :
-    (∀ n : ℕ, 1 < B_real^[n] x) ↔ x = phi := sorry
+    (∀ n : ℕ, 1 < B_real^[n] x) ↔ x = phi := by
+  sorry
 
-theorem isCanonicalCF_of_tail {l : List ℕ} (hne : l ≠ []) (ht : IsCanonicalTail l) :
-    IsCanonicalCF l := sorry
+theorem isCanonicalCF_contFrac (x : ℚ) : IsCanonicalCF (contFrac x) := by
+  sorry
 
-theorem evalCF_tail_gt_one {l : List ℕ} (hne : l ≠ []) (ht : IsCanonicalTail l) :
-    1 < evalCF l := sorry
-
-theorem evalCF_cons_bounds {a b : ℕ} {rest : List ℕ} (ht : IsCanonicalTail (b :: rest)) :
-    (a : ℚ) < evalCF (a :: b :: rest) ∧ evalCF (a :: b :: rest) < (a : ℚ) + 1 := sorry
-
-theorem evalCF_injective_of_canonical {l₁ l₂ : List ℕ}
-    (h1 : IsCanonicalCF l₁) (h2 : IsCanonicalCF l₂) (heq : evalCF l₁ = evalCF l₂) :
-    l₁ = l₂ := sorry
-
-theorem isCanonicalCF_contFrac (x : ℚ) : IsCanonicalCF (contFrac x) := sorry
-
-theorem evalCF_contFrac {x : ℚ} (hx : 0 < x) : evalCF (contFrac x) = x := sorry
-
-theorem contFrac_eq_of_canonical {x : ℚ} (hx : 0 < x) {l : List ℕ}
-    (hcan : IsCanonicalCF l) (heval : evalCF l = x) : contFrac x = l := sorry
-
-theorem flip_cf_head_one {a₀ : ℕ} {tail : List ℕ}
-    (hcan : IsCanonicalCF (a₀ :: tail)) (hgt : 1 < evalCF (a₀ :: tail)) (ha0 : a₀ = 1) :
-    tail ≠ [] ∧ IsCanonicalCF tail ∧
-      B (evalCF (a₀ :: tail)) = evalCF tail ∧
-      contFrac (B (evalCF (a₀ :: tail))) = tail := sorry
-
-theorem flip_cf_two :
-    evalCF [2] = 2 ∧ B (evalCF [2]) = evalCF [1] ∧
-      IsCanonicalCF [1] ∧ contFrac (B 2) = [1] := sorry
-
-theorem flip_cf_head_ge_two {a₀ : ℕ} {tail : List ℕ}
-    (hcan : IsCanonicalCF (a₀ :: tail)) (ha0 : 2 ≤ a₀) (hne2 : evalCF (a₀ :: tail) ≠ 2) :
-    IsCanonicalCF (0 :: (a₀ - 1) :: tail) ∧
-      B (evalCF (a₀ :: tail)) = evalCF (0 :: (a₀ - 1) :: tail) ∧
-      0 < B (evalCF (a₀ :: tail)) ∧ B (evalCF (a₀ :: tail)) < 1 ∧
-      contFrac (B (evalCF (a₀ :: tail))) = 0 :: (a₀ - 1) :: tail := sorry
+theorem evalCF_contFrac {x : ℚ} (hx : 0 < x) : evalCF (contFrac x) = x := by
+  sorry
 
 theorem flip_cf_shift {a₀ : ℕ} {tail : List ℕ}
     (hcan : IsCanonicalCF (a₀ :: tail)) (hgt : 1 < evalCF (a₀ :: tail)) :
@@ -380,201 +428,172 @@ theorem flip_cf_shift {a₀ : ℕ} {tail : List ℕ}
       IsCanonicalCF (0 :: (a₀ - 1) :: tail) ∧
       B (evalCF (a₀ :: tail)) = evalCF (0 :: (a₀ - 1) :: tail) ∧
       0 < B (evalCF (a₀ :: tail)) ∧ B (evalCF (a₀ :: tail)) < 1 ∧
-      contFrac (B (evalCF (a₀ :: tail))) = 0 :: (a₀ - 1) :: tail) := sorry
+      contFrac (B (evalCF (a₀ :: tail))) = 0 :: (a₀ - 1) :: tail) := by
+  sorry
 
-/-! ### Part 3: Theorem 2 — Non-Existence of Rational One-Circuit Cycles -/
-
-theorem det_matA : Matrix.det matA = 3 := sorry
-
-theorem det_matB : Matrix.det matB = -1 := sorry
-
-theorem matA_pow (m : ℕ) : matA ^ m = !![(3 : ℤ) ^ m, 0; 0, 1] := sorry
+/-! ### Theorem 2: Non-Existence of Rational One-Circuit Cycles -/
 
 theorem matB_pow {n : ℕ} (hn : 1 ≤ n) :
     matB ^ n = (-1 : ℤ) ^ n •
       !![(Nat.fib (n - 1) : ℤ), -(Nat.fib n : ℤ);
-         -(Nat.fib n : ℤ), (Nat.fib (n + 1) : ℤ)] := sorry
-
-theorem matB_pow_mul_matA_pow (m : ℕ) {n : ℕ} (hn : 1 ≤ n) :
-    matB ^ n * matA ^ m = (-1 : ℤ) ^ n •
-      !![(3 : ℤ) ^ m * (Nat.fib (n - 1) : ℤ), -(Nat.fib n : ℤ);
-         -(3 : ℤ) ^ m * (Nat.fib n : ℤ), (Nat.fib (n + 1) : ℤ)] := sorry
+         -(Nat.fib n : ℤ), (Nat.fib (n + 1) : ℤ)] := by
+  sorry
 
 theorem trace_matB_pow_mul_matA_pow (m : ℕ) {n : ℕ} (hn : 1 ≤ n) :
     Matrix.trace (matB ^ n * matA ^ m) =
-      (-1 : ℤ) ^ n * ((3 : ℤ) ^ m * (Nat.fib (n - 1) : ℤ) + (Nat.fib (n + 1) : ℤ)) := sorry
+      (-1 : ℤ) ^ n * ((3 : ℤ) ^ m * (Nat.fib (n - 1) : ℤ) + (Nat.fib (n + 1) : ℤ)) := by
+  sorry
 
 theorem det_matB_pow_mul_matA_pow (m n : ℕ) :
-    Matrix.det (matB ^ n * matA ^ m) = (-1 : ℤ) ^ n * (3 : ℤ) ^ m := sorry
+    Matrix.det (matB ^ n * matA ^ m) = (-1 : ℤ) ^ n * (3 : ℤ) ^ m := by
+  sorry
 
 theorem int_eigenvalues_of_rat_fixed_point (M : Matrix (Fin 2) (Fin 2) ℤ) (x : ℚ)
     (hfix : (M 0 0 : ℚ) * x + (M 0 1 : ℚ) = x * ((M 1 0 : ℚ) * x + (M 1 1 : ℚ))) :
     (∃ r : ℤ, r ^ 2 = (Matrix.trace M) ^ 2 - 4 * Matrix.det M) ∧
     (∃ lam1 lam2 : ℤ, lam1 + lam2 = Matrix.trace M ∧ lam1 * lam2 = Matrix.det M) ∧
-    (Matrix.det M ≠ 0 → |Matrix.trace M| ≤ |Matrix.det M| + 1) := sorry
-
-theorem mat_no_rat_fixed_point_Bn_Am {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) (x : ℚ) :
-    let M := matB ^ n * matA ^ m
-    (M 0 0 : ℚ) * x + (M 0 1 : ℚ) ≠ x * ((M 1 0 : ℚ) * x + (M 1 1 : ℚ)) := sorry
-
-theorem A_iterate (m : ℕ) (x : ℚ) : A^[m] x = (3 : ℚ) ^ m * x := sorry
-
-theorem B_iterate_eq_mobius (n : ℕ) (y : ℚ) (hnp : ∀ j < n, B^[j] y ≠ 1) :
-    ((matB ^ n) 1 0 : ℚ) * y + ((matB ^ n) 1 1 : ℚ) ≠ 0 ∧
-    B^[n] y = mobius (matB ^ n) y := sorry
+    (Matrix.det M ≠ 0 → |Matrix.trace M| ≤ |Matrix.det M| + 1) := by
+  sorry
 
 theorem no_rat_fixed_point_Bn_Am {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) (x : ℚ) :
-    B^[n] (A^[m] x) ≠ x := sorry
-
-theorem branchOf_eq_A_iff (x : ℚ) : branchOf x = Branch.A ↔ x ≤ 1 := sorry
-
-theorem branchOf_eq_B_iff (x : ℚ) : branchOf x = Branch.B ↔ 1 < x := sorry
-
-theorem T_iterate_eq_A_iterate {x : ℚ} {m : ℕ} (hA : ∀ i < m, T^[i] x ≤ 1) :
-    T^[m] x = A^[m] x := sorry
-
-theorem T_iterate_eq_B_iterate {x : ℚ} {n : ℕ} (hB : ∀ j < n, 1 < T^[j] x) :
-    T^[n] x = B^[n] x := sorry
-
-theorem no_pure_A_cycle {x : ℚ} (hx : 0 < x) {L : ℕ} (hL : 1 ≤ L) (hcyc : T^[L] x = x) :
-    ∃ i < L, branchOf (T^[i] x) = Branch.B := sorry
-
-theorem no_pure_B_cycle {x : ℚ} (hx : 0 < x) {L : ℕ} (hL : 1 ≤ L) (hcyc : T^[L] x = x) :
-    ∃ i < L, branchOf (T^[i] x) = Branch.A := sorry
-
-theorem no_one_circuit_cycle {x : ℚ} {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
-    (hcyc : T^[m + n] x = x)
-    (hA : ∀ i < m, T^[i] x ≤ 1)
-    (hB : ∀ j < n, 1 < T^[m + j] x) : False := sorry
+    B^[n] (A^[m] x) ≠ x := by
+  sorry
 
 theorem cycle_has_two_circuits {x : ℚ} (hx : 0 < x) {L : ℕ} (hL : 1 ≤ L) (hcyc : T^[L] x = x) :
-    2 ≤ abTransitions x L ∧ 2 ≤ baTransitions x L := sorry
+    2 ≤ abTransitions x L ∧ 2 ≤ baTransitions x L := by
+  sorry
 
-theorem fiveCycle_is_two_circuit : abTransitions 1 5 = 2 ∧ baTransitions 1 5 = 2 := sorry
+theorem fiveCycle_is_two_circuit : abTransitions 1 5 = 2 ∧ baTransitions 1 5 = 2 := by
+  sorry
 
-/-! ### Part 4: Theorem 3 — Complete Global Convergence and Height Bound for `T_2` -/
+/-! ### Theorem 3: Complete Global Convergence and Height Bound for `T_2` -/
 
-theorem T2_of_le_one {x : ℚ} (hx : x ≤ 1) : T2 x = 2 * x := sorry
+theorem T2_reaches_one {x : ℚ} (hx : 0 < x) : ∃ t : ℕ, T2^[t] x = 1 := by
+  sorry
 
-theorem T2_of_gt_one {x : ℚ} (hx : 1 < x) : T2 x = B x := sorry
-
-theorem T2_one : T2 1 = 2 := sorry
-
-theorem T2_two : T2 2 = 1 := sorry
-
-theorem T2_two_cycle_closes : T2^[2] 1 = 1 := sorry
-
-theorem T2_iterate_one_mem (t : ℕ) : T2^[t] 1 = 1 ∨ T2^[t] 1 = 2 := sorry
-
-theorem T2_iterate_one_height_le_two (t : ℕ) : height (T2^[t] 1) ≤ 2 := sorry
-
-theorem T2_descent_step {x : ℚ} (hx : 0 < x) (hne1 : x ≠ 1) :
-    ∃ s : ℕ, 1 ≤ s ∧ height (T2^[s] x) < height x ∧
-      ∀ t ≤ s, height (T2^[t] x) ≤ 2 * height x - 2 := sorry
-
-theorem T2_reaches_one {x : ℚ} (hx : 0 < x) : ∃ t : ℕ, T2^[t] x = 1 := sorry
+theorem T2_two_cycle_closes : T2^[2] 1 = 1 := by
+  sorry
 
 theorem T2_unique_cycle {x : ℚ} (hx : 0 < x) {L : ℕ} (hL : 1 ≤ L) (hcyc : T2^[L] x = x) :
-    x = 1 ∨ x = 2 := sorry
+    x = 1 ∨ x = 2 := by
+  sorry
 
 theorem T2_height_bound {x : ℚ} (hx : 0 < x) (hne1 : x ≠ 1) :
-    ∀ t : ℕ, height (T2^[t] x) ≤ 2 * height x - 2 := sorry
+    ∀ t : ℕ, height (T2^[t] x) ≤ 2 * height x - 2 := by
+  sorry
 
 theorem T2_tightness_249_499 :
     T2 (249 / 499) = 498 / 499 ∧
     T2 (498 / 499) = 996 / 499 ∧
     height (249 / 499) = 499 ∧
     height (T2^[2] (249 / 499)) = 996 ∧
-    height (T2^[2] (249 / 499)) = 2 * height (249 / 499) - 2 := sorry
+    height (T2^[2] (249 / 499)) = 2 * height (249 / 499) - 2 := by
+  sorry
 
-/-! ### Part 5: Proposition 4 — In-Degree Asymmetry and Non-Conjugacy to Javaheri's Map -/
+/-! ### Proposition 4: In-Degree Asymmetry and Non-Conjugacy to Javaheri's Map -/
 
 theorem card_preimage_TPos_le_three {y : PosRat} (hy : y.val ≤ 3) :
-    Nat.card {x : PosRat // TPos x = y} = 2 := sorry
+    Fintype.card {x : PosRat // TPos x = y} = 2 := by
+  sorry
 
 theorem card_preimage_TPos_gt_three {y : PosRat} (hy : 3 < y.val) :
-    Nat.card {x : PosRat // TPos x = y} = 1 := sorry
+    Fintype.card {x : PosRat // TPos x = y} = 1 := by
+  sorry
 
-theorem TPos_unique_preimage_of_gt_three {y : PosRat} (hy : 3 < y.val)
-    {x₁ x₂ : PosRat} (h1 : TPos x₁ = y) (h2 : TPos x₂ = y) : x₁ = x₂ := sorry
-
-theorem T_no_fixed_point {x : ℚ} (hx : 0 < x) : T x ≠ x := sorry
-
-theorem TPos_no_fixed_point (x : PosRat) : TPos x ≠ x := sorry
-
-theorem javaheriPhi_nonneg {a b : ℚ} (ha : 0 < a) (hb : 0 < b) {x : ℚ} (hx : 0 ≤ x) :
-    0 ≤ javaheriPhi a b x := sorry
+theorem T_no_fixed_point {x : ℚ} (hx : 0 < x) : T x ≠ x := by
+  sorry
 
 theorem javaheriPhiNonneg_fixes_zero {a b : ℚ} (ha : 0 < a) (hb : 0 < b) :
-    javaheriPhiNonneg a b ha hb ⟨0, le_rfl⟩ = ⟨0, le_rfl⟩ := sorry
-
-theorem javaheriThetaNonneg_fixes_zero :
-    javaheriThetaNonneg ⟨0, le_rfl⟩ = ⟨0, le_rfl⟩ := sorry
+    javaheriPhiNonneg a b ha hb ⟨0, le_rfl⟩ = ⟨0, le_rfl⟩ := by
+  sorry
 
 theorem card_preimage_javaheriPhi {a b : ℚ} (ha : 0 < a) (hb : 0 < b) (y : NonnegRat) :
-    Nat.card {x : NonnegRat // javaheriPhiNonneg a b ha hb x = y} = 2 := sorry
-
-theorem card_preimage_javaheriTheta (y : NonnegRat) :
-    Nat.card {x : NonnegRat // javaheriThetaNonneg x = y} = 2 := sorry
-
-theorem not_conjugate_of_two_to_one {α : Type*} (g : α → α)
-    (h2 : ∀ z : α, ∃ u₁ u₂ : α, u₁ ≠ u₂ ∧ g u₁ = z ∧ g u₂ = z) :
-    ¬ ∃ Φ : PosRat ≃ α, ∀ x : PosRat, Φ (TPos x) = g (Φ x) := sorry
-
-theorem not_conjugate_of_fixed_point {α : Type*} (g : α → α) (hfix : ∃ z : α, g z = z) :
-    ¬ ∃ Φ : PosRat ≃ α, ∀ x : PosRat, Φ (TPos x) = g (Φ x) := sorry
+    Fintype.card {x : NonnegRat // javaheriPhiNonneg a b ha hb x = y} = 2 := by
+  sorry
 
 theorem not_conjugate_javaheriPhi {a b : ℚ} (ha : 0 < a) (hb : 0 < b) :
-    ¬ ∃ Φ : PosRat ≃ NonnegRat,
-      ∀ x : PosRat, Φ (TPos x) = javaheriPhiNonneg a b ha hb (Φ x) := sorry
+    ¬ ∃ Φ : PosRat ≃ NonnegRat, ∀ x : PosRat, Φ (TPos x) = javaheriPhiNonneg a b ha hb (Φ x) := by
+  sorry
+
+theorem javaheriThetaNonneg_fixes_zero :
+    javaheriThetaNonneg ⟨0, le_rfl⟩ = ⟨0, le_rfl⟩ := by
+  sorry
+
+theorem card_preimage_javaheriTheta (y : NonnegRat) :
+    Fintype.card {x : NonnegRat // javaheriThetaNonneg x = y} = 2 := by
+  sorry
 
 theorem not_conjugate_javaheriTheta :
-    ¬ ∃ Φ : PosRat ≃ NonnegRat,
-      ∀ x : PosRat, Φ (TPos x) = javaheriThetaNonneg (Φ x) := sorry
+    ¬ ∃ Φ : PosRat ≃ NonnegRat, ∀ x : PosRat, Φ (TPos x) = javaheriThetaNonneg (Φ x) := by
+  sorry
 
-/-! ### Part 6: Conjecture 6 Equivalence -/
+/-! ### Proposition 5: Pure-Kernel Cycle Exclusion (`L ≤ 20`), Structural Witnesses, and Exact Orbits -/
 
-theorem mem_fiveCycleFinset_iff {x : ℚ} :
-    x ∈ fiveCycleFinset ↔ x ∈ fiveCycle := sorry
+theorem T_fiveCycle_closes : T^[5] 1 = 1 := by
+  sorry
 
-theorem T_iterate_one_mem_fiveCycleFinset (t : ℕ) :
-    T^[t] 1 ∈ fiveCycleFinset := sorry
+theorem fiveCycle_nodup : fiveCycle.Nodup := by
+  sorry
 
-theorem height_le_three_of_mem_fiveCycleFinset {x : ℚ} (hx : x ∈ fiveCycleFinset) :
-    height x ≤ 3 := sorry
+theorem card_posRatsLeHeight {H : ℕ} (hH : 1 ≤ H) :
+    (posRatsLeHeight H).card = 2 * (∑ h ∈ Finset.Icc 1 H, Nat.totient h) - 1 := by
+  sorry
 
-theorem fiveCycleFinset_reaches_one {x : ℚ} (hx : x ∈ fiveCycleFinset) :
-    ∃ k : ℕ, T^[k] x = 1 := sorry
+theorem T_real_two_cycle_xStar : T_real^[2] xStar = xStar := by
+  sorry
+
+theorem hasDerivAt_BA_xStar :
+    HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar := by
+  sorry
+
+theorem matBA_eigenvector_xStar :
+    Matrix.mulVec !![(0 : ℝ), 1; 3, -1] ![xStar, 1] = (1 / xStar) • ![xStar, 1] := by
+  sorry
+
+theorem siblingT_fiveCycle :
+    siblingT 1 = 2 ∧
+    siblingT 2 = 1 / 3 ∧
+    siblingT (1 / 3) = 2 / 3 ∧
+    siblingT (2 / 3) = 4 / 3 ∧
+    siblingT (4 / 3) = 1 := by
+  sorry
+
+theorem siblingT_fiveCycle_closes : siblingT^[5] 1 = 1 := by
+  sorry
+
+theorem siblingFiveCycle_nodup : siblingFiveCycle.Nodup := by
+  sorry
 
 theorem conjecture6_iff_bounded_and_unique_cycle :
     Conjecture6 ↔
       (∀ x : PosRat, ∃ M : ℕ, ∀ t : ℕ, height (T^[t] x.val) ≤ M) ∧
-      (∀ x : PosRat, ∀ n : ℕ, 0 < n → T^[n] x.val = x.val → x.val ∈ fiveCycleFinset) := sorry
-
-/-! ### Part 7: Proposition 5 — Pure-Kernel Cycle Exclusion (`L ≤ 20`) and Certified Orbits -/
+      (∀ x : PosRat, ∀ n : ℕ, 0 < n → T^[n] x.val = x.val → x.val ∈ fiveCycleFinset) := by
+  sorry
 
 theorem unique_cycle_len_le_20 {x : ℚ} (hx : 0 < x) {L : ℕ} (hL1 : 1 ≤ L) (hL20 : L ≤ 20)
-    (hcyc : T^[L] x = x) : x ∈ fiveCycleFinset := sorry
+    (hcyc : T^[L] x = x) : x ∈ fiveCycleFinset := by
+  sorry
 
 theorem worked_orbit_4_7 :
     T^[6] (4 / 7) = 1 ∧
     (∀ i ≤ 6, height (T^[i] (4 / 7)) ≤ 12) ∧
     height (T^[1] (4 / 7)) = 12 ∧
-    ((Finset.range 6).filter (fun i => T^[i] (4 / 7) ≤ 1 ∧ 3 ∣ (T^[i] (4 / 7)).den)).card = 1 :=
+    ((Finset.range 6).filter (fun i => T^[i] (4 / 7) ≤ 1 ∧ 3 ∣ (T^[i] (4 / 7)).den)).card = 1 := by
   sorry
 
 theorem worked_orbit_2_7 :
     T^[9] (2 / 7) = 1 ∧
     (∀ i ≤ 9, height (T^[i] (2 / 7)) ≤ 21) ∧
     height (T^[4] (2 / 7)) = 21 ∧
-    ((Finset.range 9).filter (fun i => T^[i] (2 / 7) ≤ 1 ∧ 3 ∣ (T^[i] (2 / 7)).den)).card = 2 :=
+    ((Finset.range 9).filter (fun i => T^[i] (2 / 7) ≤ 1 ∧ 3 ∣ (T^[i] (2 / 7)).den)).card = 2 := by
   sorry
 
 theorem worked_orbit_5 :
     T^[17] 5 = 1 ∧
     (∀ i ≤ 17, height (T^[i] 5) ≤ 24) ∧
     height (T^[11] 5) = 24 ∧
-    ((Finset.range 17).filter (fun i => T^[i] 5 ≤ 1 ∧ 3 ∣ (T^[i] 5).den)).card = 2 := sorry
+    ((Finset.range 17).filter (fun i => T^[i] 5 ≤ 1 ∧ 3 ∣ (T^[i] 5).den)).card = 2 := by
+  sorry
 
 theorem worked_orbit_1189_1549 :
     contFrac (1189 / 1549) = [0, 1, 3, 3, 3, 3, 3, 3] ∧
@@ -582,174 +601,53 @@ theorem worked_orbit_1189_1549 :
     (∀ i ≤ 103, height (T^[i] (1189 / 1549)) ≤ 2433927) ∧
     height (T^[51] (1189 / 1549)) = 2433927 ∧
     ((Finset.range 103).filter (fun i =>
-      T^[i] (1189 / 1549) ≤ 1 ∧ 3 ∣ (T^[i] (1189 / 1549)).den)).card = 10 := sorry
+      T^[i] (1189 / 1549) ≤ 1 ∧ 3 ∣ (T^[i] (1189 / 1549)).den)).card = 10 := by
+  sorry
 
 theorem record_orbit_40_469 :
     T^[134] (40 / 469) = 1 ∧
     (∀ i ≤ 134, height (T^[i] (40 / 469)) ≤ 202929) ∧
-    height (T^[43] (40 / 469)) = 202929 := sorry
+    height (T^[43] (40 / 469)) = 202929 := by
+  sorry
 
 theorem record_orbit_901_864 :
     T^[181] (901 / 864) = 1 ∧
     (∀ i ≤ 181, height (T^[i] (901 / 864)) ≤ 8952) ∧
-    height (T^[87] (901 / 864)) = 8952 := sorry
+    height (T^[87] (901 / 864)) = 8952 := by
+  sorry
 
 theorem T4_seven_cycle :
     T4 1 = 4 ∧ T4 4 = 1 / 3 ∧ T4 (1 / 3) = 4 / 3 ∧ T4 (4 / 3) = 3 ∧
     T4 3 = 1 / 2 ∧ T4 (1 / 2) = 2 ∧ T4 2 = 1 ∧ T4^[7] 1 = 1 ∧
-    ([1, 4, 1 / 3, 4 / 3, 3, 1 / 2, 2] : List ℚ).Nodup := sorry
+    ([1, 4, 1 / 3, 4 / 3, 3, 1 / 2, 2] : List ℚ).Nodup := by
+  sorry
 
 theorem T4_extra_40_cycle_203_605 :
     T4^[40] (203 / 605) = 203 / 605 ∧
     (∀ t : ℕ, T4^[t] (203 / 605) ≠ 1) ∧
     (∀ t : ℕ, 203 / 605 ≤ T4^[t] (203 / 605)) ∧
     (∀ t : ℕ, height (T4^[t] (203 / 605)) ≤ 1012) ∧
-    T4^[14] (50 / 83) = 203 / 605 := sorry
+    T4^[14] (50 / 83) = 203 / 605 := by
+  sorry
 
 theorem T4_extra_40_cycle_2216_919 :
     T4^[40] (2216 / 919) = 2216 / 919 ∧
     (∀ t : ℕ, T4^[t] (2216 / 919) ≠ 1) ∧
     (∀ t : ℕ, 1109 / 3309 ≤ T4^[t] (2216 / 919)) ∧
-    (∀ t : ℕ, height (T4^[t] (2216 / 919)) ≤ 11236) := sorry
+    (∀ t : ℕ, height (T4^[t] (2216 / 919)) ≤ 11236) := by
+  sorry
 
 theorem T4_record_climber_82_457 :
     height (T4^[5943] (82 / 457)) = 5931884444394170888628060627757172 ∧
-    T4^[12084] (82 / 457) = 1 := sorry
+    T4^[12084] (82 / 457) = 1 := by
+  sorry
 
 theorem mut2_extra_26_cycle_25_41 :
     mut2^[2] (25 / 41) = 41 / 68 ∧
     mut2^[26] (41 / 68) = 41 / 68 ∧
     mut2^[18] (41 / 68) = 28 / 327 ∧
     (∀ t : ℕ, 28 / 327 ≤ mut2^[t] (41 / 68)) ∧
-    (∀ t : ℕ, mut2^[t] (25 / 41) ≠ 1) := sorry
+    (∀ t : ℕ, mut2^[t] (25 / 41) ≠ 1) := by
+  sorry
 
-/-! ### Part 8: Headline Paper Bundles (Theorems 1–3 and Propositions 4–5) -/
-
-theorem paper_thm1_flip_descent :
-    (∀ {x : ℚ}, 1 < x →
-      (B x).num.natAbs = x.den ∧
-      (B x).den = x.num.natAbs - x.den ∧
-      Nat.Coprime x.den (x.num.natAbs - x.den) ∧
-      height (B x) = max x.den (x.num.natAbs - x.den) ∧
-      height (B x) ≤ height x - 1 ∧
-      height (B x) < height x) ∧
-    (∀ {x : ℚ}, 1 < x →
-      ∃ k : ℕ, 1 ≤ k ∧ k ≤ height x - 1 ∧
-        0 < B^[k] x ∧ B^[k] x ≤ 1 ∧
-        (∀ j < k, 1 < B^[j] x) ∧
-        (∀ j ≤ k, T^[j] x = B^[j] x)) ∧
-    (∀ {x : ℚ}, 1 < x → ¬ (∀ n : ℕ, 1 < B^[n] x)) ∧
-    Irrational phi ∧
-    (∀ {x : ℝ}, 1 < x → ((∀ n : ℕ, 1 < B_real^[n] x) ↔ x = phi)) ∧
-    (∀ {x : ℚ}, 0 < x → IsCanonicalCF (contFrac x) ∧ evalCF (contFrac x) = x) ∧
-    (∀ {a₀ : ℕ} {tail : List ℕ},
-      IsCanonicalCF (a₀ :: tail) → 1 < evalCF (a₀ :: tail) →
-      1 ≤ a₀ ∧
-      (a₀ = 1 → tail ≠ [] ∧ IsCanonicalCF tail ∧
-        B (evalCF (a₀ :: tail)) = evalCF tail ∧ contFrac (B (evalCF (a₀ :: tail))) = tail) ∧
-      (evalCF (a₀ :: tail) = 2 → a₀ = 2 ∧ tail = [] ∧
-        B (evalCF (a₀ :: tail)) = evalCF [1] ∧ contFrac (B (evalCF (a₀ :: tail))) = [1]) ∧
-      (2 ≤ a₀ → evalCF (a₀ :: tail) ≠ 2 →
-        IsCanonicalCF (0 :: (a₀ - 1) :: tail) ∧
-        B (evalCF (a₀ :: tail)) = evalCF (0 :: (a₀ - 1) :: tail) ∧
-        0 < B (evalCF (a₀ :: tail)) ∧ B (evalCF (a₀ :: tail)) < 1 ∧
-        contFrac (B (evalCF (a₀ :: tail))) = 0 :: (a₀ - 1) :: tail)) := sorry
-
-theorem paper_thm2_no_one_circuit :
-    (∀ {n : ℕ}, 1 ≤ n →
-      matB ^ n = (-1 : ℤ) ^ n •
-        !![(Nat.fib (n - 1) : ℤ), -(Nat.fib n : ℤ);
-           -(Nat.fib n : ℤ), (Nat.fib (n + 1) : ℤ)]) ∧
-    (∀ (m : ℕ) {n : ℕ}, 1 ≤ n →
-      Matrix.trace (matB ^ n * matA ^ m) =
-        (-1 : ℤ) ^ n * ((3 : ℤ) ^ m * (Nat.fib (n - 1) : ℤ) + (Nat.fib (n + 1) : ℤ)) ∧
-      Matrix.det (matB ^ n * matA ^ m) = (-1 : ℤ) ^ n * (3 : ℤ) ^ m) ∧
-    (∀ (M : Matrix (Fin 2) (Fin 2) ℤ) (x : ℚ),
-      (M 0 0 : ℚ) * x + (M 0 1 : ℚ) = x * ((M 1 0 : ℚ) * x + (M 1 1 : ℚ)) →
-      Matrix.det M ≠ 0 → |Matrix.trace M| ≤ |Matrix.det M| + 1) ∧
-    (∀ {m n : ℕ}, 1 ≤ m → 1 ≤ n → ∀ x : ℚ, B^[n] (A^[m] x) ≠ x) ∧
-    (∀ {x : ℚ} {m n : ℕ}, 1 ≤ m → 1 ≤ n →
-      T^[m + n] x = x →
-      (∀ i < m, T^[i] x ≤ 1) →
-      (∀ j < n, 1 < T^[m + j] x) → False) ∧
-    (∀ {x : ℚ}, 0 < x → ∀ {L : ℕ}, 1 ≤ L → T^[L] x = x →
-      2 ≤ abTransitions x L ∧ 2 ≤ baTransitions x L) ∧
-    (abTransitions 1 5 = 2 ∧ baTransitions 1 5 = 2) := sorry
-
-theorem paper_thm3_k2_convergence :
-    (∀ {x : ℚ}, 0 < x → ∃ t : ℕ, T2^[t] x = 1) ∧
-    (T2 1 = 2 ∧ T2 2 = 1 ∧ T2^[2] 1 = 1) ∧
-    (∀ {x : ℚ}, 0 < x → ∀ {L : ℕ}, 1 ≤ L → T2^[L] x = x → x = 1 ∨ x = 2) ∧
-    (∀ {x : ℚ}, 0 < x → x ≠ 1 → ∀ t : ℕ, height (T2^[t] x) ≤ 2 * height x - 2) ∧
-    (T2 (249 / 499) = 498 / 499 ∧
-      T2 (498 / 499) = 996 / 499 ∧
-      height (249 / 499) = 499 ∧
-      height (T2^[2] (249 / 499)) = 996 ∧
-      height (T2^[2] (249 / 499)) = 2 * height (249 / 499) - 2) := sorry
-
-theorem paper_prop4_non_conjugacy :
-    (∀ {y : PosRat}, y.val ≤ 3 → Nat.card {x : PosRat // TPos x = y} = 2) ∧
-    (∀ {y : PosRat}, 3 < y.val → Nat.card {x : PosRat // TPos x = y} = 1) ∧
-    (∀ {x : ℚ}, 0 < x → T x ≠ x) ∧
-    (∀ {a b : ℚ} (ha : 0 < a) (hb : 0 < b),
-      javaheriPhiNonneg a b ha hb ⟨0, le_rfl⟩ = ⟨0, le_rfl⟩ ∧
-      (∀ y : NonnegRat, Nat.card {x : NonnegRat // javaheriPhiNonneg a b ha hb x = y} = 2) ∧
-      ¬ ∃ Φ : PosRat ≃ NonnegRat,
-        ∀ x : PosRat, Φ (TPos x) = javaheriPhiNonneg a b ha hb (Φ x)) ∧
-    (javaheriThetaNonneg ⟨0, le_rfl⟩ = ⟨0, le_rfl⟩ ∧
-      (∀ y : NonnegRat, Nat.card {x : NonnegRat // javaheriThetaNonneg x = y} = 2) ∧
-      ¬ ∃ Φ : PosRat ≃ NonnegRat,
-        ∀ x : PosRat, Φ (TPos x) = javaheriThetaNonneg (Φ x)) := sorry
-
-theorem paper_prop5_cycles_and_witnesses :
-    (T 1 = 3 ∧ T 3 = 1 / 2 ∧ T (1 / 2) = 3 / 2 ∧ T (3 / 2) = 2 ∧ T 2 = 1 ∧
-      T^[5] 1 = 1 ∧ fiveCycle.Nodup) ∧
-    (∀ {H : ℕ}, 1 ≤ H →
-      (posRatsLeHeight H).card = 2 * (∑ h ∈ Finset.Icc 1 H, Nat.totient h) - 1) ∧
-    (0 < xStar ∧ xStar < 1 ∧ 1 < 3 * xStar ∧
-      T_real xStar = 3 * xStar ∧ T_real (3 * xStar) = xStar ∧ T_real^[2] xStar = xStar ∧
-      HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar ∧
-      -(7 + Real.sqrt 13) / 6 < -1 ∧
-      Matrix.mulVec !![(0 : ℝ), 1; 3, -1] ![xStar, 1] = (1 / xStar) • ![xStar, 1]) ∧
-    (siblingT 1 = 2 ∧ siblingT 2 = 1 / 3 ∧ siblingT (1 / 3) = 2 / 3 ∧
-      siblingT (2 / 3) = 4 / 3 ∧ siblingT (4 / 3) = 1 ∧
-      siblingT^[5] 1 = 1 ∧ siblingFiveCycle.Nodup) ∧
-    (Conjecture6 ↔
-      (∀ x : PosRat, ∃ M : ℕ, ∀ t : ℕ, height (T^[t] x.val) ≤ M) ∧
-      (∀ x : PosRat, ∀ n : ℕ, 0 < n → T^[n] x.val = x.val → x.val ∈ fiveCycleFinset)) ∧
-    (∀ {x : ℚ}, 0 < x → ∀ {L : ℕ}, 1 ≤ L → L ≤ 20 → T^[L] x = x → x ∈ fiveCycleFinset) ∧
-    (T^[6] (4 / 7) = 1 ∧ (∀ i ≤ 6, height (T^[i] (4 / 7)) ≤ 12) ∧
-      height (T^[1] (4 / 7)) = 12 ∧
-      ((Finset.range 6).filter (fun i => T^[i] (4 / 7) ≤ 1 ∧ 3 ∣ (T^[i] (4 / 7)).den)).card = 1) ∧
-    (T^[9] (2 / 7) = 1 ∧ (∀ i ≤ 9, height (T^[i] (2 / 7)) ≤ 21) ∧
-      height (T^[4] (2 / 7)) = 21 ∧
-      ((Finset.range 9).filter (fun i => T^[i] (2 / 7) ≤ 1 ∧ 3 ∣ (T^[i] (2 / 7)).den)).card = 2) ∧
-    (T^[17] 5 = 1 ∧ (∀ i ≤ 17, height (T^[i] 5) ≤ 24) ∧
-      height (T^[11] 5) = 24 ∧
-      ((Finset.range 17).filter (fun i => T^[i] 5 ≤ 1 ∧ 3 ∣ (T^[i] 5).den)).card = 2) ∧
-    (contFrac (1189 / 1549) = [0, 1, 3, 3, 3, 3, 3, 3] ∧
-      T^[103] (1189 / 1549) = 1 ∧
-      (∀ i ≤ 103, height (T^[i] (1189 / 1549)) ≤ 2433927) ∧
-      height (T^[51] (1189 / 1549)) = 2433927 ∧
-      ((Finset.range 103).filter (fun i =>
-        T^[i] (1189 / 1549) ≤ 1 ∧ 3 ∣ (T^[i] (1189 / 1549)).den)).card = 10) ∧
-    (T^[134] (40 / 469) = 1 ∧ (∀ i ≤ 134, height (T^[i] (40 / 469)) ≤ 202929) ∧
-      height (T^[43] (40 / 469)) = 202929) ∧
-    (T^[181] (901 / 864) = 1 ∧ (∀ i ≤ 181, height (T^[i] (901 / 864)) ≤ 8952) ∧
-      height (T^[87] (901 / 864)) = 8952) ∧
-    (T4 1 = 4 ∧ T4 4 = 1 / 3 ∧ T4 (1 / 3) = 4 / 3 ∧ T4 (4 / 3) = 3 ∧
-      T4 3 = 1 / 2 ∧ T4 (1 / 2) = 2 ∧ T4 2 = 1 ∧ T4^[7] 1 = 1 ∧
-      ([1, 4, 1 / 3, 4 / 3, 3, 1 / 2, 2] : List ℚ).Nodup) ∧
-    (T4^[40] (203 / 605) = 203 / 605 ∧ (∀ t : ℕ, T4^[t] (203 / 605) ≠ 1) ∧
-      (∀ t : ℕ, 203 / 605 ≤ T4^[t] (203 / 605)) ∧
-      (∀ t : ℕ, height (T4^[t] (203 / 605)) ≤ 1012) ∧ T4^[14] (50 / 83) = 203 / 605) ∧
-    (T4^[40] (2216 / 919) = 2216 / 919 ∧ (∀ t : ℕ, T4^[t] (2216 / 919) ≠ 1) ∧
-      (∀ t : ℕ, 1109 / 3309 ≤ T4^[t] (2216 / 919)) ∧
-      (∀ t : ℕ, height (T4^[t] (2216 / 919)) ≤ 11236)) ∧
-    (height (T4^[5943] (82 / 457)) = 5931884444394170888628060627757172 ∧
-      T4^[12084] (82 / 457) = 1) ∧
-    (mut2^[2] (25 / 41) = 41 / 68 ∧ mut2^[26] (41 / 68) = 41 / 68 ∧
-      mut2^[18] (41 / 68) = 28 / 327 ∧ (∀ t : ℕ, 28 / 327 ≤ mut2^[t] (41 / 68)) ∧
-      (∀ t : ℕ, mut2^[t] (25 / 41) ≠ 1)) := sorry
-
-end TripleOrFlipChallenge
+end TripleOrFlip

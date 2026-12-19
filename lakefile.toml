@@ -1,6 +1,6 @@
 name = "triple_or_subtract_one_and_flip"
 version = "0.1.0"
-defaultTargets = ["TripleOrFlip", "TripleOrFlip.PaperDraft3", "Challenge", "Solution"]
+defaultTargets = ["TripleOrFlip"]
 
 [leanOptions]
 autoImplicit = false
@@ -16,8 +16,6 @@ name = "TripleOrFlip"
 
 [[lean_lib]]
 name = "Challenge"
-roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]

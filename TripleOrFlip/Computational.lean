@@ -15,23 +15,27 @@ import Mathlib.Tactic
 /-!
 # Proposition 5(1) & Exact Orbit Witnesses (`Computational.lean`)
 
-Pure-kernel verification (`0 sorry`, `0 native_decide`, `0 set_option`) of every worked
-orbit, sharp-edge record, and negative-mutation control in Proposition 5 and Section 4,
+Pure-kernel verification (`0 sorry`, `0 native_decide`, `0 set_option`) of individual witness
+orbit statistics for the worked orbits, externally computed sharp-edge record candidates, and
+negative-mutation control in Proposition 5 and Section 4,
 using `WellFounded.fix`-free reduced-pair steps (`% 2`, `% 3`, `% 4` only) and logarithmic-depth
 binary divide-and-conquer evaluation (`iterBin`, `maxHeightBin`, `cancelsBin3`):
 - Worked orbits of `T`: `4/7` (6 steps, peak 12 at step 1, 1 cancellation), `2/7` (9 steps,
   peak 21 at step 4, 2 cancellations), `5` (17 steps, peak 24 at step 11, 2 cancellations),
   and `1189/1549` (103 steps, peak 2,433,927 at step 51, 10 cancellations, canonical CF
   `[0, 1, 3, 3, 3, 3, 3, 3]`).
-- Sharp-edge `k = 3` records: `40/469` (134 steps, peak 202,929 at step 43) and `901/864`
-  (181 steps, peak 8,952 at step 87).
+- Witness orbits for externally computed sharp-edge `k = 3` record candidates: `40/469` (134
+  steps, peak 202,929 at step 43) and `901/864` (181 steps, peak 8,952 at step 87); Lean
+  certifies these individual witness orbit statistics, while record-holder status over
+  `H ≤ 500` / `H ≤ 1000` is externally computed.
 - Companion `k = 4` (`T4 := Tk 4`):
   - 7-cycle through `1` (`[1, 4, 1/3, 4/3, 3, 1/2, 2]`),
   - Extra 40-cycle through `203/605` (disjoint from `1`, min `203/605`, max height `1,012`,
     entered from `50/83` at step 14),
   - Second extra 40-cycle at `2216/919` (disjoint from `1`, min `1109/3309`, max height `11,236`),
-  - Record climber `82/457` (12,084 steps to `1`, 34-digit peak
-    `5931884444394170888628060627757172` at step 5,943).
+  - Climber witness `82/457` (externally classified record climber; Lean certifies attainment of
+    the 34-digit height `5931884444394170888628060627757172` at step 5,943 and arrival at `1`
+    at step 12,084, not maximality over intervening heights).
 - Negative-mutation control `mut2` (`3x` for `x ≤ 1`, `1/(2x - 2)` for `x > 1`):
   `25/41` enters a 26-cycle disjoint from `1` at step 2 with minimum `28/327`.
 -/
@@ -886,10 +890,11 @@ theorem worked_orbit_1189_1549 :
     rw [show (51 + 52 : ℕ) = 103 by rfl, hmid.2.2.2.1, hc1, hc2] at hsp
     exact hsp
 
-/-! ### Sharp-Edge `k = 3` Records (`40/469` and `901/864`) -/
+/-! ### Witness Orbits for Externally Computed Sharp-Edge `k = 3` Records (`40/469` and `901/864`) -/
 
-/-- `H ≤ 500` & `H ≤ 1000` climb-ratio record for `T`: `40/469` reaches `1` in 134 steps
-with peak height `202,929` at step `43`. -/
+/-- Witness orbit for `40/469` (externally computed `H ≤ 500` & `H ≤ 1000` climb-ratio record
+holder for `T`; Lean certifies only this individual orbit's statistics): `40/469` reaches `1`
+in 134 steps with peak height `202,929` at step `43`. -/
 theorem record_orbit_40_469 :
     T^[134] (40 / 469) = 1 ∧
     (∀ i ≤ 134, height (T^[i] (40 / 469)) ≤ 202929) ∧
@@ -922,8 +927,9 @@ theorem record_orbit_40_469 :
       exact hm2 (i - 43) (by omega)
   · rw [hq0, hmid.2.2.2.2.2.2]; decide
 
-/-- `H ≤ 1000` longest-orbit record for `T`: `901/864` reaches `1` in 181 steps
-with peak height `8,952` at step `87`. -/
+/-- Witness orbit for `901/864` (externally computed `H ≤ 1000` longest-orbit record holder
+for `T`; Lean certifies only this individual orbit's statistics): `901/864` reaches `1` in
+181 steps with peak height `8,952` at step `87`. -/
 theorem record_orbit_901_864 :
     T^[181] (901 / 864) = 1 ∧
     (∀ i ≤ 181, height (T^[i] (901 / 864)) ≤ 8952) ∧
@@ -1108,7 +1114,7 @@ theorem T4_extra_40_cycle_2216_919 :
     rw [hmax, ← hmod] at hle
     norm_num at ht; rw [ht]; exact hle
 
-/-! ### Record 34-Digit Climber `82/457` under `T_4` (via `Climber82457` strict 50-step hops) -/
+/-! ### Climber Witness `82/457` under `T_4` (via `Climber82457` strict 50-step hops) -/
 
 private theorem checkSteps4_sound :
     ∀ (n p q pt qt : ℕ),
@@ -1154,8 +1160,10 @@ private theorem checkHops4_sound :
       rw [add_comm, Function.iterate_add_apply, hstep, hrest]
     · exact Bool.noConfusion h
 
-/-- `k = 4` record climber `82/457`: hits the 34-digit height `5931884444394170888628060627757172`
-at step `5,943` and reaches `1` at step `12,084`. -/
+/-- Witness orbit for `k = 4` climber `82/457` (externally computed record classification):
+certifies that the orbit attains the 34-digit height `5931884444394170888628060627757172` at
+step `5,943` and arrives at `1` at step `12,084` (maximality over intervening heights is not
+certified by this theorem). -/
 theorem T4_record_climber_82_457 :
     height (T4^[5943] (82 / 457)) = 5931884444394170888628060627757172 ∧
     T4^[12084] (82 / 457) = 1 := by

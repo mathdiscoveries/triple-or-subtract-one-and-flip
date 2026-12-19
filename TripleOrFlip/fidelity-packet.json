@@ -1,0 +1,1131 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.A",
+      "type": "ℚ → ℚ",
+      "value": "fun (x : ℚ) => 3 * x"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.A_real.eq_1",
+          "statement": "∀ (x : ℝ), TripleOrFlip.A_real x = 3 * x"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.A_real",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => 3 * x"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.B",
+      "type": "ℚ → ℚ",
+      "value": "fun (x : ℚ) => 1 / (x - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.B_real",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => 1 / (x - 1)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "TripleOrFlip.Branch.A",
+          "type": "TripleOrFlip.Branch"
+        },
+        {
+          "arguments": [],
+          "name": "TripleOrFlip.Branch.B",
+          "type": "TripleOrFlip.Branch"
+        }
+      ],
+      "kind": "inductive",
+      "name": "TripleOrFlip.Branch",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.Conjecture6",
+      "type": "Prop",
+      "value": "∀ (x : TripleOrFlip.PosRat), ∃ (t : ℕ), TripleOrFlip.T^[t] ↑x = 1",
+      "value_typed": "∀ (x : TripleOrFlip.PosRat), ∃ (t : ℕ), TripleOrFlip.T^[t] (↑x : ℚ) = 1"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.IsCanonicalCF",
+      "type": "List ℕ → Prop",
+      "value": "fun (x : List ℕ) =>\n  match x with\n  | [] => False\n  | [head] => True\n  | head :: b :: rest => TripleOrFlip.IsCanonicalTail (b :: rest)"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.IsCanonicalTail.eq_1",
+          "statement": "TripleOrFlip.IsCanonicalTail [] = True"
+        },
+        {
+          "name": "TripleOrFlip.IsCanonicalTail.eq_2",
+          "statement": "∀ (a : ℕ), TripleOrFlip.IsCanonicalTail [a] = (2 ≤ a)"
+        },
+        {
+          "name": "TripleOrFlip.IsCanonicalTail.eq_3",
+          "statement": "∀ (a b : ℕ) (rest : List ℕ), TripleOrFlip.IsCanonicalTail (a :: b :: rest) = (1 ≤ a ∧ TripleOrFlip.IsCanonicalTail (b :: rest))"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.IsCanonicalTail",
+      "type": "List ℕ → Prop",
+      "value": "fun (x : List ℕ) => List.brecOn x TripleOrFlip.IsCanonicalTail._f"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.NonnegRat",
+      "type": "Type",
+      "value": "{ x : ℚ // 0 ≤ x }"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.PosRat",
+      "type": "Type",
+      "value": "{ x : ℚ // 0 < x }"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.T",
+      "type": "ℚ → ℚ",
+      "value": "fun (x : ℚ) => TripleOrFlip.Tk 3 x"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.T2",
+      "type": "ℚ → ℚ",
+      "value": "fun (x : ℚ) => TripleOrFlip.Tk 2 x"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.T4",
+      "type": "ℚ → ℚ",
+      "value": "fun (x : ℚ) => TripleOrFlip.Tk 4 x"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.TPos.eq_1",
+          "statement": "∀ (x : TripleOrFlip.PosRat), TripleOrFlip.TPos x = TripleOrFlip.TkPos 3 TripleOrFlip.TPos._proof_1 x"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.TPos",
+      "type": "TripleOrFlip.PosRat → TripleOrFlip.PosRat",
+      "value": "fun (x : TripleOrFlip.PosRat) => TripleOrFlip.TkPos 3 TripleOrFlip.TPos._proof_1 x"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.T_real",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => if x ≤ 1 then 3 * x else 1 / (x - 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.Tk",
+      "type": "ℕ → ℚ → ℚ",
+      "value": "fun (k : ℕ) (x : ℚ) => if x ≤ 1 then ↑k * x else 1 / (x - 1)",
+      "value_typed": "fun (k : ℕ) (x : ℚ) => if x ≤ 1 then (↑k : ℚ) * x else 1 / (x - 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.TkPos.eq_1",
+          "statement": "∀ (k : ℕ) (hk : 1 ≤ k) (x : TripleOrFlip.PosRat), TripleOrFlip.TkPos k hk x = ⟨TripleOrFlip.Tk k (↑x : ℚ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.TkPos",
+      "type": "(k : ℕ) → 1 ≤ k → TripleOrFlip.PosRat → TripleOrFlip.PosRat",
+      "value": "fun (k : ℕ) (hk : 1 ≤ k) (x : TripleOrFlip.PosRat) => ⟨TripleOrFlip.Tk k ↑x, ⋯⟩",
+      "value_typed": "fun (k : ℕ) (hk : 1 ≤ k) (x : TripleOrFlip.PosRat) => ⟨TripleOrFlip.Tk k (↑x : ℚ), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.abTransitions",
+      "type": "ℚ → ℕ → ℕ",
+      "value": "fun (x : ℚ) (L : ℕ) =>\n  {i ∈ Finset.range L |\n      TripleOrFlip.branchOf (TripleOrFlip.T^[i] x) = TripleOrFlip.Branch.A ∧\n        TripleOrFlip.branchOf (TripleOrFlip.T^[(i + 1) % L] x) = TripleOrFlip.Branch.B}.card"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.baTransitions",
+      "type": "ℚ → ℕ → ℕ",
+      "value": "fun (x : ℚ) (L : ℕ) =>\n  {i ∈ Finset.range L |\n      TripleOrFlip.branchOf (TripleOrFlip.T^[i] x) = TripleOrFlip.Branch.B ∧\n        TripleOrFlip.branchOf (TripleOrFlip.T^[(i + 1) % L] x) = TripleOrFlip.Branch.A}.card"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.branchOf",
+      "type": "ℚ → TripleOrFlip.Branch",
+      "value": "fun (x : ℚ) => if x ≤ 1 then TripleOrFlip.Branch.A else TripleOrFlip.Branch.B"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.contFrac",
+      "type": "ℚ → List ℕ",
+      "value": "fun (x : ℚ) => TripleOrFlip.contFracAux x.num.natAbs x.den"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.contFracAux.eq_1",
+          "statement": "∀ (p q : ℕ), TripleOrFlip.contFracAux p q = if _hq : q = 0 then [] else p / q :: TripleOrFlip.contFracAux q (p % q)"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.contFracAux",
+      "type": "ℕ → ℕ → List ℕ",
+      "value": "fun (p q : ℕ) => TripleOrFlip.contFracAux._unary ⟨p, q⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.evalCF.eq_1",
+          "statement": "TripleOrFlip.evalCF [] = 0"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℚ"
+          ],
+          "name": "TripleOrFlip.evalCF.eq_2",
+          "statement": "∀ (a : ℕ), TripleOrFlip.evalCF [a] = (↑a : ℚ)"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℚ"
+          ],
+          "name": "TripleOrFlip.evalCF.eq_3",
+          "statement": "∀ (a b : ℕ) (rest : List ℕ), TripleOrFlip.evalCF (a :: b :: rest) = (↑a : ℚ) + 1 / TripleOrFlip.evalCF (b :: rest)"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.evalCF",
+      "type": "List ℕ → ℚ",
+      "value": "fun (x : List ℕ) => List.brecOn x TripleOrFlip.evalCF._f"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.fiveCycle",
+      "type": "List ℚ",
+      "value": "[1, 3, 1 / 2, 3 / 2, 2]"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.fiveCycleFinset",
+      "type": "Finset ℚ",
+      "value": "{1, 3, 1 / 2, 3 / 2, 2}"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.height",
+      "type": "ℚ → ℕ",
+      "value": "fun (x : ℚ) => max x.num.natAbs x.den"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.instDecidableEqBranch.eq_1",
+          "statement": "∀ (x y : TripleOrFlip.Branch), TripleOrFlip.instDecidableEqBranch x y = if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "TripleOrFlip.instDecidableEqBranch",
+      "type": "DecidableEq TripleOrFlip.Branch",
+      "value": "fun (x y : TripleOrFlip.Branch) => if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+    },
+    {
+      "kind": "instance",
+      "name": "TripleOrFlip.instFintypePreimageJavaheri",
+      "type": "(a b : ℚ) →\n  (ha : 0 < a) →\n    (hb : 0 < b) →\n      (y : TripleOrFlip.NonnegRat) →\n        Fintype { x : TripleOrFlip.NonnegRat // TripleOrFlip.javaheriPhiNonneg a b ha hb x = y }",
+      "value": "fun (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (y : TripleOrFlip.NonnegRat) =>\n  Fintype.ofFinset (TripleOrFlip.preimagesJavaheri a b ha hb y) ⋯"
+    },
+    {
+      "kind": "instance",
+      "name": "TripleOrFlip.instFintypePreimageTPos",
+      "type": "(y : TripleOrFlip.PosRat) → Fintype { x : TripleOrFlip.PosRat // TripleOrFlip.TPos x = y }",
+      "value": "fun (y : TripleOrFlip.PosRat) => Fintype.ofFinset (TripleOrFlip.preimagesTPos y) ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.javaheriPhi",
+      "type": "ℚ → ℚ → ℚ → ℚ",
+      "value": "fun (a b x : ℚ) => if 1 ≤ x then (x - 1) / a else b * x / (1 - x)"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.javaheriPhiNonneg.eq_1",
+          "statement": "∀ (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (x : TripleOrFlip.NonnegRat), TripleOrFlip.javaheriPhiNonneg a b ha hb x = ⟨TripleOrFlip.javaheriPhi a b (↑x : ℚ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.javaheriPhiNonneg",
+      "type": "(a b : ℚ) → 0 < a → 0 < b → TripleOrFlip.NonnegRat → TripleOrFlip.NonnegRat",
+      "value": "fun (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (x : TripleOrFlip.NonnegRat) => ⟨TripleOrFlip.javaheriPhi a b ↑x, ⋯⟩",
+      "value_typed": "fun (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (x : TripleOrFlip.NonnegRat) => ⟨TripleOrFlip.javaheriPhi a b (↑x : ℚ), ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.javaheriPre1.eq_1",
+          "statement": "∀ (a : ℚ) (ha : 0 < a) (y : TripleOrFlip.NonnegRat), TripleOrFlip.javaheriPre1 a ha y = ⟨a * (↑y : ℚ) + 1, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.javaheriPre1",
+      "type": "(a : ℚ) → 0 < a → TripleOrFlip.NonnegRat → TripleOrFlip.NonnegRat",
+      "value": "fun (a : ℚ) (ha : 0 < a) (y : TripleOrFlip.NonnegRat) => ⟨a * ↑y + 1, ⋯⟩",
+      "value_typed": "fun (a : ℚ) (ha : 0 < a) (y : TripleOrFlip.NonnegRat) => ⟨a * (↑y : ℚ) + 1, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.javaheriPre2.eq_1",
+          "statement": "∀ (b : ℚ) (hb : 0 < b) (y : TripleOrFlip.NonnegRat), TripleOrFlip.javaheriPre2 b hb y = ⟨(↑y : ℚ) / ((↑y : ℚ) + b), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.javaheriPre2",
+      "type": "(b : ℚ) → 0 < b → TripleOrFlip.NonnegRat → TripleOrFlip.NonnegRat",
+      "value": "fun (b : ℚ) (hb : 0 < b) (y : TripleOrFlip.NonnegRat) => ⟨↑y / (↑y + b), ⋯⟩",
+      "value_typed": "fun (b : ℚ) (hb : 0 < b) (y : TripleOrFlip.NonnegRat) => ⟨(↑y : ℚ) / ((↑y : ℚ) + b), ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.javaheriThetaNonneg.eq_1",
+          "statement": "TripleOrFlip.javaheriThetaNonneg = TripleOrFlip.javaheriPhiNonneg 3 2 TripleOrFlip.javaheriThetaNonneg._proof_1 TripleOrFlip.javaheriThetaNonneg._proof_2"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.javaheriThetaNonneg",
+      "type": "TripleOrFlip.NonnegRat → TripleOrFlip.NonnegRat",
+      "value": "TripleOrFlip.javaheriPhiNonneg 3 2 TripleOrFlip.javaheriThetaNonneg._proof_1 TripleOrFlip.javaheriThetaNonneg._proof_2"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.matA",
+      "type": "Matrix (Fin 2) (Fin 2) ℤ",
+      "value": "!![3, 0; 0, 1]"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.matB",
+      "type": "Matrix (Fin 2) (Fin 2) ℤ",
+      "value": "!![0, 1; 1, -1]"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.mut2",
+      "type": "ℚ → ℚ",
+      "value": "fun (x : ℚ) => if x ≤ 1 then 3 * x else 1 / (2 * x - 2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.phi.eq_1",
+          "statement": "TripleOrFlip.phi = (1 + √5) / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.phi",
+      "type": "ℝ",
+      "value": "(1 + √5) / 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.posRatsLeHeight",
+      "type": "ℕ → Finset ℚ",
+      "value": "fun (H : ℕ) =>\n  Finset.image (fun (pq : ℕ × ℕ) => ↑pq.1 / ↑pq.2) ({pq ∈ Finset.Icc 1 H ×ˢ Finset.Icc 1 H | pq.1.Coprime pq.2})",
+      "value_typed": "fun (H : ℕ) =>\n  Finset.image (fun (pq : ℕ × ℕ) => (↑pq.1 : ℚ) / (↑pq.2 : ℚ))\n    ({pq ∈ Finset.Icc 1 H ×ˢ Finset.Icc 1 H | pq.1.Coprime pq.2})"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.preA.eq_1",
+          "statement": "∀ (y : TripleOrFlip.PosRat), TripleOrFlip.preA y = ⟨(↑y : ℚ) / 3, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.preA",
+      "type": "TripleOrFlip.PosRat → TripleOrFlip.PosRat",
+      "value": "fun (y : TripleOrFlip.PosRat) => ⟨↑y / 3, ⋯⟩",
+      "value_typed": "fun (y : TripleOrFlip.PosRat) => ⟨(↑y : ℚ) / 3, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.preB.eq_1",
+          "statement": "∀ (y : TripleOrFlip.PosRat), TripleOrFlip.preB y = ⟨1 + 1 / (↑y : ℚ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.preB",
+      "type": "TripleOrFlip.PosRat → TripleOrFlip.PosRat",
+      "value": "fun (y : TripleOrFlip.PosRat) => ⟨1 + 1 / ↑y, ⋯⟩",
+      "value_typed": "fun (y : TripleOrFlip.PosRat) => ⟨1 + 1 / (↑y : ℚ), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.preimagesJavaheri",
+      "type": "(a b : ℚ) → 0 < a → 0 < b → TripleOrFlip.NonnegRat → Finset TripleOrFlip.NonnegRat",
+      "value": "fun (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (y : TripleOrFlip.NonnegRat) =>\n  {TripleOrFlip.javaheriPre1 a ha y, TripleOrFlip.javaheriPre2 b hb y}"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.preimagesTPos",
+      "type": "TripleOrFlip.PosRat → Finset TripleOrFlip.PosRat",
+      "value": "fun (y : TripleOrFlip.PosRat) => if ↑y ≤ 3 then {TripleOrFlip.preA y, TripleOrFlip.preB y} else {TripleOrFlip.preB y}",
+      "value_typed": "fun (y : TripleOrFlip.PosRat) =>\n  if (↑y : ℚ) ≤ 3 then {TripleOrFlip.preA y, TripleOrFlip.preB y} else {TripleOrFlip.preB y}"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.siblingFiveCycle",
+      "type": "List ℚ",
+      "value": "[1, 2, 1 / 3, 2 / 3, 4 / 3]"
+    },
+    {
+      "kind": "def",
+      "name": "TripleOrFlip.siblingT",
+      "type": "ℚ → ℚ",
+      "value": "fun (x : ℚ) => if x ≤ 1 then 2 * x else 1 / (3 * x - 3)"
+    },
+    {
+      "equations": [
+        {
+          "name": "TripleOrFlip.xStar.eq_1",
+          "statement": "TripleOrFlip.xStar = (1 + √13) / 6"
+        }
+      ],
+      "kind": "def",
+      "name": "TripleOrFlip.xStar",
+      "type": "ℝ",
+      "value": "(1 + √13) / 6"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "TripleOrFlip.B",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.B_coprime",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.B_num_den",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.B_real",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.T2_height_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.T2_tightness_249_499",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.T2_tightness_249_499",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.T4_extra_40_cycle_203_605",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.T4_extra_40_cycle_2216_919",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.T4_record_climber_82_457",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.T4_seven_cycle",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.T_real",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.Tk",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.Tk.eq_1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.abTransitions",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.baTransitions",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.card_posRatsLeHeight",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.contFracAux.eq_def",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.contFracAux.eq_def",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.fiveCycle",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.fiveCycleFinset",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.flip_cf_shift",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.flip_finite_return",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.flip_height_descent",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TripleOrFlip.javaheriPhi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.javaheriPhi.eq_1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.javaheriPre2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.javaheriPre2.eq_1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.matBA_eigenvector_xStar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.matB_pow",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.mut2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.mut2_extra_26_cycle_25_41",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.phi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.phi",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TripleOrFlip.posRatsLeHeight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.preA",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.preA.eq_1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.preB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.preB.eq_1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.record_orbit_40_469",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.record_orbit_901_864",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.siblingFiveCycle",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.siblingT",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.siblingT_fiveCycle",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.trace_matB_pow_mul_matA_pow",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TripleOrFlip.worked_orbit_1189_1549",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.worked_orbit_2_7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.worked_orbit_4_7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.xStar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.xStar",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "TripleOrFlip.B_coprime",
+      "statement": "∀ {x : ℚ}, 1 < x → x.den.Coprime (x.num.natAbs - x.den)",
+      "statement_sha256": "d34b7e4db443108f21e6b4e85e16422d3514fb8281f55e66258ef094422374b0"
+    },
+    {
+      "name": "TripleOrFlip.B_num_den",
+      "statement": "∀ {x : ℚ}, 1 < x → (TripleOrFlip.B x).num.natAbs = x.den ∧ (TripleOrFlip.B x).den = x.num.natAbs - x.den",
+      "statement_sha256": "7de369c0cb6041b8535a2c35b3ff8d43bb300f20431714aa3abc9b554d3e7b19"
+    },
+    {
+      "name": "TripleOrFlip.T2_height_bound",
+      "statement": "∀ {x : ℚ}, 0 < x → x ≠ 1 → ∀ (t : ℕ), TripleOrFlip.height (TripleOrFlip.T2^[t] x) ≤ 2 * TripleOrFlip.height x - 2",
+      "statement_sha256": "93446fa69dc3a15758a529162487f02d928ce5497e84f59898b3e982b531e65d"
+    },
+    {
+      "name": "TripleOrFlip.T2_reaches_one",
+      "statement": "∀ {x : ℚ}, 0 < x → ∃ (t : ℕ), TripleOrFlip.T2^[t] x = 1",
+      "statement_sha256": "ef3d89a22a19904eec90a1dd138b57e62388385905ae084d3b74b3d3e8e7ec2f"
+    },
+    {
+      "name": "TripleOrFlip.T2_tightness_249_499",
+      "statement": "TripleOrFlip.T2 (249 / 499) = 498 / 499 ∧ TripleOrFlip.T2 (498 / 499) = 996 / 499 ∧ TripleOrFlip.height (249 / 499) = 499 ∧ TripleOrFlip.height (TripleOrFlip.T2^[2] (249 / 499)) = 996 ∧ TripleOrFlip.height (TripleOrFlip.T2^[2] (249 / 499)) = 2 * TripleOrFlip.height (249 / 499) - 2",
+      "statement_sha256": "6d5253ec47f25ba96c87ddfee976025aac08928026ad455139e1f4fead1a3716"
+    },
+    {
+      "name": "TripleOrFlip.T2_two_cycle_closes",
+      "statement": "TripleOrFlip.T2^[2] 1 = 1",
+      "statement_sha256": "12866b594ea2b34a410740c2024475e5a87483bde8353c47119ac990d1750053"
+    },
+    {
+      "name": "TripleOrFlip.T2_unique_cycle",
+      "statement": "∀ {x : ℚ}, 0 < x → ∀ {L : ℕ}, 1 ≤ L → TripleOrFlip.T2^[L] x = x → x = 1 ∨ x = 2",
+      "statement_sha256": "e7cfdcc3894e2c5fc38538755c1418686c1c3f11ab69146aaea816b7be437f77"
+    },
+    {
+      "name": "TripleOrFlip.T4_extra_40_cycle_203_605",
+      "statement": "TripleOrFlip.T4^[40] (203 / 605) = 203 / 605 ∧ (∀ (t : ℕ), TripleOrFlip.T4^[t] (203 / 605) ≠ 1) ∧ (∀ (t : ℕ), 203 / 605 ≤ TripleOrFlip.T4^[t] (203 / 605)) ∧ (∀ (t : ℕ), TripleOrFlip.height (TripleOrFlip.T4^[t] (203 / 605)) ≤ 1012) ∧ TripleOrFlip.T4^[14] (50 / 83) = 203 / 605",
+      "statement_sha256": "d1783e26e46e4726fc6e26bbb651723c8ca7f45a0dd0a814e92fe15a9590e833"
+    },
+    {
+      "name": "TripleOrFlip.T4_extra_40_cycle_2216_919",
+      "statement": "TripleOrFlip.T4^[40] (2216 / 919) = 2216 / 919 ∧ (∀ (t : ℕ), TripleOrFlip.T4^[t] (2216 / 919) ≠ 1) ∧ (∀ (t : ℕ), 1109 / 3309 ≤ TripleOrFlip.T4^[t] (2216 / 919)) ∧ ∀ (t : ℕ), TripleOrFlip.height (TripleOrFlip.T4^[t] (2216 / 919)) ≤ 11236",
+      "statement_sha256": "e401c14147cf8c5caafe41007d782d28d0e00bed137f35d2a3507611161dc7aa"
+    },
+    {
+      "name": "TripleOrFlip.T4_record_climber_82_457",
+      "statement": "TripleOrFlip.height (TripleOrFlip.T4^[5943] (82 / 457)) = 5931884444394170888628060627757172 ∧ TripleOrFlip.T4^[12084] (82 / 457) = 1",
+      "statement_sha256": "e1365d3641115483b70e749d4856c7d71dd90e2d972736107a4ad3443ed0644b"
+    },
+    {
+      "name": "TripleOrFlip.T4_seven_cycle",
+      "statement": "TripleOrFlip.T4 1 = 4 ∧ TripleOrFlip.T4 4 = 1 / 3 ∧ TripleOrFlip.T4 (1 / 3) = 4 / 3 ∧ TripleOrFlip.T4 (4 / 3) = 3 ∧ TripleOrFlip.T4 3 = 1 / 2 ∧ TripleOrFlip.T4 (1 / 2) = 2 ∧ TripleOrFlip.T4 2 = 1 ∧ TripleOrFlip.T4^[7] 1 = 1 ∧ [1, 4, 1 / 3, 4 / 3, 3, 1 / 2, 2].Nodup",
+      "statement_sha256": "e1472736043ac4368d192ef851f11ce7e00066301638334a4f9d98c494e4ba88"
+    },
+    {
+      "name": "TripleOrFlip.T_fiveCycle_closes",
+      "statement": "TripleOrFlip.T^[5] 1 = 1",
+      "statement_sha256": "be6680d993547a76db2f2288cfc3cba3e659230c272a92538ea03d4bba2f84cd"
+    },
+    {
+      "name": "TripleOrFlip.T_no_fixed_point",
+      "statement": "∀ {x : ℚ}, 0 < x → TripleOrFlip.T x ≠ x",
+      "statement_sha256": "2bf82c6f43e205f1fb2c5c3dbb24951b51f33c133ca675249492f7197e9b7cb3"
+    },
+    {
+      "name": "TripleOrFlip.T_real_two_cycle_xStar",
+      "statement": "TripleOrFlip.T_real^[2] TripleOrFlip.xStar = TripleOrFlip.xStar",
+      "statement_sha256": "156aaeb26783369be104b34cd8ea9444f5f86cad240197c8137ebdfd2ed6d332"
+    },
+    {
+      "name": "TripleOrFlip.Tk_pos",
+      "statement": "∀ {k : ℕ}, 1 ≤ k → ∀ {x : ℚ}, 0 < x → 0 < TripleOrFlip.Tk k x",
+      "statement_sha256": "42d5cb3c0686db78cbfe1b671c16c87a10bfd648c1573e203553b0dc002bf454"
+    },
+    {
+      "name": "TripleOrFlip.card_posRatsLeHeight",
+      "statement": "∀ {H : ℕ}, 1 ≤ H → (TripleOrFlip.posRatsLeHeight H).card = 2 * ∑ h ∈ Finset.Icc 1 H, h.totient - 1",
+      "statement_sha256": "b4429e3a20f4f20dd10f45b738abf6450766cb8bd6c40e0b5144e4205702fecb"
+    },
+    {
+      "name": "TripleOrFlip.card_preimage_TPos_gt_three",
+      "statement": "∀ {y : TripleOrFlip.PosRat}, 3 < ↑y → Fintype.card { x : TripleOrFlip.PosRat // TripleOrFlip.TPos x = y } = 1",
+      "statement_sha256": "5d4e6ec41144626c493b279ed34eee4889a18df83c1f41d9cd011786a9303eeb",
+      "statement_typed": "∀ {y : TripleOrFlip.PosRat}, 3 < (↑y : ℚ) → Fintype.card { x : TripleOrFlip.PosRat // TripleOrFlip.TPos x = y } = 1"
+    },
+    {
+      "name": "TripleOrFlip.card_preimage_TPos_le_three",
+      "statement": "∀ {y : TripleOrFlip.PosRat}, ↑y ≤ 3 → Fintype.card { x : TripleOrFlip.PosRat // TripleOrFlip.TPos x = y } = 2",
+      "statement_sha256": "ced47a1a96565fea7d5e4fb6b5a9f4e7d1867521e13906d4ed4c6097096c4779",
+      "statement_typed": "∀ {y : TripleOrFlip.PosRat}, (↑y : ℚ) ≤ 3 → Fintype.card { x : TripleOrFlip.PosRat // TripleOrFlip.TPos x = y } = 2"
+    },
+    {
+      "name": "TripleOrFlip.card_preimage_javaheriPhi",
+      "statement": "∀ {a b : ℚ} (ha : 0 < a) (hb : 0 < b) (y : TripleOrFlip.NonnegRat), Fintype.card { x : TripleOrFlip.NonnegRat // TripleOrFlip.javaheriPhiNonneg a b ha hb x = y } = 2",
+      "statement_sha256": "63292d6e98a833cd911bc693a4afab1b6e7dac7050affe6ac741ad3121a5c102"
+    },
+    {
+      "name": "TripleOrFlip.card_preimage_javaheriTheta",
+      "statement": "∀ (y : TripleOrFlip.NonnegRat), Fintype.card { x : TripleOrFlip.NonnegRat // TripleOrFlip.javaheriThetaNonneg x = y } = 2",
+      "statement_sha256": "03bb304916142038363632c1bf8978a6a2891f78be30b24db64d6d2f31a408c4"
+    },
+    {
+      "name": "TripleOrFlip.conjecture6_iff_bounded_and_unique_cycle",
+      "statement": "TripleOrFlip.Conjecture6 ↔ (∀ (x : TripleOrFlip.PosRat), ∃ (M : ℕ), ∀ (t : ℕ), TripleOrFlip.height (TripleOrFlip.T^[t] ↑x) ≤ M) ∧ ∀ (x : TripleOrFlip.PosRat) (n : ℕ), 0 < n → TripleOrFlip.T^[n] ↑x = ↑x → ↑x ∈ TripleOrFlip.fiveCycleFinset",
+      "statement_sha256": "308480a8bad3aeab45f0379f7babc0f4520cf9546060f72187a742c6f1dd804d",
+      "statement_typed": "TripleOrFlip.Conjecture6 ↔ (∀ (x : TripleOrFlip.PosRat), ∃ (M : ℕ), ∀ (t : ℕ), TripleOrFlip.height (TripleOrFlip.T^[t] (↑x : ℚ)) ≤ M) ∧ ∀ (x : TripleOrFlip.PosRat) (n : ℕ), 0 < n → TripleOrFlip.T^[n] (↑x : ℚ) = (↑x : ℚ) → (↑x : ℚ) ∈ TripleOrFlip.fiveCycleFinset"
+    },
+    {
+      "name": "TripleOrFlip.cycle_has_two_circuits",
+      "statement": "∀ {x : ℚ}, 0 < x → ∀ {L : ℕ}, 1 ≤ L → TripleOrFlip.T^[L] x = x → 2 ≤ TripleOrFlip.abTransitions x L ∧ 2 ≤ TripleOrFlip.baTransitions x L",
+      "statement_sha256": "c429d2b7cdcf4776c21b481fbf157c2d2b15df0f3ae93bf438230235960aae62"
+    },
+    {
+      "name": "TripleOrFlip.det_matB_pow_mul_matA_pow",
+      "statement": "∀ (m n : ℕ), (TripleOrFlip.matB ^ n * TripleOrFlip.matA ^ m).det = (-1) ^ n * 3 ^ m",
+      "statement_sha256": "c2d7a795a29998589c107c0482b5de3d367889cac319b6b6af72d1aa632353f8"
+    },
+    {
+      "name": "TripleOrFlip.evalCF_contFrac",
+      "statement": "∀ {x : ℚ}, 0 < x → TripleOrFlip.evalCF (TripleOrFlip.contFrac x) = x",
+      "statement_sha256": "3e52e8089ec9a46a5ec83f4cacf79d33486bcc1a855434cf840560ea43c651fa"
+    },
+    {
+      "name": "TripleOrFlip.fiveCycle_is_two_circuit",
+      "statement": "TripleOrFlip.abTransitions 1 5 = 2 ∧ TripleOrFlip.baTransitions 1 5 = 2",
+      "statement_sha256": "564842700047bc049dd7b59f92ded0c5260c6ea4154c2a70b8a855a179089bb0"
+    },
+    {
+      "name": "TripleOrFlip.fiveCycle_nodup",
+      "statement": "TripleOrFlip.fiveCycle.Nodup",
+      "statement_sha256": "3f381451cc112d861cd8ac10034ac9ba274cdd7f5e8a02dbf974f8c037c53e3d"
+    },
+    {
+      "name": "TripleOrFlip.flip_cf_shift",
+      "statement": "∀ {a₀ : ℕ} {tail : List ℕ}, TripleOrFlip.IsCanonicalCF (a₀ :: tail) → 1 < TripleOrFlip.evalCF (a₀ :: tail) → 1 ≤ a₀ ∧ (a₀ = 1 → tail ≠ [] ∧ TripleOrFlip.IsCanonicalCF tail ∧ TripleOrFlip.B (TripleOrFlip.evalCF (a₀ :: tail)) = TripleOrFlip.evalCF tail ∧ TripleOrFlip.contFrac (TripleOrFlip.B (TripleOrFlip.evalCF (a₀ :: tail))) = tail) ∧ (TripleOrFlip.evalCF (a₀ :: tail) = 2 → a₀ = 2 ∧ tail = [] ∧ TripleOrFlip.B (TripleOrFlip.evalCF (a₀ :: tail)) = TripleOrFlip.evalCF [1] ∧ TripleOrFlip.contFrac (TripleOrFlip.B (TripleOrFlip.evalCF (a₀ :: tail))) = [1]) ∧ (2 ≤ a₀ → TripleOrFlip.evalCF (a₀ :: tail) ≠ 2 → TripleOrFlip.IsCanonicalCF (0 :: (a₀ - 1) :: tail) ∧ TripleOrFlip.B (TripleOrFlip.evalCF (a₀ :: tail)) = TripleOrFlip.evalCF (0 :: (a₀ - 1) :: tail) ∧ 0 < TripleOrFlip.B (TripleOrFlip.evalCF (a₀ :: tail)) ∧ TripleOrFlip.B (TripleOrFlip.evalCF (a₀ :: tail)) < 1 ∧ TripleOrFlip.contFrac (TripleOrFlip.B (TripleOrFlip.evalCF (a₀ :: tail))) = 0 :: (a₀ - 1) :: tail)",
+      "statement_sha256": "ee8b9f7173576258511fa5dcb769f4eba9903f7479f7575f185581a007ee8400"
+    },
+    {
+      "name": "TripleOrFlip.flip_finite_return",
+      "statement": "∀ {x : ℚ}, 1 < x → ∃ (k : ℕ), 1 ≤ k ∧ k ≤ TripleOrFlip.height x - 1 ∧ 0 < TripleOrFlip.B^[k] x ∧ TripleOrFlip.B^[k] x ≤ 1 ∧ (∀ j < k, 1 < TripleOrFlip.B^[j] x) ∧ ∀ j ≤ k, TripleOrFlip.T^[j] x = TripleOrFlip.B^[j] x",
+      "statement_sha256": "972d576de2373d93ecb97fb6d547d0611ae8064d1cc8d9232c219eba9c57aebd"
+    },
+    {
+      "name": "TripleOrFlip.flip_height_descent",
+      "statement": "∀ {x : ℚ}, 1 < x → TripleOrFlip.height (TripleOrFlip.B x) = max x.den (x.num.natAbs - x.den) ∧ TripleOrFlip.height (TripleOrFlip.B x) ≤ TripleOrFlip.height x - 1 ∧ TripleOrFlip.height (TripleOrFlip.B x) < TripleOrFlip.height x",
+      "statement_sha256": "b175e1e5ee0a51cd2f960472d2f3e08a721e905cbf8e20d4549b0e033e0271bb"
+    },
+    {
+      "name": "TripleOrFlip.hasDerivAt_BA_xStar",
+      "statement": "HasDerivAt (fun (x : ℝ) => TripleOrFlip.B_real (TripleOrFlip.A_real x)) (-(7 + √13) / 6) TripleOrFlip.xStar",
+      "statement_sha256": "6073bf8584815535f834314a64e07401707ad04fb1290a384609722b3d0f1af7"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "name": "TripleOrFlip.int_eigenvalues_of_rat_fixed_point",
+      "statement": "∀ (M : Matrix (Fin 2) (Fin 2) ℤ) (x : ℚ), ↑(M 0 0) * x + ↑(M 0 1) = x * (↑(M 1 0) * x + ↑(M 1 1)) → (∃ (r : ℤ), r ^ 2 = M.trace ^ 2 - 4 * M.det) ∧ (∃ (lam1 : ℤ) (lam2 : ℤ), lam1 + lam2 = M.trace ∧ lam1 * lam2 = M.det) ∧ (M.det ≠ 0 → |M.trace| ≤ |M.det| + 1)",
+      "statement_sha256": "ebeb3209a95bb75ef341c3552231beb3ffbcfeb2ef4b16b6848807485ced7582",
+      "statement_typed": "∀ (M : Matrix (Fin 2) (Fin 2) ℤ) (x : ℚ), (↑(M 0 0) : ℚ) * x + (↑(M 0 1) : ℚ) = x * ((↑(M 1 0) : ℚ) * x + (↑(M 1 1) : ℚ)) → (∃ (r : ℤ), r ^ 2 = M.trace ^ 2 - 4 * M.det) ∧ (∃ (lam1 : ℤ) (lam2 : ℤ), lam1 + lam2 = M.trace ∧ lam1 * lam2 = M.det) ∧ (M.det ≠ 0 → |M.trace| ≤ |M.det| + 1)"
+    },
+    {
+      "name": "TripleOrFlip.irrational_phi",
+      "statement": "Irrational TripleOrFlip.phi",
+      "statement_sha256": "23e3334e85be10d1267b13eff925297778324fe72172fa1b14f5bcb43df545aa"
+    },
+    {
+      "name": "TripleOrFlip.isCanonicalCF_contFrac",
+      "statement": "∀ (x : ℚ), TripleOrFlip.IsCanonicalCF (TripleOrFlip.contFrac x)",
+      "statement_sha256": "10e35e10c6ea1b77283abe03e41d774990df062554abf84f97f4c8b07d1dec37"
+    },
+    {
+      "name": "TripleOrFlip.javaheriPhiNonneg_fixes_zero",
+      "statement": "∀ {a b : ℚ} (ha : 0 < a) (hb : 0 < b), TripleOrFlip.javaheriPhiNonneg a b ha hb ⟨0, ⋯⟩ = ⟨0, ⋯⟩",
+      "statement_sha256": "abdc6c57017cd3af395530ebe445588aacaeb33306056d8858d21099720e52a0"
+    },
+    {
+      "name": "TripleOrFlip.javaheriPhi_nonneg",
+      "statement": "∀ {a b : ℚ}, 0 < a → 0 < b → ∀ {x : ℚ}, 0 ≤ x → 0 ≤ TripleOrFlip.javaheriPhi a b x",
+      "statement_sha256": "d7aa0ff5adbb2137ccda5f34f9e94acc8434429eef667d0301cf67417c7bbf3c"
+    },
+    {
+      "name": "TripleOrFlip.javaheriThetaNonneg_fixes_zero",
+      "statement": "TripleOrFlip.javaheriThetaNonneg ⟨0, ⋯⟩ = ⟨0, ⋯⟩",
+      "statement_sha256": "3d8fac27287c1ba3d689c2d75ed9aba65c746dea6f0edd0d1bdb717aa6856343"
+    },
+    {
+      "name": "TripleOrFlip.matBA_eigenvector_xStar",
+      "statement": "!![0, 1; 3, -1].mulVec ![TripleOrFlip.xStar, 1] = (1 / TripleOrFlip.xStar) • ![TripleOrFlip.xStar, 1]",
+      "statement_sha256": "aca0a2e1e9c568f1d7bd976dd88910d81be9b7edbf9c2be2fac55096eb0c7298"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TripleOrFlip.matB_pow",
+      "statement": "∀ {n : ℕ}, 1 ≤ n → TripleOrFlip.matB ^ n = (-1) ^ n • !![↑(Nat.fib (n - 1)), -↑(Nat.fib n); -↑(Nat.fib n), ↑(Nat.fib (n + 1))]",
+      "statement_sha256": "6d5636300a60f7994368587530921705f83d744343267c26a5499a0a49b87a70",
+      "statement_typed": "∀ {n : ℕ}, 1 ≤ n → TripleOrFlip.matB ^ n = (-1) ^ n • !![(↑(Nat.fib (n - 1)) : ℤ), -(↑(Nat.fib n) : ℤ); -(↑(Nat.fib n) : ℤ), (↑(Nat.fib (n + 1)) : ℤ)]"
+    },
+    {
+      "name": "TripleOrFlip.mem_preimagesJavaheri",
+      "statement": "∀ {a b : ℚ} (ha : 0 < a) (hb : 0 < b) (x y : TripleOrFlip.NonnegRat), x ∈ TripleOrFlip.preimagesJavaheri a b ha hb y ↔ TripleOrFlip.javaheriPhiNonneg a b ha hb x = y",
+      "statement_sha256": "670fc4f8b67448d9e61dad112183f61e1e4b72461e0fafc8279bec3310127ac6"
+    },
+    {
+      "name": "TripleOrFlip.mem_preimagesTPos",
+      "statement": "∀ (x y : TripleOrFlip.PosRat), x ∈ TripleOrFlip.preimagesTPos y ↔ TripleOrFlip.TPos x = y",
+      "statement_sha256": "c867438983808dbdd555054377dc3f31434594a99122e83800ebea2c3e1e5b7d"
+    },
+    {
+      "name": "TripleOrFlip.mut2_extra_26_cycle_25_41",
+      "statement": "TripleOrFlip.mut2^[2] (25 / 41) = 41 / 68 ∧ TripleOrFlip.mut2^[26] (41 / 68) = 41 / 68 ∧ TripleOrFlip.mut2^[18] (41 / 68) = 28 / 327 ∧ (∀ (t : ℕ), 28 / 327 ≤ TripleOrFlip.mut2^[t] (41 / 68)) ∧ ∀ (t : ℕ), TripleOrFlip.mut2^[t] (25 / 41) ≠ 1",
+      "statement_sha256": "eb05d9ffe178152b609cb5e20b1431ffe70c0268b2d040df3a7e8564e09da27a"
+    },
+    {
+      "name": "TripleOrFlip.no_rat_fixed_point_Bn_Am",
+      "statement": "∀ {m n : ℕ}, 1 ≤ m → 1 ≤ n → ∀ (x : ℚ), TripleOrFlip.B^[n] (TripleOrFlip.A^[m] x) ≠ x",
+      "statement_sha256": "b02aad923316c77ea29ae0376671621e0d8a1a175875e7283f0fb4920f1016de"
+    },
+    {
+      "name": "TripleOrFlip.no_rational_infinite_flip_orbit",
+      "statement": "∀ {x : ℚ}, 1 < x → ¬∀ (n : ℕ), 1 < TripleOrFlip.B^[n] x",
+      "statement_sha256": "0a803ac48b9e26fbed7588ac2e3f63ea8d4af5b0006c61da0fc0a56beca5dc0c"
+    },
+    {
+      "name": "TripleOrFlip.not_conjugate_javaheriPhi",
+      "statement": "∀ {a b : ℚ} (ha : 0 < a) (hb : 0 < b), ¬∃ (Φ : TripleOrFlip.PosRat ≃ TripleOrFlip.NonnegRat), ∀ (x : TripleOrFlip.PosRat), Φ (TripleOrFlip.TPos x) = TripleOrFlip.javaheriPhiNonneg a b ha hb (Φ x)",
+      "statement_sha256": "9e85e364e3779712a23c9299a204e4f20273827add0f392626acef1b9f519082",
+      "statement_typed": "∀ {a b : ℚ} (ha : 0 < a) (hb : 0 < b), ¬∃ (Φ : TripleOrFlip.PosRat ≃ TripleOrFlip.NonnegRat), ∀ (x : TripleOrFlip.PosRat), (Φ : TripleOrFlip.PosRat → TripleOrFlip.NonnegRat) (TripleOrFlip.TPos x) = TripleOrFlip.javaheriPhiNonneg a b ha hb ((Φ : TripleOrFlip.PosRat → TripleOrFlip.NonnegRat) x)"
+    },
+    {
+      "name": "TripleOrFlip.not_conjugate_javaheriTheta",
+      "statement": "¬∃ (Φ : TripleOrFlip.PosRat ≃ TripleOrFlip.NonnegRat), ∀ (x : TripleOrFlip.PosRat), Φ (TripleOrFlip.TPos x) = TripleOrFlip.javaheriThetaNonneg (Φ x)",
+      "statement_sha256": "86870e42d27366c72a214cf313532c3c4b32579e2cebdb0c95a0b047f1993b31",
+      "statement_typed": "¬∃ (Φ : TripleOrFlip.PosRat ≃ TripleOrFlip.NonnegRat), ∀ (x : TripleOrFlip.PosRat), (Φ : TripleOrFlip.PosRat → TripleOrFlip.NonnegRat) (TripleOrFlip.TPos x) = TripleOrFlip.javaheriThetaNonneg ((Φ : TripleOrFlip.PosRat → TripleOrFlip.NonnegRat) x)"
+    },
+    {
+      "name": "TripleOrFlip.real_infinite_flip_orbit_iff_phi",
+      "statement": "∀ {x : ℝ}, 1 < x → ((∀ (n : ℕ), 1 < TripleOrFlip.B_real^[n] x) ↔ x = TripleOrFlip.phi)",
+      "statement_sha256": "cc47770b7211de722712d29eefa1022929ff6d22e9a746fc7cb0b624ea6f0c7d"
+    },
+    {
+      "name": "TripleOrFlip.record_orbit_40_469",
+      "statement": "TripleOrFlip.T^[134] (40 / 469) = 1 ∧ (∀ i ≤ 134, TripleOrFlip.height (TripleOrFlip.T^[i] (40 / 469)) ≤ 202929) ∧ TripleOrFlip.height (TripleOrFlip.T^[43] (40 / 469)) = 202929",
+      "statement_sha256": "b15eecd47f9f644bae0c090997e1c021818785e83c55b2d7b64cd5a1f03b1f8e"
+    },
+    {
+      "name": "TripleOrFlip.record_orbit_901_864",
+      "statement": "TripleOrFlip.T^[181] (901 / 864) = 1 ∧ (∀ i ≤ 181, TripleOrFlip.height (TripleOrFlip.T^[i] (901 / 864)) ≤ 8952) ∧ TripleOrFlip.height (TripleOrFlip.T^[87] (901 / 864)) = 8952",
+      "statement_sha256": "2e0b28aecbf0e20de61ac3def7502270d19ba461a1605a7f89d9b1a42701b696"
+    },
+    {
+      "name": "TripleOrFlip.siblingFiveCycle_nodup",
+      "statement": "TripleOrFlip.siblingFiveCycle.Nodup",
+      "statement_sha256": "f9ddc0a811691d097cd8fa5cbfaa830eeaadde964032dcc5db62dabbacf13722"
+    },
+    {
+      "name": "TripleOrFlip.siblingT_fiveCycle",
+      "statement": "TripleOrFlip.siblingT 1 = 2 ∧ TripleOrFlip.siblingT 2 = 1 / 3 ∧ TripleOrFlip.siblingT (1 / 3) = 2 / 3 ∧ TripleOrFlip.siblingT (2 / 3) = 4 / 3 ∧ TripleOrFlip.siblingT (4 / 3) = 1",
+      "statement_sha256": "ff517663be0eeefcfee02e8916d232a1be459f8354210071725a318ae826999a"
+    },
+    {
+      "name": "TripleOrFlip.siblingT_fiveCycle_closes",
+      "statement": "TripleOrFlip.siblingT^[5] 1 = 1",
+      "statement_sha256": "31c7a0e1d02f771cb13edee491bcd92dc115e92e4476dea91725d8f33a288824"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TripleOrFlip.trace_matB_pow_mul_matA_pow",
+      "statement": "∀ (m : ℕ) {n : ℕ}, 1 ≤ n → (TripleOrFlip.matB ^ n * TripleOrFlip.matA ^ m).trace = (-1) ^ n * (3 ^ m * ↑(Nat.fib (n - 1)) + ↑(Nat.fib (n + 1)))",
+      "statement_sha256": "56ce705a08d984ef6981e98c3eaa595ceef9c3be530dafd5fd0cda80de55dc9b",
+      "statement_typed": "∀ (m : ℕ) {n : ℕ}, 1 ≤ n → (TripleOrFlip.matB ^ n * TripleOrFlip.matA ^ m).trace = (-1) ^ n * (3 ^ m * (↑(Nat.fib (n - 1)) : ℤ) + (↑(Nat.fib (n + 1)) : ℤ))"
+    },
+    {
+      "name": "TripleOrFlip.unique_cycle_len_le_20",
+      "statement": "∀ {x : ℚ}, 0 < x → ∀ {L : ℕ}, 1 ≤ L → L ≤ 20 → TripleOrFlip.T^[L] x = x → x ∈ TripleOrFlip.fiveCycleFinset",
+      "statement_sha256": "06cb2ccc158d6669765ccc5e280e75c92e56e3a58a92eeb12b64c810a8da4574"
+    },
+    {
+      "name": "TripleOrFlip.worked_orbit_1189_1549",
+      "statement": "TripleOrFlip.contFrac (1189 / 1549) = [0, 1, 3, 3, 3, 3, 3, 3] ∧ TripleOrFlip.T^[103] (1189 / 1549) = 1 ∧ (∀ i ≤ 103, TripleOrFlip.height (TripleOrFlip.T^[i] (1189 / 1549)) ≤ 2433927) ∧ TripleOrFlip.height (TripleOrFlip.T^[51] (1189 / 1549)) = 2433927 ∧ {i ∈ Finset.range 103 | TripleOrFlip.T^[i] (1189 / 1549) ≤ 1 ∧ 3 ∣ (TripleOrFlip.T^[i] (1189 / 1549)).den}.card = 10",
+      "statement_sha256": "583757d904c4d8face07c214c9c47fab021fb6a12f90a6f0838d2a32f38783d3"
+    },
+    {
+      "name": "TripleOrFlip.worked_orbit_2_7",
+      "statement": "TripleOrFlip.T^[9] (2 / 7) = 1 ∧ (∀ i ≤ 9, TripleOrFlip.height (TripleOrFlip.T^[i] (2 / 7)) ≤ 21) ∧ TripleOrFlip.height (TripleOrFlip.T^[4] (2 / 7)) = 21 ∧ {i ∈ Finset.range 9 | TripleOrFlip.T^[i] (2 / 7) ≤ 1 ∧ 3 ∣ (TripleOrFlip.T^[i] (2 / 7)).den}.card = 2",
+      "statement_sha256": "b481b09ff1f75af9f434e500044c05c2919cc1b7837b886ba0c5305c44248450"
+    },
+    {
+      "name": "TripleOrFlip.worked_orbit_4_7",
+      "statement": "TripleOrFlip.T^[6] (4 / 7) = 1 ∧ (∀ i ≤ 6, TripleOrFlip.height (TripleOrFlip.T^[i] (4 / 7)) ≤ 12) ∧ TripleOrFlip.height (TripleOrFlip.T^[1] (4 / 7)) = 12 ∧ {i ∈ Finset.range 6 | TripleOrFlip.T^[i] (4 / 7) ≤ 1 ∧ 3 ∣ (TripleOrFlip.T^[i] (4 / 7)).den}.card = 1",
+      "statement_sha256": "6542a0230fb56a35d67f728893abd0eea784d2043e3ce78cd29017e82720d76e"
+    },
+    {
+      "name": "TripleOrFlip.worked_orbit_5",
+      "statement": "TripleOrFlip.T^[17] 5 = 1 ∧ (∀ i ≤ 17, TripleOrFlip.height (TripleOrFlip.T^[i] 5) ≤ 24) ∧ TripleOrFlip.height (TripleOrFlip.T^[11] 5) = 24 ∧ {i ∈ Finset.range 17 | TripleOrFlip.T^[i] 5 ≤ 1 ∧ 3 ∣ (TripleOrFlip.T^[i] 5).den}.card = 2",
+      "statement_sha256": "117ce2a954a3416892fc4fd5e3f718d6d23f6b84de7f4818d846cec240969a9f"
+    }
+  ]
+}
