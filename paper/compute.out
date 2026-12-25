@@ -1,0 +1,7 @@
+=== Exact-Rational Verification Receipt: triple-or-subtract-one-and-flip (Draft 3) ===
+[Sec 1] 5-cycle & worked orbits: 4/7 (6), 2/7 (9), 5 (17), 1189/1549 (103, peak 2433927@51): PASS
+[Sec 2] H<=500 census (152231): k=2 (152231), k=3 (152231, max 202929/469), k=4 (152162 one, 69 loop, 82/457 34-digit peak): PASS
+[Sec 3] H<=1000 k=3 census (608383): all reach 1, longest 181 at 901/864: PASS
+[Sec 4] L<=20 cycle exclusion: 524287 B..A words, 74 roots, 28569 DFA leaves (Lean parity): PASS
+[Sec 5] Prop 4 preimages & 4/4 control checks (3 mutations + 1 Sec 1 baseline): PASS
+ALL CHECKS PASSED
