@@ -20,43 +20,53 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.NumberTheory.Real.Irrational
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Palomar Challenge: Structural Bounds and Evidence for the Triple-or-Subtract-One-and-Flip Map
 
-Statement-first specification for the 53 compared headline theorems of `TripleOrFlip`,
-covering all 5 proved main results of version 3:
+Statement-first specification for the 63 compared declarations of `TripleOrFlip`. Together they
+support the 5 proved main results of version 3, which `TripleOrFlip/PaperDraft3.lean` states as
+one theorem each (`paper_*`):
 - Theorem 1 (`B_num_den`, `B_coprime`, `flip_height_descent`, `flip_finite_return`,
   `no_rational_infinite_flip_orbit`, `irrational_phi`, `real_infinite_flip_orbit_iff_phi`,
   `isCanonicalCF_contFrac`, `evalCF_contFrac`, `flip_cf_shift`): lowest-terms flip descent,
   finite return to `(0, 1]`, irrationality and real uniqueness of the golden ratio `phi`,
   and exact canonical continued-fraction shift under `B`.
 - Theorem 2 (`matB_pow`, `trace_matB_pow_mul_matA_pow`, `det_matB_pow_mul_matA_pow`,
-  `int_eigenvalues_of_rat_fixed_point`, `no_rat_fixed_point_Bn_Am`, `cycle_has_two_circuits`,
-  `fiveCycle_is_two_circuit`): Fibonacci matrix power law, integer-eigenvalue bound, exclusion
-  of all rational `B^n ∘ A^m` fixed points, and the `≥ 2` alternating-runs lower bound on
-  every rational cycle of `T` (attained by the 5-cycle).
-- Theorem 3 (`T2_reaches_one`, `T2_two_cycle_closes`, `T2_unique_cycle`, `T2_height_bound`,
-  `T2_tightness_249_499`): complete global convergence, unique 2-cycle, global orbit height
-  bound `2 * height x - 2` (`x ≠ 1`), and exact sharpness witness `249/499` for `T_2`.
+  `int_eigenvalues_of_rat_fixed_point`, `no_rat_fixed_point_Bn_Am`, `no_one_circuit_cycle`,
+  `cycle_has_two_circuits`, `fiveCycle_is_two_circuit`): Fibonacci matrix power law,
+  integer-eigenvalue bound, exclusion of rational `B^n ∘ A^m` fixed points for
+  `m, n ≥ 1`, hence no rational 1-circuit cycle of `T`, and at least two transitions in each
+  direction on every positive rational cycle of `T` (attained by the 5-cycle).
+- Theorem 3 (`T2_reaches_one`, `T2_one`, `T2_two`, `T2_two_cycle_closes`, `T2_unique_cycle`,
+  `T2_height_bound`, `T2_tightness_249_499`): every positive rational reaches `1` under
+  `T_2`, whose unique positive rational cycle is `1 → 2 → 1`. For positive rational starts
+  `x ≠ 1`, the sharp orbit height bound is `2 * height x - 2`, attained from `249/499`.
 - Proposition 4 (`card_preimage_TPos_le_three`, `card_preimage_TPos_gt_three`,
   `T_no_fixed_point`, `javaheriPhiNonneg_fixes_zero`, `card_preimage_javaheriPhi`,
   `not_conjugate_javaheriPhi`, `javaheriThetaNonneg_fixes_zero`,
-  `card_preimage_javaheriTheta`, `not_conjugate_javaheriTheta`): in-degree asymmetry of `T`,
-  absence of fixed points, and non-conjugacy to Javaheri's `φ_{a,b}` and `θ`.
-- Proposition 5 (`T_fiveCycle_closes`, `fiveCycle_nodup`, `card_posRatsLeHeight`,
-  `T_real_two_cycle_xStar`, `hasDerivAt_BA_xStar`, `matBA_eigenvector_xStar`,
+  `card_preimage_javaheriTheta`, `not_conjugate_javaheriTheta`): in-degree asymmetry and
+  absence of fixed points of `T` on positive rationals, and non-conjugacy to Javaheri's
+  `φ_{a,b}` and `θ`.
+- Proposition 5 (`T_one`, `T_three`, `T_half`, `T_three_halves`, `T_two`,
+  `T_fiveCycle_closes`, `fiveCycle_nodup`, `card_posRatsLeHeight`, `xStar_real_two_cycle`,
+  `T_real_two_cycle_xStar`, `hasDerivAt_BA_xStar`, `hasDerivAt_BA_xStar_lt_neg_one`,
+  `matBA_eigenvector_xStar`,
   `siblingT_fiveCycle`, `siblingT_fiveCycle_closes`,
   `siblingFiveCycle_nodup`, `conjecture6_iff_bounded_and_unique_cycle`,
   `unique_cycle_len_le_20`, `worked_orbit_4_7`, `worked_orbit_2_7`, `worked_orbit_5`,
   `worked_orbit_1189_1549`, `record_orbit_40_469`, `record_orbit_901_864`,
   `T4_seven_cycle`, `T4_extra_40_cycle_203_605`, `T4_extra_40_cycle_2216_919`,
   `T4_record_climber_82_457`, `mut2_extra_26_cycle_25_41`): pure-kernel cycle uniqueness
-  through length `L ≤ 20`, structural witnesses, worked and record orbits, `T_4` witnesses,
-  and the `mut2` negative-mutation control.
+  on positive rationals through length `1 ≤ L ≤ 20`, structural witnesses, worked and record
+  orbits, `T_4` witnesses, and the `mut2` negative-mutation control.
 
-The 53 compared theorem bodies carry intentional `sorry` specification placeholders (plus
+The 63 compared theorem bodies carry intentional `sorry` specification placeholders (plus
 4 proved helper lemmas required inside subtype/Fintype definitions); the complete
 zero-`sorry`, zero-`native_decide` proofs live in `Solution.lean` and the `TripleOrFlip`
 library. Open Conjecture 6 is stated faithfully as a `Prop` (`Conjecture6`) without being
@@ -228,7 +238,7 @@ theorem mem_preimagesTPos (x y : PosRat) : x ∈ preimagesTPos y ↔ TPos x = y 
     ring
   unfold preimagesTPos
   split_ifs with hy
-  · simp only [Finset.mem_insert, Finset.mem_singleton]
+  · rw [Finset.mem_insert, Finset.mem_singleton]
     constructor
     · rintro (rfl | rfl)
       · apply Subtype.ext
@@ -256,7 +266,7 @@ theorem mem_preimagesTPos (x y : PosRat) : x ∈ preimagesTPos y ↔ TPos x = y 
         have hmul : 1 = y.val * (x.val - 1) := (div_eq_iff hxne).mp hTval
         field_simp
         linarith
-  · simp only [Finset.mem_singleton]
+  · rw [Finset.mem_singleton]
     have hgt3 : 3 < y.val := lt_of_not_ge hy
     constructor
     · rintro rfl; exact hTPos_preB
@@ -318,7 +328,7 @@ def preimagesJavaheri (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (y : NonnegRat) : Fi
 theorem mem_preimagesJavaheri {a b : ℚ} (ha : 0 < a) (hb : 0 < b) (x y : NonnegRat) :
     x ∈ preimagesJavaheri a b ha hb y ↔ javaheriPhiNonneg a b ha hb x = y := by
   unfold preimagesJavaheri
-  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rw [Finset.mem_insert, Finset.mem_singleton]
   constructor
   · rintro (rfl | rfl)
     · apply Subtype.ext
@@ -459,6 +469,12 @@ theorem no_rat_fixed_point_Bn_Am {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) (x : 
     B^[n] (A^[m] x) ≠ x := by
   sorry
 
+theorem no_one_circuit_cycle {x : ℚ} {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
+    (hcyc : T^[m + n] x = x)
+    (hA : ∀ i < m, T^[i] x ≤ 1)
+    (hB : ∀ j < n, 1 < T^[m + j] x) : False := by
+  sorry
+
 theorem cycle_has_two_circuits {x : ℚ} (hx : 0 < x) {L : ℕ} (hL : 1 ≤ L) (hcyc : T^[L] x = x) :
     2 ≤ abTransitions x L ∧ 2 ≤ baTransitions x L := by
   sorry
@@ -469,6 +485,12 @@ theorem fiveCycle_is_two_circuit : abTransitions 1 5 = 2 ∧ baTransitions 1 5 =
 /-! ### Theorem 3: Complete Global Convergence and Height Bound for `T_2` -/
 
 theorem T2_reaches_one {x : ℚ} (hx : 0 < x) : ∃ t : ℕ, T2^[t] x = 1 := by
+  sorry
+
+theorem T2_one : T2 1 = 2 := by
+  sorry
+
+theorem T2_two : T2 2 = 1 := by
   sorry
 
 theorem T2_two_cycle_closes : T2^[2] 1 = 1 := by
@@ -529,6 +551,21 @@ theorem not_conjugate_javaheriTheta :
 
 /-! ### Proposition 5: Pure-Kernel Cycle Exclusion (`L ≤ 20`), Structural Witnesses, and Exact Orbits -/
 
+theorem T_one : T 1 = 3 := by
+  sorry
+
+theorem T_three : T 3 = 1 / 2 := by
+  sorry
+
+theorem T_half : T (1 / 2) = 3 / 2 := by
+  sorry
+
+theorem T_three_halves : T (3 / 2) = 2 := by
+  sorry
+
+theorem T_two : T 2 = 1 := by
+  sorry
+
 theorem T_fiveCycle_closes : T^[5] 1 = 1 := by
   sorry
 
@@ -539,11 +576,21 @@ theorem card_posRatsLeHeight {H : ℕ} (hH : 1 ≤ H) :
     (posRatsLeHeight H).card = 2 * (∑ h ∈ Finset.Icc 1 H, Nat.totient h) - 1 := by
   sorry
 
+theorem xStar_real_two_cycle :
+    0 < xStar ∧ xStar < 1 ∧ 1 < 3 * xStar ∧
+      T_real xStar = 3 * xStar ∧ T_real (3 * xStar) = xStar := by
+  sorry
+
 theorem T_real_two_cycle_xStar : T_real^[2] xStar = xStar := by
   sorry
 
 theorem hasDerivAt_BA_xStar :
     HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar := by
+  sorry
+
+theorem hasDerivAt_BA_xStar_lt_neg_one :
+    HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar ∧
+      -(7 + Real.sqrt 13) / 6 < -1 := by
   sorry
 
 theorem matBA_eigenvector_xStar :

@@ -16,14 +16,16 @@ public import TripleOrFlip.CycleShard04
 public import TripleOrFlip.CycleShard05
 public import TripleOrFlip.CycleShard06
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
-# Proposition 5(4): Exact Pure-Kernel Cycle Exclusion for `T` through Length `L ≤ 20`
+# Proposition 5(2): Exact Pure-Kernel Cycle Exclusion for `T` through Length `L ≤ 20`
 
 Proves in Lean 4's pure kernel (`0 sorry`, `0 native_decide`, `0 set_option`, standard 3
-axioms only) that the 5-cycle `1 → 3 → 1/2 → 3/2 → 2 → 1` is the UNIQUE rational cycle
-of `T` of length `1 ≤ L ≤ 20`:
+axioms only) that the 5-cycle `1 → 3 → 1/2 → 3/2 → 2 → 1` is the UNIQUE positive
+rational cycle of `T` of length `1 ≤ L ≤ 20`:
   `∀ {x : ℚ}, 0 < x → ∀ {L : ℕ}, 1 ≤ L → L ≤ 20 → T^[L] x = x → x ∈ fiveCycleFinset`.
 -/
 
@@ -392,8 +394,8 @@ private theorem validTail_of_no_long_run (y : ℚ) (m0 L : ℕ)
         exact ih (k + 1) 0 seen2 (by omega) (by omega) (Nat.zero_le _) (Nat.zero_le _)
           (fun _ hj => by omega) hseen'
 
-/-- Proposition 5(4), pure-kernel theorem: the 5-cycle `{1, 3, 1/2, 3/2, 2}` is the UNIQUE
-rational cycle of `T` of length `1 ≤ L ≤ 20`. -/
+/-- Proposition 5(2), pure-kernel theorem: the 5-cycle `{1, 3, 1/2, 3/2, 2}` is the UNIQUE
+positive rational cycle of `T` of length `1 ≤ L ≤ 20`. -/
 theorem unique_cycle_len_le_20 {x : ℚ} (hx : 0 < x) {L : ℕ} (hL1 : 1 ≤ L) (hL20 : L ≤ 20)
     (hcyc : T^[L] x = x) : x ∈ fiveCycleFinset := by
   by_contra hnot

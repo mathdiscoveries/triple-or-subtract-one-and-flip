@@ -4,278 +4,34 @@
   "files": [
     {
       "path": "README.md",
-      "source_sha256": "91244e5b51ad737e6ff701378d5f07fb8cc03ae6856e07291ab44dd68b42d50b",
+      "source_sha256": "3442b97fd9b1d2102bc2b56609f3fc5ac33df5ff20569830651f53760cd71cee",
       "source_lines": 33,
-      "reader_sha256": "70480e7abda4b37e4530ee0eb82f97c3c3b689f3385963f39dddbddbd1837181",
+      "reader_sha256": "de19274410df67884b48ee2a986696d511ff478bf66677c079e81c2e8f59432b",
       "reader_lines": 35,
       "summary": "reader checksum note added"
     },
     {
-      "path": "TripleOrFlip/Climber82457.lean",
-      "source_sha256": "efabb2bf91d4de27fa23772d5d05749d9bf2bc65e88ffd061cb8fe6ef167dfbf",
-      "source_lines": 356,
-      "reader_sha256": "efabb2bf91d4de27fa23772d5d05749d9bf2bc65e88ffd061cb8fe6ef167dfbf",
-      "reader_lines": 356,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "b278b965a20c943d3faa83b2774a7b08cf36f33d4fbc7dbcd7c6b221cf3a9d87",
-      "dossier_code_sha256": "08f7e1dda0ecd23a69d82bde1594705c6a7db1b88dcfb25525d24008dfa70512",
-      "dossier_doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "TripleOrFlip/Computational.lean",
-      "source_sha256": "29fe829e6b58ba4ee3c293eddd3e3931b198b7e1defbab1740419442185525d9",
-      "source_lines": 1265,
-      "reader_sha256": "29fe829e6b58ba4ee3c293eddd3e3931b198b7e1defbab1740419442185525d9",
-      "reader_lines": 1265,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "c576dcf45a34c824d57621ed55fafbe0cd60c54732dbb91be4d9cbce1b11ccf2",
-      "dossier_code_sha256": "bb91859a169f51da0bee577c5f6ada733dc08889d4e27495fd43e146fa5fed9b",
-      "dossier_doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "mod_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          47,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          75,
-          false,
-          "mod_doc"
-        ],
-        [
-          249,
-          false,
-          "mod_doc"
-        ],
-        [
-          483,
-          false,
-          "mod_doc"
-        ],
-        [
-          670,
-          false,
-          "mod_doc"
-        ],
-        [
-          670,
-          false,
-          "decl_doc"
-        ],
-        [
-          696,
-          false,
-          "decl_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ],
-        [
-          748,
-          false,
-          "decl_doc"
-        ],
-        [
-          794,
-          false,
-          "mod_doc"
-        ],
-        [
-          794,
-          false,
-          "decl_doc"
-        ],
-        [
-          825,
-          false,
-          "decl_doc"
-        ],
-        [
-          856,
-          false,
-          "mod_doc"
-        ],
-        [
-          856,
-          false,
-          "decl_doc"
-        ],
-        [
-          884,
-          false,
-          "decl_doc"
-        ],
-        [
-          945,
-          false,
-          "decl_doc"
-        ],
-        [
-          998,
-          false,
-          "mod_doc"
-        ],
-        [
-          1040,
-          false,
-          "decl_doc"
-        ],
-        [
-          1065,
-          false,
-          "mod_doc"
-        ],
-        [
-          1065,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "TripleOrFlip/Sanity.lean",
-      "source_sha256": "540a6d950b0ee69349d6022c70841fb79435ac04d5c2ef7dd288117dfbaa4dba",
-      "source_lines": 334,
-      "reader_sha256": "540a6d950b0ee69349d6022c70841fb79435ac04d5c2ef7dd288117dfbaa4dba",
-      "reader_lines": 334,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "54610a485058971669d0ea3382ec3eb0d5b9ae5b5059fb9ec84756dc2c4589c1",
-      "dossier_code_sha256": "da098eb0ab1d7cb91029966a1ec7c583c7987222721159c1c33ecea7fbb4576e",
-      "dossier_doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "mod_doc"
-        ]
-      ]
-    },
-    {
       "path": "TripleOrFlip/fidelity.json",
-      "source_sha256": "741309a069bb5f35af935e2fc1b7b4ea72d3a6933202c65bee6ecd4b9bbe7770",
-      "source_lines": 1022,
-      "reader_sha256": "69b0d50fe7374366ab2fbb52bbc24ece51d5777176dbcafe47ac9bebec98ac52",
-      "reader_lines": 950,
+      "source_sha256": "66cd47c5e2ffbaf0af29be8f49d5a8b92ae7a55529836d1cea4e2a75b58f8b1f",
+      "source_lines": 1130,
+      "reader_sha256": "3409d98a68911b5d97392699a7ffe2b4ba174066dc8017de17db5d6a78499404",
+      "reader_lines": 1113,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "TripleOrFlip/receipt.json",
-      "source_sha256": "6f515e799d47a5c2da847fea5ce2bcc5d05c8ed9e98ec19fe946d679921c84c0",
-      "source_lines": 5784,
-      "reader_sha256": "faeaedbd9193278f9cb1e481e0dba37d947a4b0f417160e7b6a89c1577c8378e",
-      "reader_lines": 5246,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
-    },
-    {
-      "path": "formalization.yaml",
-      "source_sha256": "b6e17c5778b5a6e1b06ef995f7853c7f37917e63b1fda040b4fdc327995b7e89",
-      "source_lines": 253,
-      "reader_sha256": "f2b26f8e02a7b33f56e8cfeeb5a9f493852aa3c7b6f39d24685958b8bf4b3290",
-      "reader_lines": 251,
+      "source_sha256": "ea8f174139e038300a28ad40b234a833754f4fc9f08884e7fde1cd9803d1ddd1",
+      "source_lines": 6218,
+      "reader_sha256": "99522cece656792015aaf06329aed032b23723c6b625f5e8360a09d79c919136",
+      "reader_lines": 5596,
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "lake-manifest.json",
-      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
-      "source_lines": 96,
-      "reader_sha256": "bb3abdc309889d0ceac8513092fb90bbf034efe371290930d54dc6bb51a931a3",
-      "reader_lines": 117,
+      "path": "formalization.yaml",
+      "source_sha256": "a5aaaadda39e158a3d95dfdf466bd66a0d1be1cd59e34243bff666260df0fb72",
+      "source_lines": 276,
+      "reader_sha256": "4a690b31342ef7df23f7890886eb0b408695ed81aae73ea8318d8c671ad1d887",
+      "reader_lines": 271,
       "summary": "standalone reader metadata export"
     }
   ]

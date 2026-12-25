@@ -22,3 +22,4 @@ public import TripleOrFlip.CycleShard04
 public import TripleOrFlip.CycleShard05
 public import TripleOrFlip.CycleShard06
 public import TripleOrFlip.CycleExclusion
+public import TripleOrFlip.PaperDraft3

@@ -1,950 +1,1113 @@
 {
   "schema_version": 2,
-  "target": "TripleOrFlip",
-  "spec_module": "Challenge",
-  "sources_sha256": "9fc4cd6bb39e71831ceeb4adebad31812b027259e8d11bb2807e50c9a30673c3",
+  "discipline": "pure-math",
+  "sources_sha256": "64cf496a3cd2ee685048074321e918f527e8b5ef117841ec52be4575f9b6dafb",
+  "scope": {
+    "axiom_reports": 210,
+    "specification_definitions": 78,
+    "compared_theorems": 63,
+    "supporting": 147,
+    "note": "Verify.lean queries 210 named results. The 147 outside the 63 headline comparisons include four specification helpers and five summary theorems. Private helpers and generated declarations need not have standalone axiom reports. The 78 definition comparisons include generated entries. The packet lists 46 definitions and 67 theorem statements."
+  },
   "claims": [
     {
+      "id": "thm1_B_num_den",
       "claim_id": "thm1_B_num_den",
+      "informal_statement": "For every rational `x > 1`, the flip `B(x) = 1 / (x - 1)` has reduced numerator `|num(B(x))| = den(x)` and reduced denominator `den(B(x)) = |num(x)| - den(x)`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.B_num_den",
-      "informal_statement": "For every rational `x > 1`, the flip `B(x) = 1 / (x - 1)` has reduced numerator `|num(B(x))| = den(x)` and reduced denominator `den(B(x)) = |num(x)| - den(x)`.",
       "lean_statement_sha256": "7de369c0cb6041b8535a2c35b3ff8d43bb300f20431714aa3abc9b554d3e7b19",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.B_num_den_nonvacuous"
     },
     {
+      "id": "thm1_B_coprime",
       "claim_id": "thm1_B_coprime",
+      "informal_statement": "For every rational `x > 1`, `den(x)` and `|num(x)| - den(x)` are coprime.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.B_coprime",
-      "informal_statement": "For every rational `x > 1`, `den(x)` and `|num(x)| - den(x)` are coprime.",
       "lean_statement_sha256": "d34b7e4db443108f21e6b4e85e16422d3514fb8281f55e66258ef094422374b0",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.B_coprime_nonvacuous"
     },
     {
+      "id": "thm1_flip_height_descent",
       "claim_id": "thm1_flip_height_descent",
+      "informal_statement": "For every rational `x > 1`, `height(B(x)) = max(den(x), |num(x)| - den(x)) <= height(x) - 1 < height(x)`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.flip_height_descent",
-      "informal_statement": "For every rational `x > 1`, `height(B(x)) = max(den(x), |num(x)| - den(x)) <= height(x) - 1 < height(x)`.",
       "lean_statement_sha256": "b175e1e5ee0a51cd2f960472d2f3e08a721e905cbf8e20d4549b0e033e0271bb",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.flip_height_descent_nonvacuous"
     },
     {
+      "id": "thm1_flip_finite_return",
       "claim_id": "thm1_flip_finite_return",
+      "informal_statement": "For every rational `x > 1`, there exists `k in N` with `1 <= k <= height(x) - 1` such that `0 < B^k(x) <= 1`, `1 < B^j(x)` for all `j < k`, and `T^j(x) = B^j(x)` for all `j <= k`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.flip_finite_return",
-      "informal_statement": "For every rational `x > 1`, there exists `k in N` with `1 <= k <= height(x) - 1` such that `0 < B^k(x) <= 1`, `1 < B^j(x)` for all `j < k`, and `T^j(x) = B^j(x)` for all `j <= k`.",
       "lean_statement_sha256": "972d576de2373d93ecb97fb6d547d0611ae8064d1cc8d9232c219eba9c57aebd",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.flip_finite_return_nonvacuous"
     },
     {
+      "id": "thm1_no_rational_infinite_flip_orbit",
       "claim_id": "thm1_no_rational_infinite_flip_orbit",
+      "informal_statement": "For every rational `x > 1`, it is impossible that `1 < B^n(x)` for all `n in N`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.no_rational_infinite_flip_orbit",
-      "informal_statement": "For every rational `x > 1`, it is impossible that `1 < B^n(x)` for all `n in N`.",
       "lean_statement_sha256": "0a803ac48b9e26fbed7588ac2e3f63ea8d4af5b0006c61da0fc0a56beca5dc0c",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.no_rational_infinite_flip_orbit_nonvacuous"
     },
     {
+      "id": "thm1_irrational_phi",
       "claim_id": "thm1_irrational_phi",
+      "informal_statement": "The golden ratio `phi = (1 + sqrt(5)) / 2` is irrational.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.irrational_phi",
-      "informal_statement": "The golden ratio `phi = (1 + sqrt(5)) / 2` is irrational.",
       "lean_statement_sha256": "23e3334e85be10d1267b13eff925297778324fe72172fa1b14f5bcb43df545aa",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "thm1_real_infinite_flip_orbit_iff_phi",
       "claim_id": "thm1_real_infinite_flip_orbit_iff_phi",
+      "informal_statement": "For every real `x > 1`, `B_real^n(x) > 1` holds for all `n in N` if and only if `x = phi`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.real_infinite_flip_orbit_iff_phi",
-      "informal_statement": "For every real `x > 1`, `B_real^n(x) > 1` holds for all `n in N` if and only if `x = phi`.",
       "lean_statement_sha256": "cc47770b7211de722712d29eefa1022929ff6d22e9a746fc7cb0b624ea6f0c7d",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.real_infinite_flip_orbit_iff_phi_nonvacuous"
     },
     {
+      "id": "thm1_isCanonicalCF_contFrac",
       "claim_id": "thm1_isCanonicalCF_contFrac",
+      "informal_statement": "For every rational `x in Q`, `contFrac(x)` is a canonical finite simple continued fraction (`IsCanonicalCF (contFrac x)`).",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.isCanonicalCF_contFrac",
-      "informal_statement": "For every rational `x in Q`, `contFrac(x)` is a canonical finite simple continued fraction (`IsCanonicalCF (contFrac x)`).",
       "lean_statement_sha256": "10e35e10c6ea1b77283abe03e41d774990df062554abf84f97f4c8b07d1dec37",
-      "nonvacuous_witness": "TripleOrFlipSanity.isCanonicalCF_contFrac_nonvacuous"
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "thm1_evalCF_contFrac",
       "claim_id": "thm1_evalCF_contFrac",
+      "informal_statement": "For every positive rational `x > 0`, `evalCF(contFrac(x)) = x`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.evalCF_contFrac",
-      "informal_statement": "For every positive rational `x > 0`, `evalCF(contFrac(x)) = x`.",
       "lean_statement_sha256": "3e52e8089ec9a46a5ec83f4cacf79d33486bcc1a855434cf840560ea43c651fa",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.evalCF_contFrac_nonvacuous"
     },
     {
+      "id": "thm1_flip_cf_shift",
       "claim_id": "thm1_flip_cf_shift",
+      "informal_statement": "For any canonical continued fraction `a_0 :: tail` with `evalCF(a_0 :: tail) > 1`, one has `a_0 >= 1` and the exact three-case shift under `B`:\n    - if `a_0 = 1`, then `tail` is nonempty and canonical, `B(evalCF(a_0 :: tail)) = evalCF(tail)`, and `contFrac(B(evalCF(a_0 :: tail))) = tail`;\n    - if `evalCF(a_0 :: tail) = 2`, then `a_0 = 2`, `tail = []`, `B(evalCF(a_0 :: tail)) = evalCF [1]`, and `contFrac(B(evalCF(a_0 :: tail))) = [1]`;\n    - if `a_0 >= 2` and `evalCF(a_0 :: tail) != 2`, then `0 :: (a_0 - 1) :: tail` is canonical, `B(evalCF(a_0 :: tail)) = evalCF(0 :: (a_0 - 1) :: tail)`, `0 < B(evalCF(a_0 :: tail)) < 1`, and `contFrac(B(evalCF(a_0 :: tail))) = 0 :: (a_0 - 1) :: tail`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.flip_cf_shift",
-      "informal_statement": "For any canonical continued fraction `a_0 :: tail` with `evalCF(a_0 :: tail) > 1`, one has `a_0 >= 1` and the exact three-case shift under `B`:\n    - if `a_0 = 1`, then `tail` is nonempty and canonical, `B(evalCF(a_0 :: tail)) = evalCF(tail)`, and `contFrac(B(evalCF(a_0 :: tail))) = tail`;\n    - if `evalCF(a_0 :: tail) = 2`, then `a_0 = 2`, `tail = []`, `B(evalCF(a_0 :: tail)) = evalCF [1]`, and `contFrac(B(evalCF(a_0 :: tail))) = [1]`;\n    - if `a_0 >= 2` and `evalCF(a_0 :: tail) != 2`, then `0 :: (a_0 - 1) :: tail` is canonical, `B(evalCF(a_0 :: tail)) = evalCF(0 :: (a_0 - 1) :: tail)`, `0 < B(evalCF(a_0 :: tail)) < 1`, and `contFrac(B(evalCF(a_0 :: tail))) = 0 :: (a_0 - 1) :: tail`.",
       "lean_statement_sha256": "ee8b9f7173576258511fa5dcb769f4eba9903f7479f7575f185581a007ee8400",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.flip_cf_shift_nonvacuous"
     },
     {
+      "id": "thm2_matB_pow",
       "claim_id": "thm2_matB_pow",
+      "informal_statement": "For every natural number `n >= 1`, `matB^n = (-1)^n * [[F_{n-1}, -F_n], [-F_n, F_{n+1}]]` where `F_k = Nat.fib k`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.matB_pow",
-      "informal_statement": "For every natural number `n >= 1`, `matB^n = (-1)^n * [[F_{n-1}, -F_n], [-F_n, F_{n+1}]]` where `F_k = Nat.fib k`.",
       "lean_statement_sha256": "6d5636300a60f7994368587530921705f83d744343267c26a5499a0a49b87a70",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.matB_pow_nonvacuous"
     },
     {
+      "id": "thm2_trace_matB_pow_mul_matA_pow",
       "claim_id": "thm2_trace_matB_pow_mul_matA_pow",
+      "informal_statement": "For every `m in N` and `n >= 1`, `trace(matB^n * matA^m) = (-1)^n * (3^m * F_{n-1} + F_{n+1})`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.trace_matB_pow_mul_matA_pow",
-      "informal_statement": "For every `m in N` and `n >= 1`, `trace(matB^n * matA^m) = (-1)^n * (3^m * F_{n-1} + F_{n+1})`.",
       "lean_statement_sha256": "56ce705a08d984ef6981e98c3eaa595ceef9c3be530dafd5fd0cda80de55dc9b",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.trace_matB_pow_mul_matA_pow_nonvacuous"
     },
     {
+      "id": "thm2_det_matB_pow_mul_matA_pow",
       "claim_id": "thm2_det_matB_pow_mul_matA_pow",
+      "informal_statement": "For all `m, n in N`, `det(matB^n * matA^m) = (-1)^n * 3^m`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.det_matB_pow_mul_matA_pow",
-      "informal_statement": "For all `m, n in N`, `det(matB^n * matA^m) = (-1)^n * 3^m`.",
       "lean_statement_sha256": "c2d7a795a29998589c107c0482b5de3d367889cac319b6b6af72d1aa632353f8",
-      "nonvacuous_witness": "TripleOrFlipSanity.det_matB_pow_mul_matA_pow_nonvacuous"
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "thm2_int_eigenvalues_of_rat_fixed_point",
       "claim_id": "thm2_int_eigenvalues_of_rat_fixed_point",
+      "informal_statement": "For any `2 x 2` integer matrix `M` and rational `x in Q` satisfying the projective fixed-point equation `M_{00} x + M_{01} = x (M_{10} x + M_{11})`, the discriminant `tr(M)^2 - 4 det(M)` is an integer square, `M` has integer eigenvalues `lam1, lam2` with `lam1 + lam2 = tr(M)` and `lam1 * lam2 = det(M)`, and if `det(M) != 0` then `|tr(M)| <= |det(M)| + 1`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.int_eigenvalues_of_rat_fixed_point",
-      "informal_statement": "For any `2 x 2` integer matrix `M` and rational `x in Q` satisfying the projective fixed-point equation `M_{00} x + M_{01} = x (M_{10} x + M_{11})`, the discriminant `tr(M)^2 - 4 det(M)` is an integer square, `M` has integer eigenvalues `lam1, lam2` with `lam1 + lam2 = tr(M)` and `lam1 * lam2 = det(M)`, and if `det(M) != 0` then `|tr(M)| <= |det(M)| + 1`.",
       "lean_statement_sha256": "ebeb3209a95bb75ef341c3552231beb3ffbcfeb2ef4b16b6848807485ced7582",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.int_eigenvalues_of_rat_fixed_point_nonvacuous"
     },
     {
+      "id": "thm2_no_rat_fixed_point_Bn_Am",
       "claim_id": "thm2_no_rat_fixed_point_Bn_Am",
+      "informal_statement": "For all `m, n >= 1` and every rational `x in Q` (using Lean's totalized field division `1 / 0 = 0` at `x = 1`), `B^n(A^m(x)) != x`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.no_rat_fixed_point_Bn_Am",
-      "informal_statement": "For all `m, n >= 1` and every rational `x in Q` (using Lean's totalized field division `1 / 0 = 0` at `x = 1`), `B^n(A^m(x)) != x`.",
       "lean_statement_sha256": "b02aad923316c77ea29ae0376671621e0d8a1a175875e7283f0fb4920f1016de",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.no_rat_fixed_point_Bn_Am_nonvacuous"
     },
     {
-      "claim_id": "thm2_cycle_has_two_circuits",
+      "id": "thm2_no_one_circuit_cycle",
+      "claim_id": "thm2_no_one_circuit_cycle",
+      "informal_statement": "`T` has no rational 1-circuit: for every rational `x in Q` and all `m, n >= 1`, it is impossible that `T^(m+n)(x) = x`, `T^i(x) <= 1` for all `i < m` (`m` consecutive `A` steps), and `1 < T^(m+j)(x)` for all `j < n` (then `n` consecutive `B` steps).",
       "is_main": true,
-      "role": "main",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.no_one_circuit_cycle",
+      "lean_statement_sha256": "a1b25bd1da62f914ff6c75f48134bb12eca56dbcbc2bc7f325c8a04005949a6f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "TripleOrFlipSanity.no_one_circuit_cycle_nonvacuous"
+    },
+    {
+      "id": "thm2_cycle_has_two_circuits",
+      "claim_id": "thm2_cycle_has_two_circuits",
+      "informal_statement": "For every positive rational `x > 0` and cycle length `L >= 1` with `T^L(x) = x`, the cycle has at least two `A -> B` transitions (`abTransitions x L >= 2`) and at least two `B -> A` transitions (`baTransitions x L >= 2`).",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.cycle_has_two_circuits",
-      "informal_statement": "For every positive rational `x > 0` and cycle length `L >= 1` with `T^L(x) = x`, the cycle has at least two `A -> B` transitions (`abTransitions x L >= 2`) and at least two `B -> A` transitions (`baTransitions x L >= 2`).",
       "lean_statement_sha256": "c429d2b7cdcf4776c21b481fbf157c2d2b15df0f3ae93bf438230235960aae62",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.cycle_has_two_circuits_nonvacuous"
     },
     {
+      "id": "thm2_fiveCycle_is_two_circuit",
       "claim_id": "thm2_fiveCycle_is_two_circuit",
+      "informal_statement": "The canonical 5-cycle starting at `1` attains equality: `abTransitions 1 5 = 2` and `baTransitions 1 5 = 2`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.fiveCycle_is_two_circuit",
-      "informal_statement": "The canonical 5-cycle starting at `1` attains equality: `abTransitions 1 5 = 2` and `baTransitions 1 5 = 2`.",
       "lean_statement_sha256": "564842700047bc049dd7b59f92ded0c5260c6ea4154c2a70b8a855a179089bb0",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "thm3_T2_reaches_one",
       "claim_id": "thm3_T2_reaches_one",
+      "informal_statement": "For every positive rational `x > 0`, there exists `t in N` with `T_2^t(x) = 1`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T2_reaches_one",
-      "informal_statement": "For every positive rational `x > 0`, there exists `t in N` with `T_2^t(x) = 1`.",
       "lean_statement_sha256": "ef3d89a22a19904eec90a1dd138b57e62388385905ae084d3b74b3d3e8e7ec2f",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.T2_reaches_one_nonvacuous"
     },
     {
-      "claim_id": "thm3_T2_two_cycle_closes",
+      "id": "thm3_T2_one",
+      "claim_id": "thm3_T2_one",
+      "informal_statement": "`T_2(1) = 2`.",
       "is_main": true,
-      "role": "main",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.T2_one",
+      "lean_statement_sha256": "1f8b6ce31fb8c55c6a2ae7fb82beb64dc34ae1b7baa074e4a3b9c3b5301ff621",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "thm3_T2_two",
+      "claim_id": "thm3_T2_two",
+      "informal_statement": "`T_2(2) = 1`.",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.T2_two",
+      "lean_statement_sha256": "eff3b791a84dd3631ac1d15487754663c8418eb5ca51aba80f3262a684970f61",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "thm3_T2_two_cycle_closes",
+      "claim_id": "thm3_T2_two_cycle_closes",
+      "informal_statement": "`T_2^2(1) = 1`.",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T2_two_cycle_closes",
-      "informal_statement": "`T_2^2(1) = 1`.",
       "lean_statement_sha256": "12866b594ea2b34a410740c2024475e5a87483bde8353c47119ac990d1750053",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "thm3_T2_unique_cycle",
       "claim_id": "thm3_T2_unique_cycle",
+      "informal_statement": "For every positive rational `x > 0` and `L >= 1` with `T_2^L(x) = x`, either `x = 1` or `x = 2`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T2_unique_cycle",
-      "informal_statement": "For every positive rational `x > 0` and `L >= 1` with `T_2^L(x) = x`, either `x = 1` or `x = 2`.",
       "lean_statement_sha256": "e7cfdcc3894e2c5fc38538755c1418686c1c3f11ab69146aaea816b7be437f77",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.T2_unique_cycle_nonvacuous"
     },
     {
+      "id": "thm3_T2_height_bound",
       "claim_id": "thm3_T2_height_bound",
+      "informal_statement": "For every positive rational `x > 0` with `x != 1` and every `t in N`, `height(T_2^t(x)) <= 2 * height(x) - 2`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T2_height_bound",
-      "informal_statement": "For every positive rational `x > 0` with `x != 1` and every `t in N`, `height(T_2^t(x)) <= 2 * height(x) - 2`.",
       "lean_statement_sha256": "93446fa69dc3a15758a529162487f02d928ce5497e84f59898b3e982b531e65d",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.T2_height_bound_nonvacuous"
     },
     {
+      "id": "thm3_T2_tightness_249_499",
       "claim_id": "thm3_T2_tightness_249_499",
+      "informal_statement": "The start `249/499` attains equality in Theorem 3: `T_2(249/499) = 498/499`, `T_2(498/499) = 996/499`, `height(249/499) = 499`, `height(T_2^2(249/499)) = 996 = 2 * height(249/499) - 2`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T2_tightness_249_499",
-      "informal_statement": "The start `249/499` attains equality in Theorem 3: `T_2(249/499) = 498/499`, `T_2(498/499) = 996/499`, `height(249/499) = 499`, `height(T_2^2(249/499)) = 996 = 2 * height(249/499) - 2`.",
       "lean_statement_sha256": "6d5253ec47f25ba96c87ddfee976025aac08928026ad455139e1f4fead1a3716",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop4_card_preimage_TPos_le_three",
       "claim_id": "prop4_card_preimage_TPos_le_three",
+      "informal_statement": "For every `y in PosRat` with `y <= 3`, the preimage `{x in PosRat : TPos(x) = y}` has cardinality `2`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.card_preimage_TPos_le_three",
-      "informal_statement": "For every `y in PosRat` with `y <= 3`, the preimage `{x in PosRat : TPos(x) = y}` has cardinality `2`.",
       "lean_statement_sha256": "ced47a1a96565fea7d5e4fb6b5a9f4e7d1867521e13906d4ed4c6097096c4779",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.card_preimage_TPos_le_three_nonvacuous"
     },
     {
+      "id": "prop4_card_preimage_TPos_gt_three",
       "claim_id": "prop4_card_preimage_TPos_gt_three",
+      "informal_statement": "For every `y in PosRat` with `y > 3`, the preimage `{x in PosRat : TPos(x) = y}` has cardinality `1`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.card_preimage_TPos_gt_three",
-      "informal_statement": "For every `y in PosRat` with `y > 3`, the preimage `{x in PosRat : TPos(x) = y}` has cardinality `1`.",
       "lean_statement_sha256": "5d4e6ec41144626c493b279ed34eee4889a18df83c1f41d9cd011786a9303eeb",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.card_preimage_TPos_gt_three_nonvacuous"
     },
     {
+      "id": "prop4_T_no_fixed_point",
       "claim_id": "prop4_T_no_fixed_point",
+      "informal_statement": "For every positive rational `x > 0`, `T(x) != x`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T_no_fixed_point",
-      "informal_statement": "For every positive rational `x > 0`, `T(x) != x`.",
       "lean_statement_sha256": "2bf82c6f43e205f1fb2c5c3dbb24951b51f33c133ca675249492f7197e9b7cb3",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.T_no_fixed_point_nonvacuous"
     },
     {
+      "id": "prop4_javaheriPhiNonneg_fixes_zero",
       "claim_id": "prop4_javaheriPhiNonneg_fixes_zero",
+      "informal_statement": "For all rational `a, b > 0`, `javaheriPhiNonneg a b` fixes `0`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.javaheriPhiNonneg_fixes_zero",
-      "informal_statement": "For all rational `a, b > 0`, `javaheriPhiNonneg a b` fixes `0`.",
       "lean_statement_sha256": "abdc6c57017cd3af395530ebe445588aacaeb33306056d8858d21099720e52a0",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.javaheriPhiNonneg_fixes_zero_nonvacuous"
     },
     {
+      "id": "prop4_card_preimage_javaheriPhi",
       "claim_id": "prop4_card_preimage_javaheriPhi",
+      "informal_statement": "For all rational `a, b > 0` and every `y in NonnegRat`, `{x in NonnegRat : javaheriPhiNonneg a b x = y}` has cardinality `2`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.card_preimage_javaheriPhi",
-      "informal_statement": "For all rational `a, b > 0` and every `y in NonnegRat`, `{x in NonnegRat : javaheriPhiNonneg a b x = y}` has cardinality `2`.",
       "lean_statement_sha256": "63292d6e98a833cd911bc693a4afab1b6e7dac7050affe6ac741ad3121a5c102",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.card_preimage_javaheriPhi_nonvacuous"
     },
     {
+      "id": "prop4_not_conjugate_javaheriPhi",
       "claim_id": "prop4_not_conjugate_javaheriPhi",
+      "informal_statement": "For all rational `a, b > 0`, there is no bijection `Phi : PosRat <-> NonnegRat` satisfying `Phi(TPos(x)) = javaheriPhiNonneg a b (Phi(x))` for all `x in PosRat`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.not_conjugate_javaheriPhi",
-      "informal_statement": "For all rational `a, b > 0`, there is no bijection `Phi : PosRat <-> NonnegRat` satisfying `Phi(TPos(x)) = javaheriPhiNonneg a b (Phi(x))` for all `x in PosRat`.",
       "lean_statement_sha256": "9e85e364e3779712a23c9299a204e4f20273827add0f392626acef1b9f519082",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.not_conjugate_javaheriPhi_nonvacuous"
     },
     {
+      "id": "prop4_javaheriThetaNonneg_fixes_zero",
       "claim_id": "prop4_javaheriThetaNonneg_fixes_zero",
+      "informal_statement": "Javaheri's specialization `javaheriThetaNonneg = javaheriPhiNonneg 3 2` fixes `0`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.javaheriThetaNonneg_fixes_zero",
-      "informal_statement": "Javaheri's specialization `javaheriThetaNonneg = javaheriPhiNonneg 3 2` fixes `0`.",
       "lean_statement_sha256": "3d8fac27287c1ba3d689c2d75ed9aba65c746dea6f0edd0d1bdb717aa6856343",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop4_card_preimage_javaheriTheta",
       "claim_id": "prop4_card_preimage_javaheriTheta",
+      "informal_statement": "For every `y in NonnegRat`, `{x in NonnegRat : javaheriThetaNonneg(x) = y}` has cardinality `2`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.card_preimage_javaheriTheta",
-      "informal_statement": "For every `y in NonnegRat`, `{x in NonnegRat : javaheriThetaNonneg(x) = y}` has cardinality `2`.",
       "lean_statement_sha256": "03bb304916142038363632c1bf8978a6a2891f78be30b24db64d6d2f31a408c4",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.card_preimage_javaheriTheta_nonvacuous"
     },
     {
+      "id": "prop4_not_conjugate_javaheriTheta",
       "claim_id": "prop4_not_conjugate_javaheriTheta",
+      "informal_statement": "There is no bijection `Phi : PosRat <-> NonnegRat` satisfying `Phi(TPos(x)) = javaheriThetaNonneg(Phi(x))` for all `x in PosRat`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.not_conjugate_javaheriTheta",
-      "informal_statement": "There is no bijection `Phi : PosRat <-> NonnegRat` satisfying `Phi(TPos(x)) = javaheriThetaNonneg(Phi(x))` for all `x in PosRat`.",
       "lean_statement_sha256": "86870e42d27366c72a214cf313532c3c4b32579e2cebdb0c95a0b047f1993b31",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "prop5_T_fiveCycle_closes",
+      "id": "prop5_T_one",
+      "claim_id": "prop5_T_one",
+      "informal_statement": "`T(1) = 3`.",
       "is_main": true,
-      "role": "main",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.T_one",
+      "lean_statement_sha256": "303e03b6fcc6c71b9a375fe227acd1277045bce8e5de496cf9025652abb8ba38",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "prop5_T_three",
+      "claim_id": "prop5_T_three",
+      "informal_statement": "`T(3) = 1/2`.",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.T_three",
+      "lean_statement_sha256": "adea69324bb5367b8f13d9a6a2a3a4858ad37d347b931ab72a67accdfcf2ec6f",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "prop5_T_half",
+      "claim_id": "prop5_T_half",
+      "informal_statement": "`T(1/2) = 3/2`.",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.T_half",
+      "lean_statement_sha256": "dee3945c788abc256e1459bd18aca98ac6b24b39bae2e0026c1716cef613036a",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "prop5_T_three_halves",
+      "claim_id": "prop5_T_three_halves",
+      "informal_statement": "`T(3/2) = 2`.",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.T_three_halves",
+      "lean_statement_sha256": "3b7642be866896fbe006077d393bfc2c96198a72559f93b1abbd0a213f6db831",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "prop5_T_two",
+      "claim_id": "prop5_T_two",
+      "informal_statement": "`T(2) = 1`.",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.T_two",
+      "lean_statement_sha256": "f5be15333087825d6cdd13a4fdbe5a26966d8b54660a4de1a52fcffcb1b226f8",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "prop5_T_fiveCycle_closes",
+      "claim_id": "prop5_T_fiveCycle_closes",
+      "informal_statement": "`T^5(1) = 1`.",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T_fiveCycle_closes",
-      "informal_statement": "`T^5(1) = 1`.",
       "lean_statement_sha256": "be6680d993547a76db2f2288cfc3cba3e659230c272a92538ea03d4bba2f84cd",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_fiveCycle_nodup",
       "claim_id": "prop5_fiveCycle_nodup",
+      "informal_statement": "The five elements `[1, 3, 1/2, 3/2, 2]` of `fiveCycle` are pairwise distinct.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.fiveCycle_nodup",
-      "informal_statement": "The five elements `[1, 3, 1/2, 3/2, 2]` of `fiveCycle` are pairwise distinct.",
       "lean_statement_sha256": "3f381451cc112d861cd8ac10034ac9ba274cdd7f5e8a02dbf974f8c037c53e3d",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_card_posRatsLeHeight",
       "claim_id": "prop5_card_posRatsLeHeight",
+      "informal_statement": "For every natural number `H >= 1`, `|posRatsLeHeight(H)| = 2 * sum_{h=1}^H phi(h) - 1`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.card_posRatsLeHeight",
-      "informal_statement": "For every natural number `H >= 1`, `|posRatsLeHeight(H)| = 2 * sum_{h=1}^H phi(h) - 1`.",
       "lean_statement_sha256": "b4429e3a20f4f20dd10f45b738abf6450766cb8bd6c40e0b5144e4205702fecb",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.card_posRatsLeHeight_nonvacuous"
     },
     {
-      "claim_id": "prop5_T_real_two_cycle_xStar",
+      "id": "prop5_xStar_real_two_cycle",
+      "claim_id": "prop5_xStar_real_two_cycle",
+      "informal_statement": "`0 < xStar < 1`, `1 < 3 * xStar`, `T_real(xStar) = 3 * xStar`, and `T_real(3 * xStar) = xStar`: `xStar` and `3 * xStar` form a real 2-cycle of `T_real` with `xStar` on the `A` branch and `3 * xStar` on the `B` branch.",
       "is_main": true,
-      "role": "main",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.xStar_real_two_cycle",
+      "lean_statement_sha256": "9d462f8ae180023cd4908504df5c85b4256f9602b4dff30d7fe6376cba13f48a",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "prop5_T_real_two_cycle_xStar",
+      "claim_id": "prop5_T_real_two_cycle_xStar",
+      "informal_statement": "`T_real^2(xStar) = xStar`.",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T_real_two_cycle_xStar",
-      "informal_statement": "`T_real^2(xStar) = xStar`.",
       "lean_statement_sha256": "156aaeb26783369be104b34cd8ea9444f5f86cad240197c8137ebdfd2ed6d332",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_hasDerivAt_BA_xStar",
       "claim_id": "prop5_hasDerivAt_BA_xStar",
+      "informal_statement": "The derivative of `x -> B_real(A_real(x))` at `xStar` is `-(7 + sqrt(13)) / 6`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.hasDerivAt_BA_xStar",
-      "informal_statement": "The derivative of `x -> B_real(A_real(x))` at `xStar` is `-(7 + sqrt(13)) / 6`.",
       "lean_statement_sha256": "6073bf8584815535f834314a64e07401707ad04fb1290a384609722b3d0f1af7",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "prop5_matBA_eigenvector_xStar",
+      "id": "prop5_hasDerivAt_BA_xStar_lt_neg_one",
+      "claim_id": "prop5_hasDerivAt_BA_xStar_lt_neg_one",
+      "informal_statement": "The derivative of `x -> B_real(A_real(x))` at `xStar` is `-(7 + sqrt(13)) / 6`, and `-(7 + sqrt(13)) / 6 < -1` (the real 2-cycle is repelling).",
       "is_main": true,
-      "role": "main",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
+      "lean_statement_sha256": "822eb7f24a5c656fa40412932783e98339a2f94cc2d3e2776fb24c45a51b56cc",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "prop5_matBA_eigenvector_xStar",
+      "claim_id": "prop5_matBA_eigenvector_xStar",
+      "informal_statement": "`[[0, 1], [3, -1]] * [xStar, 1]^T = (1 / xStar) * [xStar, 1]^T`.",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.matBA_eigenvector_xStar",
-      "informal_statement": "`[[0, 1], [3, -1]] * [xStar, 1]^T = (1 / xStar) * [xStar, 1]^T`.",
       "lean_statement_sha256": "aca0a2e1e9c568f1d7bd976dd88910d81be9b7edbf9c2be2fac55096eb0c7298",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_siblingT_fiveCycle",
       "claim_id": "prop5_siblingT_fiveCycle",
+      "informal_statement": "`siblingT` maps `1 -> 2 -> 1/3 -> 2/3 -> 4/3 -> 1`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.siblingT_fiveCycle",
-      "informal_statement": "`siblingT` maps `1 -> 2 -> 1/3 -> 2/3 -> 4/3 -> 1`.",
       "lean_statement_sha256": "ff517663be0eeefcfee02e8916d232a1be459f8354210071725a318ae826999a",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_siblingT_fiveCycle_closes",
       "claim_id": "prop5_siblingT_fiveCycle_closes",
+      "informal_statement": "`siblingT^5(1) = 1`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.siblingT_fiveCycle_closes",
-      "informal_statement": "`siblingT^5(1) = 1`.",
       "lean_statement_sha256": "31c7a0e1d02f771cb13edee491bcd92dc115e92e4476dea91725d8f33a288824",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_siblingFiveCycle_nodup",
       "claim_id": "prop5_siblingFiveCycle_nodup",
+      "informal_statement": "The five elements `[1, 2, 1/3, 2/3, 4/3]` of `siblingFiveCycle` are pairwise distinct.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.siblingFiveCycle_nodup",
-      "informal_statement": "The five elements `[1, 2, 1/3, 2/3, 4/3]` of `siblingFiveCycle` are pairwise distinct.",
       "lean_statement_sha256": "f9ddc0a811691d097cd8fa5cbfaa830eeaadde964032dcc5db62dabbacf13722",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_conjecture6_iff_bounded_and_unique_cycle",
       "claim_id": "prop5_conjecture6_iff_bounded_and_unique_cycle",
+      "informal_statement": "`Conjecture6` holds if and only if every positive rational orbit of `T` has bounded height and every rational cycle of `T` on `PosRat` lies in `fiveCycleFinset`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.conjecture6_iff_bounded_and_unique_cycle",
-      "informal_statement": "`Conjecture6` holds if and only if every positive rational orbit of `T` has bounded height and every rational cycle of `T` on `PosRat` lies in `fiveCycleFinset`.",
       "lean_statement_sha256": "308480a8bad3aeab45f0379f7babc0f4520cf9546060f72187a742c6f1dd804d",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_unique_cycle_len_le_20",
       "claim_id": "prop5_unique_cycle_len_le_20",
+      "informal_statement": "For every positive rational `x > 0` and cycle length `1 <= L <= 20`, if `T^L(x) = x` then `x in fiveCycleFinset`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.unique_cycle_len_le_20",
-      "informal_statement": "For every positive rational `x > 0` and cycle length `1 <= L <= 20`, if `T^L(x) = x` then `x in fiveCycleFinset`.",
       "lean_statement_sha256": "06cb2ccc158d6669765ccc5e280e75c92e56e3a58a92eeb12b64c810a8da4574",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.unique_cycle_len_le_20_nonvacuous"
     },
     {
+      "id": "prop5_worked_orbit_4_7",
       "claim_id": "prop5_worked_orbit_4_7",
+      "informal_statement": "Under `T`, `4/7` reaches `1` in `6` steps, has height `<= 12` for all `i <= 6`, attains height `12` at step `1`, and undergoes `1` factor-3 denominator cancellation over `0 <= i < 6`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.worked_orbit_4_7",
-      "informal_statement": "Under `T`, `4/7` reaches `1` in `6` steps, has height `<= 12` for all `i <= 6`, attains height `12` at step `1`, and undergoes `1` factor-3 denominator cancellation over `0 <= i < 6`.",
       "lean_statement_sha256": "6542a0230fb56a35d67f728893abd0eea784d2043e3ce78cd29017e82720d76e",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_worked_orbit_2_7",
       "claim_id": "prop5_worked_orbit_2_7",
+      "informal_statement": "Under `T`, `2/7` reaches `1` in `9` steps, has height `<= 21` for all `i <= 9`, attains height `21` at step `4`, and undergoes `2` factor-3 denominator cancellations over `0 <= i < 9`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.worked_orbit_2_7",
-      "informal_statement": "Under `T`, `2/7` reaches `1` in `9` steps, has height `<= 21` for all `i <= 9`, attains height `21` at step `4`, and undergoes `2` factor-3 denominator cancellations over `0 <= i < 9`.",
       "lean_statement_sha256": "b481b09ff1f75af9f434e500044c05c2919cc1b7837b886ba0c5305c44248450",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_worked_orbit_5",
       "claim_id": "prop5_worked_orbit_5",
+      "informal_statement": "Under `T`, `5` reaches `1` in `17` steps, has height `<= 24` for all `i <= 17`, attains height `24` at step `11`, and undergoes `2` factor-3 denominator cancellations over `0 <= i < 17`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.worked_orbit_5",
-      "informal_statement": "Under `T`, `5` reaches `1` in `17` steps, has height `<= 24` for all `i <= 17`, attains height `24` at step `11`, and undergoes `2` factor-3 denominator cancellations over `0 <= i < 17`.",
       "lean_statement_sha256": "117ce2a954a3416892fc4fd5e3f718d6d23f6b84de7f4818d846cec240969a9f",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_worked_orbit_1189_1549",
       "claim_id": "prop5_worked_orbit_1189_1549",
+      "informal_statement": "`contFrac(1189/1549) = [0, 1, 3, 3, 3, 3, 3, 3]`, and under `T`, `1189/1549` reaches `1` in `103` steps, has height `<= 2,433,927` for all `i <= 103`, attains height `2,433,927` at step `51`, and undergoes `10` factor-3 denominator cancellations over `0 <= i < 103`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.worked_orbit_1189_1549",
-      "informal_statement": "`contFrac(1189/1549) = [0, 1, 3, 3, 3, 3, 3, 3]`, and under `T`, `1189/1549` reaches `1` in `103` steps, has height `<= 2,433,927` for all `i <= 103`, attains height `2,433,927` at step `51`, and undergoes `10` factor-3 denominator cancellations over `0 <= i < 103`.",
       "lean_statement_sha256": "583757d904c4d8face07c214c9c47fab021fb6a12f90a6f0838d2a32f38783d3",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_record_orbit_40_469",
       "claim_id": "prop5_record_orbit_40_469",
+      "informal_statement": "Under `T`, `40/469` reaches `1` in `134` steps, has height `<= 202,929` for all `i <= 134`, and attains height `202,929` at step `43`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.record_orbit_40_469",
-      "informal_statement": "Under `T`, `40/469` reaches `1` in `134` steps, has height `<= 202,929` for all `i <= 134`, and attains height `202,929` at step `43`.",
       "lean_statement_sha256": "b15eecd47f9f644bae0c090997e1c021818785e83c55b2d7b64cd5a1f03b1f8e",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_record_orbit_901_864",
       "claim_id": "prop5_record_orbit_901_864",
+      "informal_statement": "Under `T`, `901/864` reaches `1` in `181` steps, has height `<= 8,952` for all `i <= 181`, and attains height `8,952` at step `87`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.record_orbit_901_864",
-      "informal_statement": "Under `T`, `901/864` reaches `1` in `181` steps, has height `<= 8,952` for all `i <= 181`, and attains height `8,952` at step `87`.",
       "lean_statement_sha256": "2e0b28aecbf0e20de61ac3def7502270d19ba461a1605a7f89d9b1a42701b696",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_T4_seven_cycle",
       "claim_id": "prop5_T4_seven_cycle",
+      "informal_statement": "Under `T_4`, `1 -> 4 -> 1/3 -> 4/3 -> 3 -> 1/2 -> 2 -> 1` closes in `7` steps with `7` pairwise distinct rational states.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T4_seven_cycle",
-      "informal_statement": "Under `T_4`, `1 -> 4 -> 1/3 -> 4/3 -> 3 -> 1/2 -> 2 -> 1` closes in `7` steps with `7` pairwise distinct rational states.",
       "lean_statement_sha256": "e1472736043ac4368d192ef851f11ce7e00066301638334a4f9d98c494e4ba88",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_T4_extra_40_cycle_203_605",
       "claim_id": "prop5_T4_extra_40_cycle_203_605",
+      "informal_statement": "Under `T_4`, `203/605` returns to itself in `40` steps, never hits `1`, satisfies `203/605 <= T_4^t(203/605)` and `height(T_4^t(203/605)) <= 1,012` for all `t in N`; also `T_4^14(50/83) = 203/605`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T4_extra_40_cycle_203_605",
-      "informal_statement": "Under `T_4`, `203/605` returns to itself in `40` steps, never hits `1`, satisfies `203/605 <= T_4^t(203/605)` and `height(T_4^t(203/605)) <= 1,012` for all `t in N`, and is entered from `50/83` at step `14`.",
       "lean_statement_sha256": "d1783e26e46e4726fc6e26bbb651723c8ca7f45a0dd0a814e92fe15a9590e833",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_T4_extra_40_cycle_2216_919",
       "claim_id": "prop5_T4_extra_40_cycle_2216_919",
+      "informal_statement": "Under `T_4`, `2216/919` returns to itself in `40` steps, never hits `1`, and satisfies `1109/3309 <= T_4^t(2216/919)` and `height(T_4^t(2216/919)) <= 11,236` for all `t in N`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T4_extra_40_cycle_2216_919",
-      "informal_statement": "Under `T_4`, `2216/919` returns to itself in `40` steps, never hits `1`, and satisfies `1109/3309 <= T_4^t(2216/919)` and `height(T_4^t(2216/919)) <= 11,236` for all `t in N`.",
       "lean_statement_sha256": "e401c14147cf8c5caafe41007d782d28d0e00bed137f35d2a3507611161dc7aa",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_T4_record_climber_82_457",
       "claim_id": "prop5_T4_record_climber_82_457",
+      "informal_statement": "Under `T_4`, `82/457` attains the 34-digit height `5931884444394170888628060627757172` at step `5,943` and reaches `1` at step `12,084`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.T4_record_climber_82_457",
-      "informal_statement": "Under `T_4`, `82/457` attains the 34-digit height `5931884444394170888628060627757172` at step `5,943` and reaches `1` at step `12,084`.",
       "lean_statement_sha256": "e1365d3641115483b70e749d4856c7d71dd90e2d972736107a4ad3443ed0644b",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "prop5_mut2_extra_26_cycle_25_41",
       "claim_id": "prop5_mut2_extra_26_cycle_25_41",
+      "informal_statement": "Under the mutated map `mut2`, `25/41` hits `41/68` at step `2`, `41/68` returns to itself in `26` steps with `mut2^18(41/68) = 28/327`, every iterate of `41/68` is `>= 28/327`, and `25/41` never reaches `1`.",
       "is_main": true,
-      "role": "main",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.mut2_extra_26_cycle_25_41",
-      "informal_statement": "Under the mutated map `mut2`, `25/41` hits `41/68` at step `2`, `41/68` returns to itself in `26` steps with `mut2^18(41/68) = 28/327`, every iterate of `41/68` is `>= 28/327`, and `25/41` never reaches `1`.",
       "lean_statement_sha256": "eb05d9ffe178152b609cb5e20b1431ffe70c0268b2d040df3a7e8564e09da27a",
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "helper_Tk_pos",
       "claim_id": "helper_Tk_pos",
+      "informal_statement": "Auxiliary positivity lemma `1 <= k -> 0 < x -> 0 < Tk k x` needed to define the subtype endomap `TkPos` without `sorry`.",
       "is_main": false,
-      "role": "helper",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.Tk_pos",
-      "informal_statement": "Auxiliary positivity lemma `1 <= k -> 0 < x -> 0 < Tk k x` needed to define the subtype endomap `TkPos` without `sorry`.",
       "lean_statement_sha256": "42d5cb3c0686db78cbfe1b671c16c87a10bfd648c1573e203553b0dc002bf454",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.Tk_pos_nonvacuous"
     },
     {
+      "id": "helper_mem_preimagesTPos",
       "claim_id": "helper_mem_preimagesTPos",
+      "informal_statement": "Auxiliary membership lemma `x in preimagesTPos y <-> TPos x = y` needed to construct `instFintypePreimageTPos` without `sorry`.",
       "is_main": false,
-      "role": "helper",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.mem_preimagesTPos",
-      "informal_statement": "Auxiliary membership lemma `x in preimagesTPos y <-> TPos x = y` needed to construct `instFintypePreimageTPos` without `sorry`.",
       "lean_statement_sha256": "c867438983808dbdd555054377dc3f31434594a99122e83800ebea2c3e1e5b7d",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.mem_preimagesTPos_nonvacuous"
     },
     {
+      "id": "helper_javaheriPhi_nonneg",
       "claim_id": "helper_javaheriPhi_nonneg",
+      "informal_statement": "Auxiliary nonnegativity lemma `0 < a -> 0 < b -> 0 <= x -> 0 <= javaheriPhi a b x` needed to define `javaheriPhiNonneg` without `sorry`.",
       "is_main": false,
-      "role": "helper",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.javaheriPhi_nonneg",
-      "informal_statement": "Auxiliary nonnegativity lemma `0 < a -> 0 < b -> 0 <= x -> 0 <= javaheriPhi a b x` needed to define `javaheriPhiNonneg` without `sorry`.",
       "lean_statement_sha256": "d7aa0ff5adbb2137ccda5f34f9e94acc8434429eef667d0301cf67417c7bbf3c",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.javaheriPhi_nonneg_nonvacuous"
     },
     {
+      "id": "helper_mem_preimagesJavaheri",
       "claim_id": "helper_mem_preimagesJavaheri",
+      "informal_statement": "Auxiliary membership lemma `x in preimagesJavaheri a b ha hb y <-> javaheriPhiNonneg a b ha hb x = y` needed to construct `instFintypePreimageJavaheri` without `sorry`.",
       "is_main": false,
-      "role": "helper",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_theorem": "TripleOrFlip.mem_preimagesJavaheri",
-      "informal_statement": "Auxiliary membership lemma `x in preimagesJavaheri a b ha hb y <-> javaheriPhiNonneg a b ha hb x = y` needed to construct `instFintypePreimageJavaheri` without `sorry`.",
       "lean_statement_sha256": "670fc4f8b67448d9e61dad112183f61e1e4b72461e0fafc8279bec3310127ac6",
+      "witness_coverage": "required",
       "nonvacuous_witness": "TripleOrFlipSanity.mem_preimagesJavaheri_nonvacuous"
     },
     {
+      "id": "conj_global_convergence",
       "claim_id": "conj_global_convergence",
+      "informal_statement": "Every positive rational `x in Q_{>0}` eventually reaches `1` under `T`. Stated faithfully as the proposition `Conjecture6` without claiming proof.",
       "is_main": false,
-      "role": "open_conjecture",
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "lean_theorem": "",
-      "informal_statement": "Every positive rational `x in Q_{>0}` eventually reaches `1` under `T`.",
+      "lean_theorem": null,
       "outside_lean_class": "registered_open_problem",
-      "outside_lean_barrier": "The universal hitting statement is registered as a proposition. The orbitwise bound and unrestricted cycle condition needed to deduce it are unproved here."
+      "outside_lean_barrier": "Conjecture 6 is explicitly open in the target. The equivalence needs bounded height for every positive start and exclusion of all other cycles at every length. The unconditional exclusion ends at length 20 and the general height bound concerns multiplier 2."
     },
     {
+      "id": "prop_external_sweeps",
       "claim_id": "prop_external_sweeps",
+      "informal_statement": "External Python/C/GMP height-census sweeps through `H <= 100,000` (over `6` billion positive rationals) and external cycle-exclusion sweep through length `L <= 40` are external computations outside the Lean 4 kernel.",
       "is_main": false,
-      "role": "external_census",
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "lean_theorem": "",
-      "informal_statement": "External Python/C/GMP height-census sweeps through `H <= 100,000` (over `6` billion positive rationals) and external cycle-exclusion sweep through length `L <= 40` are external computations outside the Lean 4 kernel.",
+      "lean_theorem": null,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The reported census through height 100,000 and search through length 40 have no kernel theorem covering those ranges. The height-ball count and length-20 theorem do not certify either run."
+      "outside_lean_barrier": "The external census covers 6,079,301,507 starts through height 100,000 and the external cycle search extends to length 40. The kernel checks selected orbits and covers return lengths through 20. No certificate covers all census orbits or lengths 21 through 40."
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.B",
-      "justification": "At the unguarded rational pole B(1)=0 by field totalization. On x>1, x−1>0. The all-rational fixed-point exclusion explicitly splits on hitting one."
+      "kind": "division_operator",
+      "justification": "The specified total reciprocal gives zero at 1. On flip steps x > 1. The rational composition proof handles a prior pole hit by showing the subsequent iterates stay nonpositive."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.B_coprime",
-      "justification": "Writing reduced x=p/q>1 gives p>q≥1. Thus p−q is a positive natural in the coprimality test."
+      "kind": "nat_truncating_sub",
+      "justification": "For reduced x = p/q > 1 we have p > q ≥ 1 and H = p ≥ 2. Both p − q and H − 1 are positive."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.B_num_den",
-      "justification": "The reduced denominator p−q is positive because x>1. The natural subtraction agrees with integer subtraction."
+      "kind": "nat_truncating_sub",
+      "justification": "For reduced x = p/q > 1 we have p > q ≥ 1 and H = p ≥ 2. Both p − q and H − 1 are positive."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.B_real",
-      "justification": "B_real is total at one. The infinite-iteration condition requires all source states >1, and any encounter with one already violates it."
+      "kind": "division_operator",
+      "justification": "The specified total reciprocal gives zero at 1. On flip steps x > 1. The rational composition proof handles a prior pole hit by showing the subsequent iterates stay nonpositive."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.T2_height_bound",
-      "justification": "Height is positive. A positive rational of height one can only be one. The exclusion x≠1 gives H≥2 so 2H−2 does not truncate."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.T2_tightness_249_499",
-      "justification": "All fractions have positive denominator 499 and rational type. The second iterate is taken from 249/499."
-    },
-    {
       "kind": "nat_truncating_sub",
-      "declaration": "TripleOrFlip.T2_tightness_249_499",
-      "justification": "The asserted input height is 499, so twice the height minus two is 996 in ordinary arithmetic."
+      "justification": "A positive rational of height one equals one. Excluding that start gives height at least two and 2H ≥ 4."
     },
     {
+      "declaration": "TripleOrFlip.T2_tightness_249_499",
       "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (499) are strictly positive, preserving the stated ratios."
+    },
+    {
+      "declaration": "TripleOrFlip.T2_tightness_249_499",
+      "kind": "nat_truncating_sub",
+      "justification": "The initial height is 499. Subtracting two from 998 gives 996 exactly."
+    },
+    {
       "declaration": "TripleOrFlip.T4_extra_40_cycle_203_605",
-      "justification": "The rational constants have denominators 605 and 83. The map only divides by an iterate minus one on its strict upper branch."
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (605 and 83) are strictly positive, preserving the stated ratios."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.T4_extra_40_cycle_2216_919",
-      "justification": "Both the start denominator 919 and lower-bound denominator 3309 are positive, and T4 guards every dynamic reciprocal."
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (919 and 3309) are strictly positive, preserving the stated ratios."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.T4_record_climber_82_457",
-      "justification": "The start is rational with positive denominator 457. Subsequent reciprocals in T4 are taken only above one."
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (457) are strictly positive, preserving the stated ratios."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.T4_seven_cycle",
-      "justification": "The listed fractions use denominators three and two over ℚ. At input one the seven-step orbit uses multiplication."
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (3 and 2) are strictly positive, preserving the stated ratios."
     },
     {
+      "declaration": "TripleOrFlip.T_half",
       "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (2) are strictly positive, preserving the stated ratios."
+    },
+    {
       "declaration": "TripleOrFlip.T_real",
-      "justification": "The real upper branch enforces x−1>0, and one itself takes the tripling branch."
-    },
-    {
       "kind": "division_operator",
-      "declaration": "TripleOrFlip.Tk",
-      "justification": "The reciprocal in Tk is rational and its branch hypothesis gives x−1>0."
+      "justification": "The branch at and below one multiplies. The reciprocal branch requires x > 1, making x − 1 positive."
     },
     {
+      "declaration": "TripleOrFlip.T_three",
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (2) are strictly positive, preserving the stated ratios."
+    },
+    {
+      "declaration": "TripleOrFlip.T_three_halves",
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (2) are strictly positive, preserving the stated ratios."
+    },
+    {
+      "declaration": "TripleOrFlip.Tk",
+      "kind": "division_operator",
+      "justification": "The branch at and below one multiplies. The reciprocal branch requires x > 1, making x − 1 positive."
+    },
+    {
+      "declaration": "TripleOrFlip.Tk",
       "kind": "nat_truncating_sub",
-      "declaration": "TripleOrFlip.Tk",
-      "justification": "Only k has natural type. The displayed subtraction x−1 in Tk is rational, so there is no truncated natural difference."
+      "justification": "The difference x − 1 is rational. The natural multiplier is coerced into the rationals before multiplication."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.Tk.eq_1",
-      "justification": "The unfolding equation retains the x≤1 split. Its reciprocal is selected exactly when x−1>0."
+      "kind": "division_operator",
+      "justification": "The branch at and below one multiplies. The reciprocal branch requires x > 1, making x − 1 positive."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "TripleOrFlip.abTransitions",
-      "justification": "For L>0 the last successor wraps to zero. For L=0 range L is empty, so no successor is counted in the A-to-B filter."
+      "kind": "modulo_operator",
+      "justification": "The next index wraps from L − 1 to zero. Each return has L ≥ 1 and the index set is empty at L = 0."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "TripleOrFlip.baTransitions",
-      "justification": "Both directions use the same cyclic successor. B-to-A sources range from 0 to L−1. An empty range has count zero even at modulus zero."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "TripleOrFlip.card_posRatsLeHeight",
-      "justification": "H≥1 includes h=1 with totient one in the inclusive sum, so twice the sum minus one cannot underflow."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.contFracAux",
-      "justification": "The quotient is Euclidean natural division only when q≠0. At q=0 the base case returns []."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.contFracAux.eq_def",
-      "justification": "The recursive equation emits p/q only in the nonzero-q branch. Natural floor division gives the continued-fraction digit."
-    },
-    {
       "kind": "modulo_operator",
+      "justification": "The next index wraps from L − 1 to zero. Each return has L ≥ 1 and the index set is empty at L = 0."
+    },
+    {
+      "declaration": "TripleOrFlip.card_posRatsLeHeight",
+      "kind": "nat_truncating_sub",
+      "justification": "For H ≥ 1 the sum includes totient(1) = 1. Twice that sum is at least two before subtracting one."
+    },
+    {
+      "declaration": "TripleOrFlip.contFracAux",
+      "kind": "division_operator",
+      "justification": "The code tests q = 0 before taking the natural quotient. Floor division for q > 0 gives exactly the Euclidean digit."
+    },
+    {
       "declaration": "TripleOrFlip.contFracAux.eq_def",
-      "justification": "Only the nonzero-q branch recurses with p%q<q. At remainder zero the next equation terminates."
+      "kind": "division_operator",
+      "justification": "The code tests q = 0 before taking the natural quotient. Floor division for q > 0 gives exactly the Euclidean digit."
     },
     {
-      "kind": "division_operator",
+      "declaration": "TripleOrFlip.contFracAux.eq_def",
+      "kind": "modulo_operator",
+      "justification": "The zero-divisor branch returns the empty list. In the recursive branch q is positive and p % q is smaller than q."
+    },
+    {
       "declaration": "TripleOrFlip.evalCF",
-      "justification": "A malformed suffix may evaluate to zero. Totalized recursion specifies its value. Used canonical tails have positive digits and positive value, and the empty and singleton cases use no reciprocal."
+      "kind": "division_operator",
+      "justification": "The reciprocal is in the rationals. For a canonical list the nonempty tail has value above one by evalCF_tail_gt_one. The total convention applies to arbitrary lists."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.fiveCycle",
-      "justification": "Both halves are rational divisions by two in the ordered list."
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (2) are strictly positive, preserving the stated ratios."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.fiveCycleFinset",
-      "justification": "The only denominators in the five-element set are the positive constant two in 1/2 and 3/2."
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (2) are strictly positive, preserving the stated ratios."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.flip_cf_shift",
-      "justification": "The output term a₀−1 occurs in the case a₀≥2, where it is a positive integer."
+      "kind": "nat_truncating_sub",
+      "justification": "The branch forming the new list assumes the head is at least two, so decrementing it leaves a positive entry."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.flip_finite_return",
-      "justification": "For x>1 the reduced numerator exceeds its positive denominator. H≥2 and H−1 is a genuine positive upper bound."
+      "kind": "nat_truncating_sub",
+      "justification": "For reduced x = p/q > 1 we have p > q ≥ 1 and H = p ≥ 2. Both p − q and H − 1 are positive."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.flip_height_descent",
-      "justification": "The reduced numerator exceeds the denominator, and H≥2. Both p−q and H−1 therefore have their ordinary values."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
-      "justification": "The derivative coefficient divides by six over ℝ, and the composition is evaluated with 3xStar>1. Its local reciprocal is differentiable there."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
-      "justification": "The only square root in the coefficient has argument 13>0. HasDerivAt asserts existence as well as value."
-    },
-    {
       "kind": "nat_truncating_sub",
+      "justification": "For reduced x = p/q > 1 we have p > q ≥ 1 and H = p ≥ 2. Both p − q and H − 1 are positive."
+    },
+    {
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
+      "kind": "division_operator",
+      "justification": "The multiplier divides by six in the reals. At the evaluation point 3xStar > 1, so the return function also has nonzero denominator."
+    },
+    {
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied to 13, a strictly positive real. Its nonnegative root is the one in the stated formula."
+    },
+    {
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
+      "kind": "division_operator",
+      "justification": "The multiplier divides by six in the reals. At the evaluation point 3xStar > 1, so the return function also has nonzero denominator."
+    },
+    {
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied to 13, a strictly positive real. Its nonnegative root is the one in the stated formula."
+    },
+    {
       "declaration": "TripleOrFlip.int_eigenvalues_of_rat_fixed_point",
-      "justification": "The discriminant and trace/determinant bound are integer expressions. Matrix entries in the premise are cast to rationals. No natural subtraction occurs in the asserted discriminant."
+      "kind": "nat_truncating_sub",
+      "justification": "The trace and determinant are integers. Their discriminant uses signed integer subtraction, with negative values retained."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.javaheriPhi",
-      "justification": "For positive a the x≥1 denominator is nonzero. In the other branch x<1 gives 1−x>0. The raw function is total for other parameters."
+      "kind": "division_operator",
+      "justification": "The nonnegative endomap assumes a > 0. Its lower branch requires x < 1, hence 1 − x > 0, and equality at one takes the upper branch."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.javaheriPhi.eq_1",
-      "justification": "The defining equation sends x=1 to the upper branch, giving zero for positive a. The lower denominator 1−x cannot vanish where selected."
+      "kind": "division_operator",
+      "justification": "The nonnegative endomap assumes a > 0. Its lower branch requires x < 1, hence 1 − x > 0, and equality at one takes the upper branch."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.javaheriPre2",
-      "justification": "Nonnegative target y and positive b give y+b>0 even when y=0."
+      "kind": "division_operator",
+      "justification": "For nonnegative y and positive b the rational divisor y + b is positive even at y = 0."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.javaheriPre2.eq_1",
-      "justification": "The subtype value in the equation is y/(y+b), with positive denominator from y≥0 and b>0."
+      "kind": "division_operator",
+      "justification": "For nonnegative y and positive b the rational divisor y + b is positive even at y = 0."
     },
     {
-      "kind": "division_operator",
       "declaration": "TripleOrFlip.matBA_eigenvector_xStar",
-      "justification": "The scalar divides by xStar=(1+√13)/6>0. The vector has last coordinate one."
+      "kind": "division_operator",
+      "justification": "The eigenvalue is the real reciprocal of xStar. The formula (1 + √13)/6 gives xStar > 0."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.matB_pow",
-      "justification": "The Fibonacci index n−1 has n≥1. At the boundary it gives F(0), as required."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.mut2",
-      "justification": "Above one the denominator 2x−2=2(x−1)>0. At equality the multiplication branch applies."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.mut2_extra_26_cycle_25_41",
-      "justification": "The displayed starts and lower bound use positive denominators 41,68,327. Dynamic reciprocals use mut2’s strict upper branch."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.phi",
-      "justification": "The formula divides a real numerator by the nonzero constant two."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "TripleOrFlip.phi",
-      "justification": "Five is positive, so the nonnegative real square root has its usual positive value."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.posRatsLeHeight",
-      "justification": "The denominator q comes from the inclusive natural interval [1,H] before the rational cast. At H=0 there are no pairs in the source."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.preA",
-      "justification": "Rational y is divided by the nonzero constant three. Positivity of y yields a positive output."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.preA.eq_1",
-      "justification": "The coercion equation exposes ordinary division by positive three, including at y=3 where the inverse is one."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.preB",
-      "justification": "A PosRat input has y>0, hence 1/y>0 and 1+1/y>1."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.preB.eq_1",
-      "justification": "The equation uses exactly the positive subtype value, so its reciprocal cannot encounter zero."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.record_orbit_40_469",
-      "justification": "The start denominator 469 is positive. The bounded heights and return use T with its guarded upper branch."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.record_orbit_901_864",
-      "justification": "The start denominator 864 is positive. The fraction is rational and the T iteration keeps the branch guard."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.siblingFiveCycle",
-      "justification": "All nonintegral list entries have the nonzero rational denominator three."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.siblingT",
-      "justification": "The inverse branch denominator is 3(x−1)>0 whenever x>1. The boundary uses doubling."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.siblingT_fiveCycle",
-      "justification": "Each fractional state has nonzero denominator three. The closing edge uses 3(4/3)−3=1."
-    },
-    {
       "kind": "nat_truncating_sub",
-      "declaration": "TripleOrFlip.trace_matB_pow_mul_matA_pow",
-      "justification": "n≥1 protects F(n−1), including n=1. The unbounded natural m never enters this difference."
+      "justification": "The power index satisfies n ≥ 1. The predecessor is the ordinary Fibonacci index n − 1, including index zero at n = 1."
     },
     {
+      "declaration": "TripleOrFlip.mut2",
       "kind": "division_operator",
-      "declaration": "TripleOrFlip.worked_orbit_1189_1549",
-      "justification": "The start fraction has positive denominator 1549. All divisions in T are guarded. The cancellation filter uses reduced positive denominators."
+      "justification": "The branch at and below one multiplies. The reciprocal branch requires x > 1, making 2x − 2 positive."
     },
     {
+      "declaration": "TripleOrFlip.mut2_extra_26_cycle_25_41",
       "kind": "division_operator",
-      "declaration": "TripleOrFlip.worked_orbit_2_7",
-      "justification": "The start 2/7 is rational with nonzero denominator seven. All nine source steps follow the guarded T definition."
+      "justification": "All displayed fractions use rational division. The denominator values (41, 68 and 327) are strictly positive, preserving the stated ratios."
     },
     {
+      "declaration": "TripleOrFlip.phi",
       "kind": "division_operator",
-      "declaration": "TripleOrFlip.worked_orbit_4_7",
-      "justification": "The start 4/7 is rational with nonzero denominator seven. All six source steps follow the guarded T definition."
+      "justification": "The real divisor is the positive constant two. The square root has positive argument."
     },
     {
-      "kind": "division_operator",
-      "declaration": "TripleOrFlip.xStar",
-      "justification": "The positive-root expression divides by the nonzero real constant six."
-    },
-    {
+      "declaration": "TripleOrFlip.phi",
       "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied to 5, a strictly positive real. Its nonnegative root is the one in the stated formula."
+    },
+    {
+      "declaration": "TripleOrFlip.posRatsLeHeight",
+      "kind": "division_operator",
+      "justification": "Both coordinates range from one through H before forming the rational quotient. At H = 0 the product is empty."
+    },
+    {
+      "declaration": "TripleOrFlip.preA",
+      "kind": "division_operator",
+      "justification": "The rational inverse divides the positive input by three. Its use in the fiber is restricted to y ≤ 3."
+    },
+    {
+      "declaration": "TripleOrFlip.preA.eq_1",
+      "kind": "division_operator",
+      "justification": "The rational inverse divides the positive input by three. Its use in the fiber is restricted to y ≤ 3."
+    },
+    {
+      "declaration": "TripleOrFlip.preB",
+      "kind": "division_operator",
+      "justification": "The inverse is evaluated on PosRat, so y is strictly positive and the reciprocal exists."
+    },
+    {
+      "declaration": "TripleOrFlip.preB.eq_1",
+      "kind": "division_operator",
+      "justification": "The inverse is evaluated on PosRat, so y is strictly positive and the reciprocal exists."
+    },
+    {
+      "declaration": "TripleOrFlip.record_orbit_40_469",
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (469) are strictly positive, preserving the stated ratios."
+    },
+    {
+      "declaration": "TripleOrFlip.record_orbit_901_864",
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (864) are strictly positive, preserving the stated ratios."
+    },
+    {
+      "declaration": "TripleOrFlip.siblingFiveCycle",
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (3) are strictly positive, preserving the stated ratios."
+    },
+    {
+      "declaration": "TripleOrFlip.siblingT",
+      "kind": "division_operator",
+      "justification": "The branch at and below one multiplies. The reciprocal branch requires x > 1, making 3x − 3 positive."
+    },
+    {
+      "declaration": "TripleOrFlip.siblingT_fiveCycle",
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (3) are strictly positive, preserving the stated ratios."
+    },
+    {
+      "declaration": "TripleOrFlip.trace_matB_pow_mul_matA_pow",
+      "kind": "nat_truncating_sub",
+      "justification": "The power index satisfies n ≥ 1. The predecessor is the ordinary Fibonacci index n − 1, including index zero at n = 1."
+    },
+    {
+      "declaration": "TripleOrFlip.worked_orbit_1189_1549",
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (1549) are strictly positive, preserving the stated ratios."
+    },
+    {
+      "declaration": "TripleOrFlip.worked_orbit_2_7",
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (7) are strictly positive, preserving the stated ratios."
+    },
+    {
+      "declaration": "TripleOrFlip.worked_orbit_4_7",
+      "kind": "division_operator",
+      "justification": "All displayed fractions use rational division. The denominator values (7) are strictly positive, preserving the stated ratios."
+    },
+    {
       "declaration": "TripleOrFlip.xStar",
-      "justification": "The radicand 13 is positive, so the real square root is positive and xStar is nonzero."
+      "kind": "division_operator",
+      "justification": "The real divisor is the positive constant six. The square root has positive argument."
+    },
+    {
+      "declaration": "TripleOrFlip.xStar",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied to 13, a strictly positive real. Its nonnegative root is the one in the stated formula."
     }
   ],
-  "external_hypotheses": [],
-  "scope": {
-    "summary": "The 53 compared theorems in comparator.json cover 53 exact main claims. The remaining entries comprise 4 exact auxiliary helpers and 2 unformalized claims. The audit covers 46 packet definitions, 31 non-vacuity witnesses and 56 footgun sign-offs.",
-    "disclosures": [
-      "The comparator contains no separately listed definitions. Their meanings and the three support instances were reviewed in the sources and packet.",
-      "The 26 main statements with empty witness names are closed at the outer level. Several contain internal quantification.",
-      "The 203 core axiom entries come from the staged log. This audit did not run Lean, Lake, the external sweeps or the large orbit computations.",
-      "Conjecture6 is a proposition with a proved equivalence. Unrestricted convergence has no proof here. The length-20 exclusion has no height bound, while the external length-40 sweep has no corresponding kernel theorem."
-    ]
-  },
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "shipped_source_files": 22
 }

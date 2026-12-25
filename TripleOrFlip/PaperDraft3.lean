@@ -5,18 +5,31 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import TripleOrFlip
+public import TripleOrFlip.Basic
+public import TripleOrFlip.FlipDescent
+public import TripleOrFlip.NoOneCircuit
+public import TripleOrFlip.K2Convergence
+public import TripleOrFlip.NonConjugacy
+public import TripleOrFlip.Conjecture
+public import TripleOrFlip.Climber82457
+public import TripleOrFlip.OrbitCerts
+public import TripleOrFlip.Computational
+public import TripleOrFlip.CycleChecker
+public import TripleOrFlip.CycleShard01
+public import TripleOrFlip.CycleShard02
+public import TripleOrFlip.CycleShard03
+public import TripleOrFlip.CycleShard04
+public import TripleOrFlip.CycleShard05
+public import TripleOrFlip.CycleShard06
+public import TripleOrFlip.CycleExclusion
 
-import Mathlib.Tactic
 
 /-!
 # Draft 3 Headline Theorem and Proposition Bundles for `TripleOrFlip`
 
 Pure-kernel, 100% additive 1-to-1 theorem bundles aligning Draft 3 Theorems 1--3 and
-Propositions 4--5 with the `TripleOrFlip` library (`203` core theorems + `5` Draft 3
-alignment bundles = `208` audited pure-kernel declarations, `0 sorry`, `0 native_decide`,
-`0 set_option`, standard 3 axioms only). All 19 upstream `TripleOrFlip` files remain
-untouched.
+Propositions 4--5 with the `TripleOrFlip` library (`0 sorry`, `0 native_decide`, `0 set_option`, standard 3 axioms
+only). `TripleOrFlip/Verify.lean` lists the audited declarations.
 -/
 
 @[expose] public section
@@ -67,8 +80,9 @@ theorem paper_thm1_flip_descent :
 
 /-- **Draft 3 Theorem 2 (Non-Existence of Rational One-Circuit Cycles):**
 exact 1-to-1 conjunction of the Fibonacci matrix power identity, integer-eigenvalue bound,
-exclusion of all rational `B^n ∘ A^m` fixed points and 1-circuits, the `≥ 2` alternating-runs
-lower bound on every rational cycle of `T`, and the 2-circuit witness for the 5-cycle. -/
+exclusion of rational `B^n ∘ A^m` fixed points for `m, n ≥ 1` and of 1-circuits, the `≥ 2`
+alternating-runs lower bound on every positive rational cycle of `T`, and the 2-circuit witness
+for the 5-cycle. -/
 theorem paper_thm2_no_one_circuit :
     (∀ {n : ℕ}, 1 ≤ n →
       matB ^ n = (-1 : ℤ) ^ n •
@@ -98,8 +112,9 @@ theorem paper_thm2_no_one_circuit :
    fiveCycle_is_two_circuit⟩
 
 /-- **Draft 3 Theorem 3 (Complete Global Convergence and Height Bound for `T_2`):**
-exact 1-to-1 conjunction of global convergence to `1`, uniqueness of the 2-cycle `1 → 2 → 1`,
-the global height bound `H(T_2^t(x)) ≤ 2 H(x) - 2` (`x ≠ 1`), and its sharpness witness `249/499`. -/
+exact 1-to-1 conjunction of every positive rational reaching `1`, uniqueness of the 2-cycle
+`1 → 2 → 1` on positive rationals, the orbit height bound `H(T_2^t(x)) ≤ 2 H(x) - 2`
+(`x > 0`, `x ≠ 1`), and its sharpness witness `249/499`. -/
 theorem paper_thm3_k2_convergence :
     (∀ {x : ℚ}, 0 < x → ∃ t : ℕ, T2^[t] x = 1) ∧
     (T2 1 = 2 ∧ T2 2 = 1 ∧ T2^[2] 1 = 1) ∧
@@ -117,9 +132,10 @@ theorem paper_thm3_k2_convergence :
    T2_tightness_249_499⟩
 
 /-- **Draft 3 Proposition 4 (In-Degree Asymmetry and Non-Conjugacy to Javaheri's Map):**
-exact 1-to-1 conjunction of in-degree `2` on `(0, 3]` and `1` on `(3, ∞)`, absence of rational
-fixed points for `T`, everywhere `2`-to-`1` and fixed-point-`0` properties of Javaheri's `φ_{a,b}`
-and `θ`, and non-existence of any conjugating bijection `PosRat ≃ NonnegRat`. -/
+exact 1-to-1 conjunction of in-degree `2` on `(0, 3]` and `1` on `(3, ∞)`, absence of positive
+rational fixed points for `T`, everywhere `2`-to-`1` and fixed-point-`0` properties of
+Javaheri's `φ_{a,b}` and `θ`, and non-existence of any conjugating bijection
+`PosRat ≃ NonnegRat`. -/
 theorem paper_prop4_non_conjugacy :
     (∀ {y : PosRat}, y.val ≤ 3 → Fintype.card {x : PosRat // TPos x = y} = 2) ∧
     (∀ {y : PosRat}, 3 < y.val → Fintype.card {x : PosRat // TPos x = y} = 1) ∧
@@ -144,12 +160,14 @@ theorem paper_prop4_non_conjugacy :
 
 /-- **Draft 3 Proposition 5 (Pure-Kernel Cycle Exclusion `L ≤ 20`, Structural Witnesses, and
 Exact Orbits):** exact 1-to-1 pure-kernel conjunction certifying the 5-cycle and height-ball
-count `2 * ∑ φ(h) - 1`, the repelling real 2-cycle `x* = (1 + √13)/6` with derivative
+count `2 * ∑ φ(h) - 1` (`H ≥ 1`), the repelling real 2-cycle `x* = (1 + √13)/6` with derivative
 `-(7 + √13)/6 < -1` and eigenvector identity, the sibling map 5-cycle, Conjecture 6's
-equivalence with bounded heights and cycle uniqueness, pure-kernel cycle uniqueness for all
-`1 ≤ L ≤ 20`, worked `T` orbits (`4/7`, `2/7`, `5`, `1189/1549`), sharp-edge `k = 3` records
-(`40/469`, `901/864`), `T_4` witnesses (7-cycle, both extra 40-cycles `203/605` from `50/83` and
-`2216/919`, and 34-digit climber `82/457`), and the `mut2` 26-cycle negative-mutation control. -/
+equivalence with bounded heights and cycle uniqueness on positive rationals, pure-kernel
+cycle uniqueness on positive rationals for all `1 ≤ L ≤ 20`, worked `T` orbits (`4/7`,
+`2/7`, `5`, `1189/1549`), sharp-edge `k = 3` records (`40/469`, `901/864`), `T_4`
+witnesses (7-cycle, the 40-step returns at `203/605`, the 14th iterate of `50/83`, and at
+`2216/919`, and 34-digit climber `82/457`), and the 26-step return of the `mut2`
+negative-mutation control. -/
 theorem paper_prop5_cycles_and_witnesses :
     (T 1 = 3 ∧ T 3 = 1 / 2 ∧ T (1 / 2) = 3 / 2 ∧ T (3 / 2) = 2 ∧ T 2 = 1 ∧
       T^[5] 1 = 1 ∧ fiveCycle.Nodup) ∧

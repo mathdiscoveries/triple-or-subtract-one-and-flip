@@ -10,8 +10,8 @@ public import TripleOrFlip.PaperDraft3
 /-!
 # Axiom Verification Audit for `TripleOrFlip`
 
-Prints the Lean 4 kernel axioms used by every public theorem and lemma in
-`TripleOrFlip`. A clean audit must show ONLY Lean's standard axioms
+Prints the Lean 4 kernel axioms used by the theorems and lemmas of
+`TripleOrFlip` listed below. A clean audit must show ONLY Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
 `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/

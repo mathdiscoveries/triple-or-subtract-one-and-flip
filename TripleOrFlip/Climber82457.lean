@@ -9,7 +9,7 @@ module
 # Pure-Kernel Checkpoint Certificate for `T_4` Climber `82/457` (12,084 steps)
 
 Init-only certificate module (zero Mathlib imports, zero `set_option`, zero `native_decide`)
-certifying in strict 50-step hops that the `T_4` orbit of `82/457` attains the 34-digit height
+certifying in hops of at most 50 steps that the `T_4` orbit of `82/457` attains the 34-digit height
 `5931884444394170888628060627757172` at step 5,943 and arrives at `1` at step 12,084
 (Lean certifies those two checkpoint endpoints; maximality over intervening heights is not
 certified by this theorem).

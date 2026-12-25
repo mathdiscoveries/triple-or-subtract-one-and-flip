@@ -8,7 +8,12 @@ module
 public import TripleOrFlip.Basic
 public import Mathlib.NumberTheory.Real.Irrational
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Ring
 
 /-!
 # Theorem 1: Flip Height Descent, Continued-Fraction Shift, and Finite Return

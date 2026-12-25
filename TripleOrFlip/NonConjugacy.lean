@@ -9,7 +9,12 @@ public import TripleOrFlip.Basic
 public import TripleOrFlip.FlipDescent
 public import Mathlib.Data.Fintype.Card
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Proposition 4: In-Degree Asymmetry and Non-Conjugacy to Javaheri's Map
@@ -36,11 +41,11 @@ abbrev NonnegRat : Type := {x : ℚ // 0 ≤ x}
 
 /-- The unique `B`-preimage `1 + 1/y` of any `y : PosRat`. -/
 def preB (y : PosRat) : PosRat :=
-  ⟨1 + 1 / y.val, by have := y.property; positivity⟩
+  ⟨1 + 1 / y.val, id (α := 0 < 1 + 1 / y.val) (add_pos zero_lt_one (one_div_pos.mpr y.property))⟩
 
 /-- The `A`-preimage `y / 3` of `y : PosRat`. -/
 def preA (y : PosRat) : PosRat :=
-  ⟨y.val / 3, by have := y.property; positivity⟩
+  ⟨y.val / 3, id (α := 0 < y.val / 3) (div_pos y.property (Nat.cast_pos.mpr (Nat.succ_pos 2)))⟩
 
 theorem preB_gt_one (y : PosRat) : 1 < (preB y).val := by
   simp only [preB]
@@ -77,23 +82,41 @@ def preimagesTPos (y : PosRat) : Finset PosRat :=
   if y.val ≤ 3 then {preA y, preB y} else {preB y}
 
 theorem mem_preimagesTPos (x y : PosRat) : x ∈ preimagesTPos y ↔ TPos x = y := by
+  have hpreB_gt : 1 < (preB y).val := by
+    simp only [preB]
+    have : 0 < 1 / y.val := one_div_pos.mpr y.property
+    linarith
+  have hTPos_preB : TPos (preB y) = y := by
+    apply Subtype.ext
+    change Tk 3 (preB y).val = y.val
+    simp only [Tk, not_le.mpr hpreB_gt, ↓reduceIte]
+    simp only [preB]
+    have hy : y.val ≠ 0 := ne_of_gt y.property
+    field_simp
+    ring
   unfold preimagesTPos
   split_ifs with hy
-  · simp only [Finset.mem_insert, Finset.mem_singleton]
+  · rw [Finset.mem_insert, Finset.mem_singleton]
     constructor
     · rintro (rfl | rfl)
-      · exact TPos_preA hy
-      · exact TPos_preB y
+      · apply Subtype.ext
+        change Tk 3 (preA y).val = y.val
+        have hle : (preA y).val ≤ 1 := by simp only [preA]; linarith
+        simp only [Tk, hle, ↓reduceIte]
+        simp only [preA]
+        norm_num; ring
+      · exact hTPos_preB
     · intro hT
-      have hTval : T x.val = y.val := congrArg Subtype.val hT
+      have hTval : Tk 3 x.val = y.val := congrArg Subtype.val hT
       by_cases hx1 : x.val ≤ 1
       · left
-        rw [T_of_le_one hx1, A] at hTval
+        simp only [Tk, hx1, ↓reduceIte] at hTval
+        norm_num at hTval
         apply Subtype.ext
         simp only [preA]; linarith
       · right
         have hgt : 1 < x.val := lt_of_not_ge hx1
-        rw [T_of_gt_one hgt, B] at hTval
+        simp only [Tk, not_le.mpr hgt, ↓reduceIte] at hTval
         apply Subtype.ext
         simp only [preB]
         have hxne : x.val - 1 ≠ 0 := by linarith
@@ -101,17 +124,18 @@ theorem mem_preimagesTPos (x y : PosRat) : x ∈ preimagesTPos y ↔ TPos x = y 
         have hmul : 1 = y.val * (x.val - 1) := (div_eq_iff hxne).mp hTval
         field_simp
         linarith
-  · simp only [Finset.mem_singleton]
+  · rw [Finset.mem_singleton]
     have hgt3 : 3 < y.val := lt_of_not_ge hy
     constructor
-    · rintro rfl; exact TPos_preB y
+    · rintro rfl; exact hTPos_preB
     · intro hT
-      have hTval : T x.val = y.val := congrArg Subtype.val hT
+      have hTval : Tk 3 x.val = y.val := congrArg Subtype.val hT
       by_cases hx1 : x.val ≤ 1
-      · rw [T_of_le_one hx1, A] at hTval
+      · simp only [Tk, hx1, ↓reduceIte] at hTval
+        norm_num at hTval
         linarith
       · have hgt : 1 < x.val := lt_of_not_ge hx1
-        rw [T_of_gt_one hgt, B] at hTval
+        simp only [Tk, not_le.mpr hgt, ↓reduceIte] at hTval
         apply Subtype.ext
         simp only [preB]
         have hxne : x.val - 1 ≠ 0 := by linarith
@@ -195,7 +219,8 @@ def javaheriPhiNonneg (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (x : NonnegRat) : No
 
 /-- `θ = φ_{3,2}` restricted to `NonnegRat`. -/
 abbrev javaheriThetaNonneg : NonnegRat → NonnegRat :=
-  javaheriPhiNonneg 3 2 (by norm_num) (by norm_num)
+  javaheriPhiNonneg 3 2 (id (α := (0 : ℚ) < 3) (Nat.cast_pos.mpr (Nat.succ_pos 2)))
+    (id (α := (0 : ℚ) < 2) (Nat.cast_pos.mpr (Nat.succ_pos 1)))
 
 theorem javaheriPhiNonneg_fixes_zero {a b : ℚ} (ha : 0 < a) (hb : 0 < b) :
     javaheriPhiNonneg a b ha hb ⟨0, le_rfl⟩ = ⟨0, le_rfl⟩ := by
@@ -208,11 +233,11 @@ theorem javaheriThetaNonneg_fixes_zero :
 
 /-- First inverse branch of `φ_{a,b}`: `y ↦ a * y + 1 ∈ [1, ∞)`. -/
 def javaheriPre1 (a : ℚ) (ha : 0 < a) (y : NonnegRat) : NonnegRat :=
-  ⟨a * y.val + 1, by have := y.property; nlinarith⟩
+  ⟨a * y.val + 1, id (α := 0 ≤ a * y.val + 1) (add_nonneg (mul_nonneg (le_of_lt ha) y.property) zero_le_one)⟩
 
 /-- Second inverse branch of `φ_{a,b}`: `y ↦ y / (y + b) ∈ [0, 1)`. -/
 def javaheriPre2 (b : ℚ) (hb : 0 < b) (y : NonnegRat) : NonnegRat :=
-  ⟨y.val / (y.val + b), div_nonneg y.property (by have := y.property; linarith)⟩
+  ⟨y.val / (y.val + b), div_nonneg y.property (add_nonneg y.property (le_of_lt hb))⟩
 
 theorem javaheriPre1_ge_one {a : ℚ} (ha : 0 < a) (y : NonnegRat) :
     1 ≤ (javaheriPre1 a ha y).val := by
@@ -264,11 +289,25 @@ def preimagesJavaheri (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (y : NonnegRat) : Fi
 theorem mem_preimagesJavaheri {a b : ℚ} (ha : 0 < a) (hb : 0 < b) (x y : NonnegRat) :
     x ∈ preimagesJavaheri a b ha hb y ↔ javaheriPhiNonneg a b ha hb x = y := by
   unfold preimagesJavaheri
-  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rw [Finset.mem_insert, Finset.mem_singleton]
   constructor
   · rintro (rfl | rfl)
-    · exact javaheriPhiNonneg_pre1 ha hb y
-    · exact javaheriPhiNonneg_pre2 ha hb y
+    · apply Subtype.ext
+      have hge : 1 ≤ (javaheriPre1 a ha y).val := by simp only [javaheriPre1]; have := y.property; nlinarith
+      simp only [javaheriPhiNonneg, javaheriPhi, hge, ↓reduceIte]
+      simp only [javaheriPre1]
+      have ha0 : a ≠ 0 := ne_of_gt ha
+      field_simp; ring
+    · apply Subtype.ext
+      have hden : 0 < y.val + b := by have := y.property; linarith
+      have hlt : ¬ (1 ≤ (javaheriPre2 b hb y).val) :=
+        not_le.mpr ((div_lt_one hden).mpr (by linarith))
+      simp only [javaheriPhiNonneg, javaheriPhi, hlt, ↓reduceIte]
+      simp only [javaheriPre2]
+      have hden0 : y.val + b ≠ 0 := ne_of_gt hden
+      have hb0 : b ≠ 0 := ne_of_gt hb
+      have hsub : 1 - y.val / (y.val + b) = b / (y.val + b) := by field_simp; ring
+      rw [hsub]; field_simp
   · intro h
     have hval : javaheriPhi a b x.val = y.val := congrArg Subtype.val h
     unfold javaheriPhi at hval
@@ -331,7 +370,7 @@ theorem not_conjugate_of_fixed_point {α : Type*} (g : α → α) (hfix : ∃ z 
     rw [hconj x]; simpa [x] using hz)
   exact TPos_no_fixed_point x hTx
 
-/-- Proposition 4(3): no bijection `PosRat ≃ NonnegRat` conjugates `T` to any `φ_{a,b}` (`a, b > 0`). -/
+/-- Proposition 4(4): no bijection `PosRat ≃ NonnegRat` conjugates `T` to any `φ_{a,b}` (`a, b > 0`). -/
 theorem not_conjugate_javaheriPhi {a b : ℚ} (ha : 0 < a) (hb : 0 < b) :
     ¬ ∃ Φ : PosRat ≃ NonnegRat, ∀ x : PosRat, Φ (TPos x) = javaheriPhiNonneg a b ha hb (Φ x) :=
   not_conjugate_of_two_to_one (javaheriPhiNonneg a b ha hb) fun z =>
@@ -340,7 +379,7 @@ theorem not_conjugate_javaheriPhi {a b : ℚ} (ha : 0 < a) (hb : 0 < b) :
       javaheriPhiNonneg_pre1 ha hb z,
       javaheriPhiNonneg_pre2 ha hb z⟩
 
-/-- Proposition 4(3), specialization to Javaheri's map `θ = φ_{3,2}`. -/
+/-- Proposition 4(4), specialization to Javaheri's map `θ = φ_{3,2}`. -/
 theorem not_conjugate_javaheriTheta :
     ¬ ∃ Φ : PosRat ≃ NonnegRat, ∀ x : PosRat, Φ (TPos x) = javaheriThetaNonneg (Φ x) :=
   not_conjugate_javaheriPhi (by norm_num) (by norm_num)

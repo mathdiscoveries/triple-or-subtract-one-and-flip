@@ -10,10 +10,13 @@ public import TripleOrFlip.FlipDescent
 public import TripleOrFlip.Climber82457
 public import TripleOrFlip.OrbitCerts
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
-# Proposition 5(1) & Exact Orbit Witnesses (`Computational.lean`)
+# Proposition 5(3) & Exact Orbit Witnesses (`Computational.lean`)
 
 Pure-kernel verification (`0 sorry`, `0 native_decide`, `0 set_option`) of individual witness
 orbit statistics for the worked orbits, externally computed sharp-edge record candidates, and
@@ -30,14 +33,15 @@ binary divide-and-conquer evaluation (`iterBin`, `maxHeightBin`, `cancelsBin3`):
   `H ≤ 500` / `H ≤ 1000` is externally computed.
 - Companion `k = 4` (`T4 := Tk 4`):
   - 7-cycle through `1` (`[1, 4, 1/3, 4/3, 3, 1/2, 2]`),
-  - Extra 40-cycle through `203/605` (disjoint from `1`, min `203/605`, max height `1,012`,
-    entered from `50/83` at step 14),
-  - Second extra 40-cycle at `2216/919` (disjoint from `1`, min `1109/3309`, max height `11,236`),
+  - Return to `203/605` after 40 steps (avoids `1`, minimum `203/605`, height at most `1,012`;
+    the 14th iterate from `50/83` is `203/605`),
+  - Return to `2216/919` after 40 steps (avoids `1`, values at least `1109/3309`, heights at most `11,236`),
   - Climber witness `82/457` (externally classified record climber; Lean certifies attainment of
     the 34-digit height `5931884444394170888628060627757172` at step 5,943 and arrival at `1`
     at step 12,084, not maximality over intervening heights).
 - Negative-mutation control `mut2` (`3x` for `x ≤ 1`, `1/(2x - 2)` for `x > 1`):
-  `25/41` enters a 26-cycle disjoint from `1` at step 2 with minimum `28/327`.
+  `25/41` reaches `41/68` at step 2, which returns after 26 steps; the orbit avoids `1` and has minimum `28/327`.
+- For these three orbits Lean proves the return, not that 40, 40 and 26 are least periods; the companion Python script checks that.
 -/
 
 @[expose] public section
@@ -89,7 +93,8 @@ def iterBin (f : ℕ × ℕ → ℕ × ℕ) : ℕ → ℕ → ℕ × ℕ → ℕ
     let mid := iterBin f fuel half pq
     iterBin f fuel (n + 2 - half) mid
 
-/-- Binary divide-and-conquer evaluator returning `(f^[n] pq, max_{0 ≤ i ≤ n} heightPair (f^[i] pq))`. -/
+/-- Binary divide-and-conquer evaluator for `n ≤ 2 ^ fuel`, returning
+`(f^[n] pq, max_{0 ≤ i ≤ n} heightPair (f^[i] pq))`. -/
 def maxHeightBin (f : ℕ × ℕ → ℕ × ℕ) : ℕ → ℕ → ℕ × ℕ → (ℕ × ℕ) × ℕ
   | _, 0, pq => (pq, heightPair pq.1 pq.2)
   | _, 1, pq =>
@@ -102,7 +107,8 @@ def maxHeightBin (f : ℕ × ℕ → ℕ × ℕ) : ℕ → ℕ → ℕ × ℕ �
     let r2 := maxHeightBin f fuel (n + 2 - half) r1.1
     (r2.1, max r1.2 r2.2)
 
-/-- Binary divide-and-conquer counter returning `(stepPair3^[n] pq, #{i < n | p_i ≤ q_i ∧ q_i % 3 = 0})`. -/
+/-- Binary divide-and-conquer counter for `n ≤ 2 ^ fuel`, returning
+`(stepPair3^[n] pq, #{i < n | p_i ≤ q_i ∧ q_i % 3 = 0})`. -/
 def cancelsBin3 : ℕ → ℕ → ℕ × ℕ → (ℕ × ℕ) × ℕ
   | _, 0, pq => (pq, 0)
   | _, 1, pq =>
@@ -755,7 +761,7 @@ theorem checkHops3_sound :
       · rw [cancels_add_split _ k (sumSteps3 rest), hmid.2.2.2.1, hc1, hc2]
     · exact Bool.noConfusion h
 
-/-! ### Proposition 5(1): Worked Orbits of `T` -/
+/-! ### Proposition 5(3): Worked Orbits of `T` -/
 
 /-- Worked start `4/7`: reaches `1` in 6 steps, peak height `12` at step `1`, `1` cancellation. -/
 theorem worked_orbit_4_7 :
@@ -962,7 +968,7 @@ theorem record_orbit_901_864 :
       exact hm2 (i - 87) (by omega)
   · rw [hq0, hmid.2.2.2.2.2.2]; decide
 
-/-! ### Companion `k = 4` (`T4`): 7-cycle at `1`, Extra 40-cycles, and 34-Digit Climber `82/457` -/
+/-! ### Companion `k = 4` (`T4`): 7-cycle at `1`, Two 40-Step Returns, and 34-Digit Climber `82/457` -/
 
 /-- `T_4` has a closed 7-cycle through `1`: `1 → 4 → 1/3 → 4/3 → 3 → 1/2 → 2 → 1`. -/
 theorem T4_seven_cycle :
@@ -995,8 +1001,8 @@ private theorem iterate_mod_pair {f : ℕ × ℕ → ℕ × ℕ} {L : ℕ}
     | succ k ih => rw [Nat.mul_succ, Function.iterate_add_apply, hcyc, ih]
   rw [hmul]
 
-/-- Extra 40-cycle of `T_4` through `203/605`: closes in 40 steps, is disjoint from `1` for
-all `t : ℕ`, has minimum `203/605`, max height `1,012`, and is entered from `50/83` at step 14. -/
+/-- The `T_4` orbit of `203/605` closes in 40 steps, avoids `1`, has minimum `203/605` and
+height at most `1,012`. The 14th iterate from `50/83` equals `203/605`. -/
 theorem T4_extra_40_cycle_203_605 :
     T4^[40] (203 / 605) = 203 / 605 ∧
     (∀ t : ℕ, T4^[t] (203 / 605) ≠ 1) ∧
@@ -1059,7 +1065,8 @@ theorem T4_extra_40_cycle_203_605 :
     rw [← iterBin_eq stepPair4 4 14 (50, 83) (by decide), h50] at h
     simpa using h
 
-/-- Second extra 40-cycle of `T_4` at `2216/919` (disjoint from `1`, min `1109/3309`, max height `11,236`). -/
+/-- The `T_4` orbit of `2216/919` closes in 40 steps, avoids `1`, stays at or above `1109/3309`
+and has height at most `11,236`. -/
 theorem T4_extra_40_cycle_2216_919 :
     T4^[40] (2216 / 919) = 2216 / 919 ∧
     (∀ t : ℕ, T4^[t] (2216 / 919) ≠ 1) ∧
@@ -1114,7 +1121,7 @@ theorem T4_extra_40_cycle_2216_919 :
     rw [hmax, ← hmod] at hle
     norm_num at ht; rw [ht]; exact hle
 
-/-! ### Climber Witness `82/457` under `T_4` (via `Climber82457` strict 50-step hops) -/
+/-! ### Climber Witness `82/457` under `T_4` (via `Climber82457` hops of at most 50 steps) -/
 
 private theorem checkSteps4_sound :
     ∀ (n p q pt qt : ℕ),
@@ -1190,9 +1197,9 @@ theorem T4_record_climber_82_457 :
   · rw [hq0, (T4_iterate_pair hp hq hc 12084).2.2.2.1, s12]
     norm_num
 
-/-! ### Negative-Mutation Control: `mut2` (`3x` / `1/(2x - 2)`) 26-Cycle from `25/41` -/
+/-! ### Negative-Mutation Control: `mut2` (`3x` / `1/(2x - 2)`), 26-Step Return after `25/41` -/
 
-/-- Negative-mutation control: under `mut2`, `25/41` enters a 26-cycle at step `2` (`41/68`),
+/-- Negative-mutation control: under `mut2`, `25/41` reaches `41/68` at step `2`, which returns after 26 steps,
 hits minimum `28/327` at step `20`, and never reaches `1`. -/
 theorem mut2_extra_26_cycle_25_41 :
     mut2^[2] (25 / 41) = 41 / 68 ∧

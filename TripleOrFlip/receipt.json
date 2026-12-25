@@ -1,12 +1,12 @@
 {
   "status": "PASS",
   "verify_file": "TripleOrFlip/Verify.lean",
-  "print_axioms_statements": 203,
+  "print_axioms_statements": 210,
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 78,
+      "line": 88,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.B",
       "snippet": "def B (x : ℚ) : ℚ := 1 / (x - 1)",
@@ -21,7 +21,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 387,
+      "line": 397,
       "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.B_coprime",
       "snippet": "Nat.Coprime x.den (x.num.natAbs - x.den)",
@@ -48,7 +48,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 122,
+      "line": 132,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.B_real",
       "snippet": "noncomputable def B_real (x : ℝ) : ℝ := 1 / (x - 1)",
@@ -63,7 +63,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 482,
+      "line": 504,
       "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.T2_height_bound",
       "snippet": "∀ t : ℕ, height (T2^[t] x) ≤ 2 * height x - 2",
@@ -77,7 +77,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 486,
+      "line": 508,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.T2_tightness_249_499",
       "snippet": "T2 (249 / 499) = 498 / 499 ∧",
@@ -105,7 +105,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 626,
+      "line": 673,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.T4_extra_40_cycle_203_605",
       "snippet": "T4^[40] (203 / 605) = 203 / 605 ∧",
@@ -120,7 +120,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 634,
+      "line": 681,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.T4_extra_40_cycle_2216_919",
       "snippet": "T4^[40] (2216 / 919) = 2216 / 919 ∧",
@@ -135,7 +135,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 641,
+      "line": 688,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.T4_record_climber_82_457",
       "snippet": "height (T4^[5943] (82 / 457)) = 5931884444394170888628060627757172 ∧",
@@ -150,7 +150,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 620,
+      "line": 667,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.T4_seven_cycle",
       "snippet": "T4 1 = 4 ∧ T4 4 = 1 / 3 ∧ T4 (1 / 3) = 4 / 3 ∧ T4 (4 / 3) = 3 ∧",
@@ -165,7 +165,22 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 126,
+      "line": 560,
+      "kind": "division_operator",
+      "declaration": "TripleOrFlip.T_half",
+      "snippet": "theorem T_half : T (1 / 2) = 3 / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 136,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.T_real",
       "snippet": "if x ≤ 1 then 3 * x else 1 / (x - 1)",
@@ -180,7 +195,37 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 82,
+      "line": 557,
+      "kind": "division_operator",
+      "declaration": "TripleOrFlip.T_three",
+      "snippet": "theorem T_three : T 3 = 1 / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 563,
+      "kind": "division_operator",
+      "declaration": "TripleOrFlip.T_three_halves",
+      "snippet": "theorem T_three_halves : T (3 / 2) = 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 92,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.Tk",
       "snippet": "if x ≤ 1 then (k : ℚ) * x else 1 / (x - 1)",
@@ -195,7 +240,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 82,
+      "line": 92,
       "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.Tk",
       "snippet": "if x ≤ 1 then (k : ℚ) * x else 1 / (x - 1)",
@@ -248,7 +293,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 539,
+      "line": 576,
       "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.card_posRatsLeHeight",
       "snippet": "(posRatsLeHeight H).card = 2 * (∑ h ∈ Finset.Icc 1 H, Nat.totient h) - 1",
@@ -262,7 +307,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 163,
+      "line": 173,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.contFracAux",
       "snippet": "else (p / q) :: contFracAux q (p % q)",
@@ -301,7 +346,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 145,
+      "line": 155,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.evalCF",
       "snippet": "| a :: b :: rest => (a : ℚ) + 1 / evalCF (b :: rest)",
@@ -312,7 +357,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 116,
+      "line": 126,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.fiveCycle",
       "snippet": "def fiveCycle : List ℚ := [1, 3, 1 / 2, 3 / 2, 2]",
@@ -327,7 +372,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 365,
+      "line": 375,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.fiveCycleFinset",
       "snippet": "def fiveCycleFinset : Finset ℚ := {1, 3, 1 / 2, 3 / 2, 2}",
@@ -342,7 +387,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 428,
+      "line": 438,
       "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.flip_cf_shift",
       "snippet": "IsCanonicalCF (0 :: (a₀ - 1) :: tail) ∧",
@@ -356,7 +401,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 397,
+      "line": 407,
       "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.flip_finite_return",
       "snippet": "∃ k : ℕ, 1 ≤ k ∧ k ≤ height x - 1 ∧",
@@ -383,7 +428,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 546,
+      "line": 588,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
       "snippet": "HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar",
@@ -398,7 +443,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 546,
+      "line": 588,
       "kind": "junk_value_api",
       "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
       "api": "Real.sqrt",
@@ -413,7 +458,37 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 453,
+      "line": 592,
+      "kind": "division_operator",
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
+      "snippet": "HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 592,
+      "kind": "junk_value_api",
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
+      "api": "Real.sqrt",
+      "snippet": "HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar ∧",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 463,
       "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.int_eigenvalues_of_rat_fixed_point",
       "snippet": "(∃ r : ℤ, r ^ 2 = (Matrix.trace M) ^ 2 - 4 * Matrix.det M) ∧",
@@ -424,7 +499,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 285,
+      "line": 295,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.javaheriPhi",
       "snippet": "if 1 ≤ x then (x - 1) / a else (b * x) / (1 - x)",
@@ -453,7 +528,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 311,
+      "line": 321,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.javaheriPre2",
       "snippet": "⟨y.val / (y.val + b), div_nonneg y.property (add_nonneg y.property (le_of_lt hb))⟩",
@@ -482,7 +557,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 550,
+      "line": 597,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.matBA_eigenvector_xStar",
       "snippet": "Matrix.mulVec !![(0 : ℝ), 1; 3, -1] ![xStar, 1] = (1 / xStar) • ![xStar, 1]",
@@ -497,7 +572,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 438,
+      "line": 448,
       "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.matB_pow",
       "snippet": "!![(Nat.fib (n - 1) : ℤ), -(Nat.fib n : ℤ);",
@@ -511,7 +586,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 378,
+      "line": 388,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.mut2",
       "snippet": "if x ≤ 1 then 3 * x else 1 / (2 * x - 2)",
@@ -526,7 +601,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 646,
+      "line": 693,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.mut2_extra_26_cycle_25_41",
       "snippet": "mut2^[2] (25 / 41) = 41 / 68 ∧",
@@ -541,7 +616,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 139,
+      "line": 149,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.phi",
       "snippet": "noncomputable def phi : ℝ := (1 + Real.sqrt 5) / 2",
@@ -556,7 +631,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 139,
+      "line": 149,
       "kind": "junk_value_api",
       "declaration": "TripleOrFlip.phi",
       "api": "Real.sqrt",
@@ -571,7 +646,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 113,
+      "line": 123,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.posRatsLeHeight",
       "snippet": "(fun pq => (pq.1 : ℚ) / (pq.2 : ℚ))",
@@ -586,7 +661,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 209,
+      "line": 219,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.preA",
       "snippet": "⟨y.val / 3, id (α := 0 < y.val / 3) (div_pos y.property (Nat.cast_pos.mpr (Nat.succ_pos 2)))⟩",
@@ -615,7 +690,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 205,
+      "line": 215,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.preB",
       "snippet": "⟨1 + 1 / y.val, id (α := 0 < 1 + 1 / y.val) (add_pos zero_lt_one (one_div_pos.mpr y.property))⟩",
@@ -644,7 +719,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 608,
+      "line": 655,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.record_orbit_40_469",
       "snippet": "T^[134] (40 / 469) = 1 ∧",
@@ -659,7 +734,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 614,
+      "line": 661,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.record_orbit_901_864",
       "snippet": "T^[181] (901 / 864) = 1 ∧",
@@ -674,7 +749,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 136,
+      "line": 146,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.siblingFiveCycle",
       "snippet": "def siblingFiveCycle : List ℚ := [1, 2, 1 / 3, 2 / 3, 4 / 3]",
@@ -689,7 +764,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 133,
+      "line": 143,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.siblingT",
       "snippet": "if x ≤ 1 then 2 * x else 1 / (3 * x - 3)",
@@ -704,7 +779,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 555,
+      "line": 602,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.siblingT_fiveCycle",
       "snippet": "siblingT 2 = 1 / 3 ∧",
@@ -719,7 +794,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 444,
+      "line": 454,
       "kind": "nat_truncating_sub",
       "declaration": "TripleOrFlip.trace_matB_pow_mul_matA_pow",
       "snippet": "(-1 : ℤ) ^ n * ((3 : ℤ) ^ m * (Nat.fib (n - 1) : ℤ) + (Nat.fib (n + 1) : ℤ))",
@@ -733,7 +808,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 599,
+      "line": 646,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.worked_orbit_1189_1549",
       "snippet": "contFrac (1189 / 1549) = [0, 1, 3, 3, 3, 3, 3, 3] ∧",
@@ -748,7 +823,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 585,
+      "line": 632,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.worked_orbit_2_7",
       "snippet": "T^[9] (2 / 7) = 1 ∧",
@@ -763,7 +838,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 578,
+      "line": 625,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.worked_orbit_4_7",
       "snippet": "T^[6] (4 / 7) = 1 ∧",
@@ -778,7 +853,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 129,
+      "line": 139,
       "kind": "division_operator",
       "declaration": "TripleOrFlip.xStar",
       "snippet": "noncomputable def xStar : ℝ := (1 + Real.sqrt 13) / 6",
@@ -793,7 +868,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 129,
+      "line": 139,
       "kind": "junk_value_api",
       "declaration": "TripleOrFlip.xStar",
       "api": "Real.sqrt",
@@ -813,11 +888,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 59,
-    "exact_lean_claims": 57,
-    "lean_coverage_pct": 96.6,
+    "total_claims": 69,
+    "exact_lean_claims": 67,
+    "lean_coverage_pct": 97.1,
     "counts_by_fidelity": {
-      "exact": 57,
+      "exact": 67,
       "weaker": 0,
       "different": 0,
       "unformalized": 2
@@ -828,13 +903,13 @@
         "claim_id": "conj_global_convergence",
         "fidelity": "unformalized",
         "outside_lean_class": "registered_open_problem",
-        "outside_lean_barrier": "The universal hitting statement is registered as a proposition. The orbitwise bound and unrestricted cycle condition needed to deduce it are unproved here."
+        "outside_lean_barrier": "Conjecture 6 is explicitly open in the target. The equivalence needs bounded height for every positive start and exclusion of all other cycles at every length. The unconditional exclusion ends at length 20 and the general height bound concerns multiplier 2."
       },
       {
         "claim_id": "prop_external_sweeps",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The reported census through height 100,000 and search through length 40 have no kernel theorem covering those ranges. The height-ball count and length-20 theorem do not certify either run."
+        "outside_lean_barrier": "The external census covers 6,079,301,507 starts through height 100,000 and the external cycle search extends to length 40. The kernel checks selected orbits and covers return lengths through 20. No certificate covers all census orbits or lengths 21 through 40."
       }
     ]
   },
@@ -842,204 +917,215 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "TripleOrFlip/Sanity.lean",
   "source_files": 22,
-  "sources_sha256": "9fc4cd6bb39e71831ceeb4adebad31812b027259e8d11bb2807e50c9a30673c3",
+  "sources_sha256": "64cf496a3cd2ee685048074321e918f527e8b5ef117841ec52be4575f9b6dafb",
   "per_file_sha256": {
-    "TripleOrFlip.lean": "6b91bb75a8bcf7aaa782a0d1b2c5816aa182fda2c350013ad0102e843e40158d",
-    "TripleOrFlip/Basic.lean": "e24daf8eb075704f64cabb37b57597b0f3b53d356fdf698ef9bf896c09ed1c58",
-    "TripleOrFlip/Climber82457.lean": "efabb2bf91d4de27fa23772d5d05749d9bf2bc65e88ffd061cb8fe6ef167dfbf",
-    "TripleOrFlip/Computational.lean": "29fe829e6b58ba4ee3c293eddd3e3931b198b7e1defbab1740419442185525d9",
-    "TripleOrFlip/Conjecture.lean": "be0f825901dd3b1488b0cd27bdd8069b21fe918fced6199d91ad9853f536fd42",
-    "TripleOrFlip/CycleChecker.lean": "5f17ad7e0e5c32e0630dcf75384b6601ad81b90cb5da15de44317d5c6e25a510",
-    "TripleOrFlip/CycleExclusion.lean": "ba828b8a3b8b74b81c0adea0236f7600eebf41757c9c3f2c296bad41a86e034c",
+    "TripleOrFlip.lean": "ead95a08cbd823c0adcb3579a196954c3d9510f8000e07f0e49784707485691a",
+    "TripleOrFlip/Basic.lean": "888f3b9c436b840741f9a58c7b0c6b034351010680ad9cc8eeb19df868b15025",
+    "TripleOrFlip/Climber82457.lean": "758da790110437b482ea5c59d37bb8f09e1edc0cb25e9d85c13e7a86b703dd4b",
+    "TripleOrFlip/Computational.lean": "38dc7b3a0d187edd266d8e128aac6c0b81208db8e79e97036e5c357a27cb7129",
+    "TripleOrFlip/Conjecture.lean": "99c6370e35696387d28db4455c216028c597f317adfbf81788dda78ff7821539",
+    "TripleOrFlip/CycleChecker.lean": "58859fd2c09505863efc605c87f9bf85bb4ba8c431e374eb6e2877bf4acab438",
+    "TripleOrFlip/CycleExclusion.lean": "e72377da66a34dbcc05b74d55de6a933508a782e7a919ef861f8fccb3f99ecdc",
     "TripleOrFlip/CycleShard01.lean": "4164b594c98200a637c8047e210729fc4fa6964bd54288cc391ca85603d7dd25",
     "TripleOrFlip/CycleShard02.lean": "c0446d71b5f7ac3311e404b10b17746472c0aaba6efa06cfd31b37aa76d4ffb5",
     "TripleOrFlip/CycleShard03.lean": "535cc8972d4e2807aee003fa43b3474b87bc8c38beaa9b5a6ada1e280fe82845",
     "TripleOrFlip/CycleShard04.lean": "e1e2a0364ea064ba55bb71687b09de73dfd20810efaebbb90c036cd0bc121e80",
     "TripleOrFlip/CycleShard05.lean": "1fe2b152aa43cd8d692a739ef30103be8d52a026d0eb8e5d6bc33f66f998d4b2",
     "TripleOrFlip/CycleShard06.lean": "cb5c464f8a53f4d86fcdc40d4e5046e4763149a18489b862c2ce572f7946247c",
-    "TripleOrFlip/FlipDescent.lean": "d082c91bbfbc532474f77230bdd743626c53624f6e6a7225ec87582bbb791d07",
-    "TripleOrFlip/K2Convergence.lean": "809458ddcdfac7952a6872401bc133d56ea2a445b92f571d306c1e3042a00e98",
-    "TripleOrFlip/NoOneCircuit.lean": "e883ac813709ca37943eae93b67a7b3d2f175b648196be9a4b884d9b2a71c2f2",
-    "TripleOrFlip/NonConjugacy.lean": "dc0ae2222c3e79926f2e69acd7a49f023a53887d2ef57f3e3db18294e4c326fa",
+    "TripleOrFlip/FlipDescent.lean": "3ea1d8e0f7b23585def8dc09deea66ffb775947f5aaefb86461c8c49c5f231d7",
+    "TripleOrFlip/K2Convergence.lean": "155d0499ea12aaa3ca25567af56ae5ddd71a037f867e045a068f3d17b24d6a47",
+    "TripleOrFlip/NoOneCircuit.lean": "c564a5292e5620cb06547b791fac1027dc589d01a052a09e1a9a357585167943",
+    "TripleOrFlip/NonConjugacy.lean": "173d898117795472b054c530daed907d217c7c8634ea5748333bb5d9a55ed5e1",
     "TripleOrFlip/OrbitCerts.lean": "e8eb5badc510749c07e2446afe13a506f51adb5f4f573a9a5dfe42868d44576f",
-    "TripleOrFlip/PaperDraft3.lean": "31c2db0b0a6bddb75c19380fb7c8c48820138fcee8e8be55d221e13dedc8d268",
-    "TripleOrFlip/Sanity.lean": "540a6d950b0ee69349d6022c70841fb79435ac04d5c2ef7dd288117dfbaa4dba",
-    "TripleOrFlip/Verify.lean": "41e5e34acd413a6ed88cc647e0d6934f9080ccca7e4e68e62d4ea9b1a8906f54",
-    "TripleOrFlip/VerifyDraft3.lean": "f94b00af9790fe6a5307d27eaa0e104a2d4a2229754807e45dc911636069ce5d"
+    "TripleOrFlip/PaperDraft3.lean": "a7f247c24537e9b895006a8d5ed5d4a8febd85f8f8e9ea7268453c9d13ca4a3f",
+    "TripleOrFlip/Sanity.lean": "478de638dccd89a1fedc047899a841c915d8b27178d05b7a215da11f54edf8ff",
+    "TripleOrFlip/Verify.lean": "9991687cdf05d18577c663c8e4795fa26ff7058f727e44fd07c4016e328cef79",
+    "TripleOrFlip/VerifyDraft3.lean": "32be5ba72bf43d94828cd81badd0b202d80664aa74253c1836746443bb3b6f84"
   },
   "inputs_sha256": {
-    "TripleOrFlip/Verify.lean": "41e5e34acd413a6ed88cc647e0d6934f9080ccca7e4e68e62d4ea9b1a8906f54",
-    "TripleOrFlip.lean": "6b91bb75a8bcf7aaa782a0d1b2c5816aa182fda2c350013ad0102e843e40158d",
-    "TripleOrFlip/Basic.lean": "e24daf8eb075704f64cabb37b57597b0f3b53d356fdf698ef9bf896c09ed1c58",
-    "TripleOrFlip/Climber82457.lean": "efabb2bf91d4de27fa23772d5d05749d9bf2bc65e88ffd061cb8fe6ef167dfbf",
-    "TripleOrFlip/Computational.lean": "29fe829e6b58ba4ee3c293eddd3e3931b198b7e1defbab1740419442185525d9",
-    "TripleOrFlip/Conjecture.lean": "be0f825901dd3b1488b0cd27bdd8069b21fe918fced6199d91ad9853f536fd42",
-    "TripleOrFlip/CycleChecker.lean": "5f17ad7e0e5c32e0630dcf75384b6601ad81b90cb5da15de44317d5c6e25a510",
-    "TripleOrFlip/CycleExclusion.lean": "ba828b8a3b8b74b81c0adea0236f7600eebf41757c9c3f2c296bad41a86e034c",
+    "TripleOrFlip/Verify.lean": "9991687cdf05d18577c663c8e4795fa26ff7058f727e44fd07c4016e328cef79",
+    "TripleOrFlip.lean": "ead95a08cbd823c0adcb3579a196954c3d9510f8000e07f0e49784707485691a",
+    "TripleOrFlip/Basic.lean": "888f3b9c436b840741f9a58c7b0c6b034351010680ad9cc8eeb19df868b15025",
+    "TripleOrFlip/Climber82457.lean": "758da790110437b482ea5c59d37bb8f09e1edc0cb25e9d85c13e7a86b703dd4b",
+    "TripleOrFlip/Computational.lean": "38dc7b3a0d187edd266d8e128aac6c0b81208db8e79e97036e5c357a27cb7129",
+    "TripleOrFlip/Conjecture.lean": "99c6370e35696387d28db4455c216028c597f317adfbf81788dda78ff7821539",
+    "TripleOrFlip/CycleChecker.lean": "58859fd2c09505863efc605c87f9bf85bb4ba8c431e374eb6e2877bf4acab438",
+    "TripleOrFlip/CycleExclusion.lean": "e72377da66a34dbcc05b74d55de6a933508a782e7a919ef861f8fccb3f99ecdc",
     "TripleOrFlip/CycleShard01.lean": "4164b594c98200a637c8047e210729fc4fa6964bd54288cc391ca85603d7dd25",
     "TripleOrFlip/CycleShard02.lean": "c0446d71b5f7ac3311e404b10b17746472c0aaba6efa06cfd31b37aa76d4ffb5",
     "TripleOrFlip/CycleShard03.lean": "535cc8972d4e2807aee003fa43b3474b87bc8c38beaa9b5a6ada1e280fe82845",
     "TripleOrFlip/CycleShard04.lean": "e1e2a0364ea064ba55bb71687b09de73dfd20810efaebbb90c036cd0bc121e80",
     "TripleOrFlip/CycleShard05.lean": "1fe2b152aa43cd8d692a739ef30103be8d52a026d0eb8e5d6bc33f66f998d4b2",
     "TripleOrFlip/CycleShard06.lean": "cb5c464f8a53f4d86fcdc40d4e5046e4763149a18489b862c2ce572f7946247c",
-    "TripleOrFlip/FlipDescent.lean": "d082c91bbfbc532474f77230bdd743626c53624f6e6a7225ec87582bbb791d07",
-    "TripleOrFlip/K2Convergence.lean": "809458ddcdfac7952a6872401bc133d56ea2a445b92f571d306c1e3042a00e98",
-    "TripleOrFlip/NoOneCircuit.lean": "e883ac813709ca37943eae93b67a7b3d2f175b648196be9a4b884d9b2a71c2f2",
-    "TripleOrFlip/NonConjugacy.lean": "dc0ae2222c3e79926f2e69acd7a49f023a53887d2ef57f3e3db18294e4c326fa",
+    "TripleOrFlip/FlipDescent.lean": "3ea1d8e0f7b23585def8dc09deea66ffb775947f5aaefb86461c8c49c5f231d7",
+    "TripleOrFlip/K2Convergence.lean": "155d0499ea12aaa3ca25567af56ae5ddd71a037f867e045a068f3d17b24d6a47",
+    "TripleOrFlip/NoOneCircuit.lean": "c564a5292e5620cb06547b791fac1027dc589d01a052a09e1a9a357585167943",
+    "TripleOrFlip/NonConjugacy.lean": "173d898117795472b054c530daed907d217c7c8634ea5748333bb5d9a55ed5e1",
     "TripleOrFlip/OrbitCerts.lean": "e8eb5badc510749c07e2446afe13a506f51adb5f4f573a9a5dfe42868d44576f",
+    "TripleOrFlip/PaperDraft3.lean": "a7f247c24537e9b895006a8d5ed5d4a8febd85f8f8e9ea7268453c9d13ca4a3f",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "bb3abdc309889d0ceac8513092fb90bbf034efe371290930d54dc6bb51a931a3"
+    "lake-manifest.json": "923ebc08665445de60270a099f19c387a1dc3e0849bd9bb0a901bb7cbd6a78b9"
   },
   "per_file_code_signatures": {
     "TripleOrFlip.lean": {
-      "code_sha256": "9873afe9cbd099309c86cc0aebd6e6f784daa469fc2f10fd5e3d568b41938a04",
-      "code_lines": 18,
+      "code_sha256": "397718bd721f4957bfe8d4a20b5da21e50ecdc190ee263a500aee8cce8027093",
+      "code_lines": 19,
       "doc_slots": [],
       "has_guard_msgs": false,
       "unclosed_comment": false,
       "unclosed_string": false
     },
     "TripleOrFlip/Basic.lean": {
-      "code_sha256": "9c23d2e4feec157a65b80bcc7ba55d54982df36f05771237e467dd356b068eea",
-      "code_lines": 502,
+      "code_sha256": "745ab8e75b73d71506d9f8c8d36d8f6173f0005d478a7f00f68792a06f6de551",
+      "code_lines": 519,
       "doc_slots": [
         [
-          10,
+          19,
           false,
           "mod_doc"
         ],
         [
-          13,
+          22,
           false,
           "mod_doc"
         ],
         [
-          13,
+          22,
           false,
           "decl_doc"
         ],
         [
-          14,
+          23,
           false,
           "decl_doc"
         ],
         [
-          15,
+          24,
           false,
           "decl_doc"
         ],
         [
-          17,
+          26,
           false,
           "decl_doc"
         ],
         [
-          18,
+          27,
           false,
           "decl_doc"
         ],
         [
-          45,
+          54,
           false,
           "decl_doc"
         ],
         [
-          47,
+          56,
           false,
           "decl_doc"
         ],
         [
-          62,
+          71,
           false,
           "mod_doc"
         ],
         [
-          62,
+          71,
           false,
           "decl_doc"
         ],
         [
-          68,
+          77,
           false,
           "decl_doc"
         ],
         [
-          69,
+          78,
           false,
           "decl_doc"
         ],
         [
-          196,
+          205,
           false,
           "mod_doc"
         ],
         [
-          220,
+          229,
           false,
           "decl_doc"
         ],
         [
-          235,
+          244,
           false,
           "decl_doc"
         ],
         [
-          331,
+          340,
           false,
           "decl_doc"
         ],
         [
-          369,
+          378,
           false,
           "mod_doc"
         ],
         [
-          374,
+          383,
           false,
           "decl_doc"
         ],
         [
-          390,
+          399,
           false,
           "mod_doc"
         ],
         [
-          390,
+          399,
           false,
           "decl_doc"
         ],
         [
-          391,
+          400,
           false,
           "decl_doc"
         ],
         [
-          392,
+          401,
           false,
           "decl_doc"
         ],
         [
-          394,
+          403,
           false,
           "decl_doc"
         ],
         [
-          472,
+          475,
           false,
           "decl_doc"
         ],
         [
-          483,
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
           false,
           "mod_doc"
         ],
         [
-          483,
+          500,
           false,
           "decl_doc"
         ],
         [
-          485,
+          502,
           false,
           "decl_doc"
         ]
@@ -1078,27 +1164,12 @@
       "unclosed_string": false
     },
     "TripleOrFlip/Computational.lean": {
-      "code_sha256": "bb91859a169f51da0bee577c5f6ada733dc08889d4e27495fd43e146fa5fed9b",
-      "code_lines": 1133,
+      "code_sha256": "48660d8f442203cfc3d0a59a5123e50c6eee02b764d0f05c7c3e3ad88979fdbe",
+      "code_lines": 1136,
       "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
         [
           9,
           false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
           "mod_doc"
         ],
         [
@@ -1107,137 +1178,152 @@
           "decl_doc"
         ],
         [
-          16,
+          12,
           false,
           "decl_doc"
         ],
         [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
+          14,
           false,
           "mod_doc"
         ],
         [
-          28,
+          14,
           false,
           "decl_doc"
         ],
         [
-          36,
+          19,
           false,
           "decl_doc"
         ],
         [
-          47,
+          26,
           false,
           "decl_doc"
         ],
         [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          75,
+          31,
           false,
           "mod_doc"
         ],
         [
-          249,
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
           false,
           "mod_doc"
         ],
         [
-          483,
+          252,
           false,
           "mod_doc"
         ],
         [
-          670,
+          486,
           false,
           "mod_doc"
         ],
         [
-          670,
-          false,
-          "decl_doc"
-        ],
-        [
-          696,
-          false,
-          "decl_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ],
-        [
-          748,
-          false,
-          "decl_doc"
-        ],
-        [
-          794,
+          673,
           false,
           "mod_doc"
         ],
         [
-          794,
+          673,
           false,
           "decl_doc"
         ],
         [
-          825,
+          699,
           false,
           "decl_doc"
         ],
         [
-          856,
+          725,
+          false,
+          "decl_doc"
+        ],
+        [
+          751,
+          false,
+          "decl_doc"
+        ],
+        [
+          797,
           false,
           "mod_doc"
         ],
         [
-          856,
+          797,
           false,
           "decl_doc"
         ],
         [
-          884,
+          828,
           false,
           "decl_doc"
         ],
         [
-          945,
-          false,
-          "decl_doc"
-        ],
-        [
-          998,
+          859,
           false,
           "mod_doc"
         ],
         [
-          1040,
+          859,
           false,
           "decl_doc"
         ],
         [
-          1065,
+          887,
+          false,
+          "decl_doc"
+        ],
+        [
+          948,
+          false,
+          "decl_doc"
+        ],
+        [
+          1001,
           false,
           "mod_doc"
         ],
         [
-          1065,
+          1043,
+          false,
+          "decl_doc"
+        ],
+        [
+          1068,
+          false,
+          "mod_doc"
+        ],
+        [
+          1068,
           false,
           "decl_doc"
         ]
@@ -1247,7 +1333,7 @@
       "unclosed_string": false
     },
     "TripleOrFlip/Conjecture.lean": {
-      "code_sha256": "bb885c62ba4d522606ca0733e338c3b39efc5f38b354cb38e83b52d9025346b7",
+      "code_sha256": "0556bdda628c839f66197fef151c55995254a9c3f15b1177b999a249e3fc5d26",
       "code_lines": 98,
       "doc_slots": [
         [
@@ -1360,66 +1446,66 @@
       "unclosed_string": false
     },
     "TripleOrFlip/CycleExclusion.lean": {
-      "code_sha256": "3c437358893ebe59f1fb912dad3c1a379684900b40c5a0c6f09f344ff07dfaa6",
-      "code_lines": 599,
+      "code_sha256": "fe0a12abdafdbae0a83207bc88ce7fa699aa368f02f79734aba6b9bbc82b45cd",
+      "code_lines": 601,
       "doc_slots": [
         [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
           14,
           false,
           "mod_doc"
         ],
         [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
+          16,
           false,
           "mod_doc"
         ],
         [
-          26,
+          16,
           false,
           "decl_doc"
         ],
         [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          110,
+          28,
           false,
           "mod_doc"
         ],
         [
-          110,
+          28,
           false,
           "decl_doc"
         ],
         [
-          172,
-          false,
-          "mod_doc"
-        ],
-        [
-          232,
-          false,
-          "mod_doc"
-        ],
-        [
-          267,
+          74,
           false,
           "decl_doc"
         ],
         [
-          343,
+          112,
+          false,
+          "mod_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "mod_doc"
+        ],
+        [
+          234,
+          false,
+          "mod_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
           false,
           "decl_doc"
         ]
@@ -1513,43 +1599,33 @@
       "unclosed_string": false
     },
     "TripleOrFlip/FlipDescent.lean": {
-      "code_sha256": "c9a04142de02860deb5b3f2b7c10d445269cc4dd245fd20d18f41db6b5c21e5f",
-      "code_lines": 491,
+      "code_sha256": "ee9e1ace04b2d9f5f0952debc4f395d1ecc98a895db19d37b70e4c1f55e14721",
+      "code_lines": 496,
       "doc_slots": [
         [
-          4,
+          9,
           false,
           "mod_doc"
         ],
         [
-          6,
+          11,
           false,
           "mod_doc"
         ],
         [
-          41,
+          46,
           false,
           "decl_doc"
         ],
         [
-          55,
+          60,
           false,
           "mod_doc"
         ],
         [
-          55,
+          60,
           false,
           "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          98,
-          false,
-          "mod_doc"
         ],
         [
           98,
@@ -1557,37 +1633,42 @@
           "decl_doc"
         ],
         [
-          168,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
+          103,
           false,
           "mod_doc"
         ],
         [
-          222,
+          103,
           false,
           "decl_doc"
         ],
         [
-          226,
+          173,
           false,
           "decl_doc"
         ],
         [
-          230,
+          227,
+          false,
+          "mod_doc"
+        ],
+        [
+          227,
           false,
           "decl_doc"
         ],
         [
-          258,
+          231,
           false,
           "decl_doc"
         ],
         [
-          296,
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
           false,
           "decl_doc"
         ],
@@ -1597,12 +1678,12 @@
           "decl_doc"
         ],
         [
-          390,
+          306,
           false,
           "decl_doc"
         ],
         [
-          411,
+          395,
           false,
           "decl_doc"
         ],
@@ -1612,7 +1693,12 @@
           "decl_doc"
         ],
         [
-          462,
+          421,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
           false,
           "decl_doc"
         ]
@@ -1622,41 +1708,41 @@
       "unclosed_string": false
     },
     "TripleOrFlip/K2Convergence.lean": {
-      "code_sha256": "ad6c094f3ce17397da87527ee58079fdb96bc7f4488e3a804aeffc22cd7f15b1",
-      "code_lines": 271,
+      "code_sha256": "5295027a9193c829f86a2d0fb487eb88ca90fa318c8964db6fdc9bb577bd867b",
+      "code_lines": 274,
       "doc_slots": [
         [
-          4,
+          7,
           false,
           "mod_doc"
         ],
         [
-          6,
+          9,
           false,
           "decl_doc"
         ],
         [
-          59,
+          62,
           false,
           "decl_doc"
         ],
         [
-          198,
+          201,
           false,
           "decl_doc"
         ],
         [
-          209,
+          212,
           false,
           "decl_doc"
         ],
         [
-          226,
+          229,
           false,
           "decl_doc"
         ],
         [
-          251,
+          254,
           false,
           "decl_doc"
         ]
@@ -1666,116 +1752,116 @@
       "unclosed_string": false
     },
     "TripleOrFlip/NoOneCircuit.lean": {
-      "code_sha256": "9e5661a54be7f4edf9579d466a021d6cc7bab4c8109fe1b46e95ac0e2a619edc",
-      "code_lines": 745,
+      "code_sha256": "ec75dc48edd72350abfecdad08dc3953c24356b6c7f87a4aaa8f6a67930387cb",
+      "code_lines": 754,
       "doc_slots": [
         [
-          7,
+          16,
           false,
           "mod_doc"
         ],
         [
-          9,
+          18,
           false,
           "mod_doc"
         ],
         [
-          9,
+          18,
           false,
           "decl_doc"
         ],
         [
-          10,
+          19,
           false,
           "decl_doc"
         ],
         [
-          11,
+          20,
           false,
           "decl_doc"
         ],
         [
-          27,
+          36,
           false,
           "decl_doc"
         ],
         [
-          45,
+          54,
           false,
           "decl_doc"
         ],
         [
-          62,
+          71,
           false,
           "mod_doc"
         ],
         [
-          62,
+          71,
           false,
           "decl_doc"
         ],
         [
-          155,
+          164,
           false,
           "mod_doc"
         ],
         [
-          248,
+          257,
           false,
           "decl_doc"
         ],
         [
-          280,
+          289,
           false,
           "decl_doc"
         ],
         [
-          320,
+          329,
           false,
           "mod_doc"
         ],
         [
-          320,
+          329,
           false,
           "decl_doc"
         ],
         [
-          324,
+          333,
           false,
           "decl_doc"
         ],
         [
-          349,
+          358,
           false,
           "decl_doc"
         ],
         [
-          366,
+          375,
           false,
           "decl_doc"
         ],
         [
-          392,
+          401,
           false,
           "decl_doc"
         ],
         [
-          406,
+          415,
           false,
           "decl_doc"
         ],
         [
-          409,
+          418,
           false,
           "decl_doc"
         ],
         [
-          560,
+          569,
           false,
           "decl_doc"
         ],
         [
-          693,
+          702,
           false,
           "decl_doc"
         ]
@@ -1785,51 +1871,41 @@
       "unclosed_string": false
     },
     "TripleOrFlip/NonConjugacy.lean": {
-      "code_sha256": "7a26c5468132d8b70947fb825baf9991b0ced2d23652ff1bc0e7cd4c4b50e7b9",
-      "code_lines": 258,
+      "code_sha256": "fc4776d865ffc77312aa06fb29fe9055487e269265e18e55a25f83e0578ff9aa",
+      "code_lines": 297,
       "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
         [
           10,
           false,
-          "decl_doc"
+          "mod_doc"
         ],
         [
-          37,
+          12,
           false,
           "decl_doc"
         ],
         [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          98,
+          13,
           false,
           "mod_doc"
         ],
         [
-          98,
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
           false,
           "decl_doc"
         ],
@@ -1844,24 +1920,9 @@
           "decl_doc"
         ],
         [
-          124,
+          146,
           false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
+          "mod_doc"
         ],
         [
           146,
@@ -1869,37 +1930,62 @@
           "decl_doc"
         ],
         [
-          186,
+          148,
           false,
           "decl_doc"
         ],
         [
-          218,
+          157,
           false,
           "decl_doc"
         ],
         [
-          225,
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
           false,
           "mod_doc"
         ],
         [
-          225,
+          264,
           false,
           "decl_doc"
         ],
         [
-          239,
+          278,
           false,
           "decl_doc"
         ],
         [
-          247,
+          286,
           false,
           "decl_doc"
         ],
         [
-          254,
+          293,
           false,
           "decl_doc"
         ]
@@ -1943,26 +2029,21 @@
       "unclosed_string": false
     },
     "TripleOrFlip/PaperDraft3.lean": {
-      "code_sha256": "14938bd4c6a4cdc4c1e5e3f585cfcffc736d2187ec581740b86e9e45afda4e84",
-      "code_lines": 177,
+      "code_sha256": "f68cc9dd71bb261b73e2bc82f1343fed5e3193c6b839a7aa76cae4c37ac17e93",
+      "code_lines": 192,
       "doc_slots": [
         [
-          3,
+          18,
           false,
           "mod_doc"
         ],
         [
-          6,
+          21,
           false,
           "decl_doc"
         ],
         [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
+          58,
           false,
           "decl_doc"
         ],
@@ -1972,7 +2053,12 @@
           "decl_doc"
         ],
         [
-          106,
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
           false,
           "decl_doc"
         ]
@@ -1982,8 +2068,8 @@
       "unclosed_string": false
     },
     "TripleOrFlip/Sanity.lean": {
-      "code_sha256": "da098eb0ab1d7cb91029966a1ec7c583c7987222721159c1c33ecea7fbb4576e",
-      "code_lines": 232,
+      "code_sha256": "15eda2d6b14bff61269fbf95c75069f8e910d5508ae455de43d4e16d86261715",
+      "code_lines": 240,
       "doc_slots": [
         [
           3,
@@ -2004,6 +2090,11 @@
           155,
           false,
           "mod_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
         ]
       ],
       "has_guard_msgs": false,
@@ -2011,8 +2102,8 @@
       "unclosed_string": false
     },
     "TripleOrFlip/Verify.lean": {
-      "code_sha256": "6a0722a234df0502465723bc66708f4d333965827f676a0388645ac6dc663893",
-      "code_lines": 205,
+      "code_sha256": "1300b4c1f82885537f31e1e36cd3b1d2bb2f4b9eb273345d1c2b560989139559",
+      "code_lines": 212,
       "doc_slots": [
         [
           2,
@@ -2041,7 +2132,7 @@
   },
   "config_sha256": {
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "bb3abdc309889d0ceac8513092fb90bbf034efe371290930d54dc6bb51a931a3",
+    "lake-manifest.json": "923ebc08665445de60270a099f19c387a1dc3e0849bd9bb0a901bb7cbd6a78b9",
     "lakefile.toml": "bcc6e7229144f5336369b442d95011f74e4778f3fc4e45ceb6b180c6ba41afd5"
   },
   "allow_native_decide": false,
@@ -2053,132 +2144,133 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
-      "TripleOrFlipSanity.A_affirm",
-      "TripleOrFlipSanity.A_neg",
-      "TripleOrFlipSanity.B_affirm",
-      "TripleOrFlipSanity.B_neg",
-      "TripleOrFlipSanity.Tk_affirm",
-      "TripleOrFlipSanity.Tk_neg",
-      "TripleOrFlipSanity.T_affirm",
-      "TripleOrFlipSanity.T_neg",
-      "TripleOrFlipSanity.posRat_affirm",
-      "TripleOrFlipSanity.posRat_neg",
-      "TripleOrFlipSanity.tkPos_affirm",
-      "TripleOrFlipSanity.tkPos_neg",
-      "TripleOrFlipSanity.tPos_affirm",
-      "TripleOrFlipSanity.tPos_neg",
-      "TripleOrFlipSanity.height_affirm",
-      "TripleOrFlipSanity.height_neg",
-      "TripleOrFlipSanity.posRatsLeHeight_affirm",
-      "TripleOrFlipSanity.posRatsLeHeight_neg",
-      "TripleOrFlipSanity.fiveCycle_affirm",
-      "TripleOrFlipSanity.fiveCycle_neg",
-      "TripleOrFlipSanity.aReal_affirm",
-      "TripleOrFlipSanity.aReal_neg",
-      "TripleOrFlipSanity.bReal_affirm",
-      "TripleOrFlipSanity.bReal_neg",
-      "TripleOrFlipSanity.tReal_affirm",
-      "TripleOrFlipSanity.tReal_neg",
-      "TripleOrFlipSanity.xStar_affirm",
-      "TripleOrFlipSanity.xStar_neg",
-      "TripleOrFlipSanity.siblingT_affirm",
-      "TripleOrFlipSanity.siblingT_neg",
-      "TripleOrFlipSanity.siblingFiveCycle_affirm",
-      "TripleOrFlipSanity.siblingFiveCycle_neg",
+      "TripleOrFlipSanity.T2_reaches_one_nonvacuous",
       "TripleOrFlipSanity.phi_affirm",
-      "TripleOrFlipSanity.phi_neg",
-      "TripleOrFlipSanity.evalCF_affirm",
-      "TripleOrFlipSanity.evalCF_neg",
-      "TripleOrFlipSanity.isCanonicalTail_affirm",
       "TripleOrFlipSanity.isCanonicalTail_neg",
+      "TripleOrFlipSanity.t2_affirm",
+      "TripleOrFlipSanity.bReal_affirm",
+      "TripleOrFlipSanity.tPos_neg",
       "TripleOrFlipSanity.isCanonicalCF_affirm",
-      "TripleOrFlipSanity.isCanonicalCF_neg",
-      "TripleOrFlipSanity.contFracAux_affirm",
+      "TripleOrFlipSanity.posRat_affirm",
+      "TripleOrFlipSanity.siblingFiveCycle_neg",
       "TripleOrFlipSanity.contFracAux_neg",
-      "TripleOrFlipSanity.contFrac_affirm",
-      "TripleOrFlipSanity.contFrac_neg",
-      "TripleOrFlipSanity.matA_affirm",
+      "TripleOrFlipSanity.matB_pow_nonvacuous",
+      "TripleOrFlipSanity.fiveCycle_affirm",
+      "TripleOrFlipSanity.xStar_affirm",
+      "TripleOrFlipSanity.siblingT_affirm",
+      "TripleOrFlipSanity.nonnegRat_affirm",
+      "TripleOrFlipSanity.javaheriPhi_nonneg_nonvacuous",
+      "TripleOrFlipSanity.javaheriPre1_neg",
+      "TripleOrFlipSanity.xStar_neg",
+      "TripleOrFlipSanity.isCanonicalCF_neg",
+      "TripleOrFlipSanity.aReal_neg",
+      "TripleOrFlipSanity.no_one_circuit_cycle_nonvacuous",
+      "TripleOrFlipSanity.real_infinite_flip_orbit_iff_phi_nonvacuous",
+      "TripleOrFlipSanity.tReal_neg",
+      "TripleOrFlipSanity.siblingFiveCycle_affirm",
+      "TripleOrFlipSanity.conjecture6_affirm",
+      "TripleOrFlipSanity.height_affirm",
       "TripleOrFlipSanity.matA_neg",
-      "TripleOrFlipSanity.matB_affirm",
-      "TripleOrFlipSanity.matB_neg",
-      "TripleOrFlipSanity.branch_affirm",
+      "TripleOrFlipSanity.preB_affirm",
+      "TripleOrFlipSanity.tkPos_neg",
+      "TripleOrFlipSanity.preA_neg",
+      "TripleOrFlipSanity.abTransitions_neg",
+      "TripleOrFlipSanity.fiveCycle_neg",
+      "TripleOrFlipSanity.bReal_neg",
+      "TripleOrFlipSanity.phi_neg",
+      "TripleOrFlipSanity.threshold_mutant_rejected",
+      "TripleOrFlipSanity.B_affirm",
+      "TripleOrFlipSanity.T2_unique_cycle_nonvacuous",
+      "TripleOrFlipSanity.javaheriPre2_neg",
+      "TripleOrFlipSanity.preimagesTPos_neg",
+      "TripleOrFlipSanity.mut2_neg",
+      "TripleOrFlipSanity.posRat_neg",
+      "TripleOrFlipSanity.fiveCycleFinset_neg",
+      "TripleOrFlipSanity.javaheriPre2_affirm",
+      "TripleOrFlipSanity.flip_cf_shift_nonvacuous",
+      "TripleOrFlipSanity.fiveCycleFinset_affirm",
+      "TripleOrFlipSanity.height_neg",
+      "TripleOrFlipSanity.Tk_neg",
+      "TripleOrFlipSanity.preimagesJavaheri_neg",
+      "TripleOrFlipSanity.evalCF_neg",
+      "TripleOrFlipSanity.trace_matB_pow_mul_matA_pow_nonvacuous",
+      "TripleOrFlipSanity.no_rat_fixed_point_Bn_Am_nonvacuous",
+      "TripleOrFlipSanity.javaheriThetaNonneg_affirm",
+      "TripleOrFlipSanity.evalCF_contFrac_nonvacuous",
+      "TripleOrFlipSanity.flip_finite_return_nonvacuous",
+      "TripleOrFlipSanity.card_posRatsLeHeight_nonvacuous",
+      "TripleOrFlipSanity.preimagesJavaheri_affirm",
+      "TripleOrFlipSanity.preA_affirm",
       "TripleOrFlipSanity.branch_neg",
+      "TripleOrFlipSanity.javaheriPhi_affirm",
+      "TripleOrFlipSanity.t4_affirm",
       "TripleOrFlipSanity.branchOf_affirm",
+      "TripleOrFlipSanity.no_rational_infinite_flip_orbit_nonvacuous",
+      "TripleOrFlipSanity.card_preimage_javaheriTheta_nonvacuous",
+      "TripleOrFlipSanity.T_neg",
+      "TripleOrFlipSanity.mem_preimagesJavaheri_nonvacuous",
+      "TripleOrFlipSanity.mut2_affirm",
+      "TripleOrFlipSanity.t4_neg",
+      "TripleOrFlipSanity.flip_height_descent_nonvacuous",
+      "TripleOrFlipSanity.javaheriPhiNonneg_affirm",
+      "TripleOrFlipSanity.Tk_pos_nonvacuous",
+      "TripleOrFlipSanity.Tk_affirm",
+      "TripleOrFlipSanity.posRatsLeHeight_affirm",
+      "TripleOrFlipSanity.card_preimage_javaheriPhi_nonvacuous",
+      "TripleOrFlipSanity.contFracAux_affirm",
+      "TripleOrFlipSanity.siblingT_neg",
+      "TripleOrFlipSanity.evalCF_affirm",
+      "TripleOrFlipSanity.T2_height_bound_nonvacuous",
+      "TripleOrFlipSanity.isCanonicalTail_affirm",
+      "TripleOrFlipSanity.preB_neg",
+      "TripleOrFlipSanity.javaheriPre1_affirm",
+      "TripleOrFlipSanity.B_num_den_nonvacuous",
+      "TripleOrFlipSanity.contFrac_affirm",
+      "TripleOrFlipSanity.javaheriPhi_neg",
+      "TripleOrFlipSanity.aReal_affirm",
+      "TripleOrFlipSanity.B_coprime_nonvacuous",
+      "TripleOrFlipSanity.not_conjugate_javaheriPhi_nonvacuous",
+      "TripleOrFlipSanity.A_neg",
+      "TripleOrFlipSanity.matB_neg",
       "TripleOrFlipSanity.branchOf_neg",
       "TripleOrFlipSanity.abTransitions_affirm",
-      "TripleOrFlipSanity.abTransitions_neg",
-      "TripleOrFlipSanity.baTransitions_affirm",
-      "TripleOrFlipSanity.baTransitions_neg",
-      "TripleOrFlipSanity.t2_affirm",
-      "TripleOrFlipSanity.t2_neg",
-      "TripleOrFlipSanity.nonnegRat_affirm",
       "TripleOrFlipSanity.nonnegRat_neg",
-      "TripleOrFlipSanity.preB_affirm",
-      "TripleOrFlipSanity.preB_neg",
-      "TripleOrFlipSanity.preA_affirm",
-      "TripleOrFlipSanity.preA_neg",
-      "TripleOrFlipSanity.preimagesTPos_affirm",
-      "TripleOrFlipSanity.preimagesTPos_neg",
-      "TripleOrFlipSanity.javaheriPhi_affirm",
-      "TripleOrFlipSanity.javaheriPhi_neg",
-      "TripleOrFlipSanity.javaheriPhiNonneg_affirm",
-      "TripleOrFlipSanity.javaheriPhiNonneg_neg",
-      "TripleOrFlipSanity.javaheriThetaNonneg_affirm",
-      "TripleOrFlipSanity.javaheriThetaNonneg_neg",
-      "TripleOrFlipSanity.javaheriPre1_affirm",
-      "TripleOrFlipSanity.javaheriPre1_neg",
-      "TripleOrFlipSanity.javaheriPre2_affirm",
-      "TripleOrFlipSanity.javaheriPre2_neg",
-      "TripleOrFlipSanity.preimagesJavaheri_affirm",
-      "TripleOrFlipSanity.preimagesJavaheri_neg",
-      "TripleOrFlipSanity.fiveCycleFinset_affirm",
-      "TripleOrFlipSanity.fiveCycleFinset_neg",
-      "TripleOrFlipSanity.conjecture6_affirm",
       "TripleOrFlipSanity.conjecture6_neg",
-      "TripleOrFlipSanity.t4_affirm",
-      "TripleOrFlipSanity.t4_neg",
-      "TripleOrFlipSanity.mut2_affirm",
-      "TripleOrFlipSanity.mut2_neg",
-      "TripleOrFlipSanity.threshold_mutant_rejected",
-      "TripleOrFlipSanity.Tk_pos_nonvacuous",
-      "TripleOrFlipSanity.mem_preimagesTPos_nonvacuous",
-      "TripleOrFlipSanity.javaheriPhi_nonneg_nonvacuous",
-      "TripleOrFlipSanity.mem_preimagesJavaheri_nonvacuous",
-      "TripleOrFlipSanity.B_num_den_nonvacuous",
-      "TripleOrFlipSanity.B_coprime_nonvacuous",
-      "TripleOrFlipSanity.flip_height_descent_nonvacuous",
-      "TripleOrFlipSanity.flip_finite_return_nonvacuous",
-      "TripleOrFlipSanity.no_rational_infinite_flip_orbit_nonvacuous",
-      "TripleOrFlipSanity.real_infinite_flip_orbit_iff_phi_nonvacuous",
-      "TripleOrFlipSanity.isCanonicalCF_contFrac_nonvacuous",
-      "TripleOrFlipSanity.evalCF_contFrac_nonvacuous",
-      "TripleOrFlipSanity.flip_cf_shift_nonvacuous",
-      "TripleOrFlipSanity.matB_pow_nonvacuous",
-      "TripleOrFlipSanity.trace_matB_pow_mul_matA_pow_nonvacuous",
-      "TripleOrFlipSanity.det_matB_pow_mul_matA_pow_nonvacuous",
       "TripleOrFlipSanity.int_eigenvalues_of_rat_fixed_point_nonvacuous",
-      "TripleOrFlipSanity.no_rat_fixed_point_Bn_Am_nonvacuous",
-      "TripleOrFlipSanity.cycle_has_two_circuits_nonvacuous",
-      "TripleOrFlipSanity.T2_reaches_one_nonvacuous",
-      "TripleOrFlipSanity.T2_unique_cycle_nonvacuous",
-      "TripleOrFlipSanity.T2_height_bound_nonvacuous",
-      "TripleOrFlipSanity.card_preimage_TPos_le_three_nonvacuous",
-      "TripleOrFlipSanity.card_preimage_TPos_gt_three_nonvacuous",
+      "TripleOrFlipSanity.T_affirm",
       "TripleOrFlipSanity.T_no_fixed_point_nonvacuous",
+      "TripleOrFlipSanity.posRatsLeHeight_neg",
+      "TripleOrFlipSanity.branch_affirm",
+      "TripleOrFlipSanity.card_preimage_TPos_le_three_nonvacuous",
       "TripleOrFlipSanity.javaheriPhiNonneg_fixes_zero_nonvacuous",
-      "TripleOrFlipSanity.card_preimage_javaheriPhi_nonvacuous",
-      "TripleOrFlipSanity.not_conjugate_javaheriPhi_nonvacuous",
-      "TripleOrFlipSanity.card_preimage_javaheriTheta_nonvacuous",
-      "TripleOrFlipSanity.card_posRatsLeHeight_nonvacuous",
-      "TripleOrFlipSanity.unique_cycle_len_le_20_nonvacuous"
+      "TripleOrFlipSanity.card_preimage_TPos_gt_three_nonvacuous",
+      "TripleOrFlipSanity.matA_affirm",
+      "TripleOrFlipSanity.t2_neg",
+      "TripleOrFlipSanity.baTransitions_neg",
+      "TripleOrFlipSanity.tReal_affirm",
+      "TripleOrFlipSanity.unique_cycle_len_le_20_nonvacuous",
+      "TripleOrFlipSanity.A_affirm",
+      "TripleOrFlipSanity.B_neg",
+      "TripleOrFlipSanity.javaheriPhiNonneg_neg",
+      "TripleOrFlipSanity.contFrac_neg",
+      "TripleOrFlipSanity.cycle_has_two_circuits_nonvacuous",
+      "TripleOrFlipSanity.det_matB_pow_mul_matA_pow_nonvacuous",
+      "TripleOrFlipSanity.mem_preimagesTPos_nonvacuous",
+      "TripleOrFlipSanity.baTransitions_affirm",
+      "TripleOrFlipSanity.tkPos_affirm",
+      "TripleOrFlipSanity.matB_affirm",
+      "TripleOrFlipSanity.javaheriThetaNonneg_neg",
+      "TripleOrFlipSanity.tPos_affirm",
+      "TripleOrFlipSanity.isCanonicalCF_contFrac_nonvacuous",
+      "TripleOrFlipSanity.preimagesTPos_affirm"
     ],
-    "nonvacuous_witnesses": 31,
-    "positive_tests": 47,
-    "negative_tests": 40,
+    "nonvacuous_witnesses": 30,
+    "positive_tests": 40,
+    "negative_tests": 41,
     "errors": []
   },
-  "declarations_verified": 203,
-  "axioms_stdout_sha256": "969a497bf4fe247d601240ed30594b7382ef6251a5edf1774f12e455f883f653",
+  "declarations_verified": 210,
+  "axioms_stdout_sha256": "409585958fb9a7047e86485d1895ff58ea3c38fb368486c66148220fbf81d7e6",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2241,6 +2333,8 @@
       "TripleOrFlip.xStar_multiplier_eq": "Eq (instHMul.hMul (-3) (instHPow.hPow TripleOrFlip.xStar 2))   (instHDiv.hDiv (Real.instNeg.neg (instHAdd.hAdd 7 (Real.sqrt 13))) 6)",
       "TripleOrFlip.xStar_multiplier_lt_neg_one": "Real.instLT.lt (instHDiv.hDiv (Real.instNeg.neg (instHAdd.hAdd 7 (Real.sqrt 13))) 6) (-1)",
       "TripleOrFlip.hasDerivAt_BA_xStar": "HasDerivAt (fun x => TripleOrFlip.B_real (TripleOrFlip.A_real x))   (instHDiv.hDiv (Real.instNeg.neg (instHAdd.hAdd 7 (Real.sqrt 13))) 6) TripleOrFlip.xStar",
+      "TripleOrFlip.xStar_real_two_cycle": "And (Real.instLT.lt 0 TripleOrFlip.xStar)   (And (Real.instLT.lt TripleOrFlip.xStar 1)     (And (Real.instLT.lt 1 (instHMul.hMul 3 TripleOrFlip.xStar))       (And (Eq (TripleOrFlip.T_real TripleOrFlip.xStar) (instHMul.hMul 3 TripleOrFlip.xStar))         (Eq (TripleOrFlip.T_real (instHMul.hMul 3 TripleOrFlip.xStar)) TripleOrFlip.xStar))))",
+      "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one": "And   (HasDerivAt (fun x => TripleOrFlip.B_real (TripleOrFlip.A_real x))     (instHDiv.hDiv (Real.instNeg.neg (instHAdd.hAdd 7 (Real.sqrt 13))) 6) TripleOrFlip.xStar)   (Real.instLT.lt (instHDiv.hDiv (Real.instNeg.neg (instHAdd.hAdd 7 (Real.sqrt 13))) 6) (-1))",
       "TripleOrFlip.inv_xStar_eq": "Eq (instHDiv.hDiv 1 TripleOrFlip.xStar) (instHDiv.hDiv (instHSub.hSub (Real.sqrt 13) 1) 2)",
       "TripleOrFlip.matBA_eigenvector_xStar": "Eq   ((EquivLike.toFunLike.coe Matrix.of         (Matrix.vecCons (Matrix.vecCons 0 (Matrix.vecCons 1 Matrix.vecEmpty))           (Matrix.vecCons (Matrix.vecCons 3 (Matrix.vecCons (-1) Matrix.vecEmpty)) Matrix.vecEmpty))).mulVec     (Matrix.vecCons TripleOrFlip.xStar (Matrix.vecCons 1 Matrix.vecEmpty)))   (instHSMul.hSMul (instHDiv.hDiv 1 TripleOrFlip.xStar)     (Matrix.vecCons TripleOrFlip.xStar (Matrix.vecCons 1 Matrix.vecEmpty)))",
       "TripleOrFlip.siblingT_fiveCycle": "And (Eq (TripleOrFlip.siblingT 1) 2)   (And (Eq (TripleOrFlip.siblingT 2) (1 / 3))     (And (Eq (TripleOrFlip.siblingT (1 / 3)) (2 / 3))       (And (Eq (TripleOrFlip.siblingT (2 / 3)) (4 / 3)) (Eq (TripleOrFlip.siblingT (4 / 3)) 1))))",
@@ -2384,8 +2478,14 @@
       "TripleOrFlip.branchWord_succ": "∀ (y : Rat) (k r : Nat),   Eq (TripleOrFlip.branchWord y k (instHAdd.hAdd r 1))     (List.cons       (((Nat.iterate TripleOrFlip.T k y).instDecidableLe 1).decide (Rat.instLE.le (Nat.iterate TripleOrFlip.T k y) 1))       (TripleOrFlip.branchWord y (instHAdd.hAdd k 1) r))",
       "TripleOrFlip.inState_foldDfa": "∀ (y : Rat),   (∀ (t : Nat), Ne (Nat.iterate TripleOrFlip.T t y) 1) →     ∀ (r k st : Nat),       TripleOrFlip.InState st (Nat.iterate TripleOrFlip.T k y) →         And (instLTNat.lt (TripleOrFlip.foldDfa st (TripleOrFlip.branchWord y k r)) 6)           (TripleOrFlip.InState (TripleOrFlip.foldDfa st (TripleOrFlip.branchWord y k r))             (Nat.iterate TripleOrFlip.T (instHAdd.hAdd k r) y))",
       "TripleOrFlip.leafExcluded_contradiction": "∀ {a b c d : Int} {detAbs : Nat} {detPos : Bool} {y : Rat},   Rat.instLT.lt 0 y →     Not (SetLike.instMembership.mem TripleOrFlip.fiveCycleFinset y) →       Eq (instHSub.hSub (instHMul.hMul a d) (instHMul.hMul b c))           (ite (Eq detPos Bool.true) detAbs.cast (Int.instNegInt.neg detAbs.cast)) →         instLENat.le 1 detAbs →           Eq (instHAdd.hAdd (instHMul.hMul a.cast y) b.cast)               (instHMul.hMul y (instHAdd.hAdd (instHMul.hMul c.cast y) d.cast)) →             Eq (TripleOrFlip.leafExcluded a b c d detAbs detPos) Bool.true → False",
-      "TripleOrFlip.unique_cycle_len_le_20": "∀ {x : Rat},   Rat.instLT.lt 0 x →     ∀ {L : Nat},       instLENat.le 1 L →         instLENat.le L 20 →           Eq (Nat.iterate TripleOrFlip.T L x) x → SetLike.instMembership.mem TripleOrFlip.fiveCycleFinset x"
+      "TripleOrFlip.unique_cycle_len_le_20": "∀ {x : Rat},   Rat.instLT.lt 0 x →     ∀ {L : Nat},       instLENat.le 1 L →         instLENat.le L 20 →           Eq (Nat.iterate TripleOrFlip.T L x) x → SetLike.instMembership.mem TripleOrFlip.fiveCycleFinset x",
+      "TripleOrFlip.paper_thm1_flip_descent": "And   (∀ {x : Rat},     Rat.instLT.lt 1 x →       And (Eq (TripleOrFlip.B x).num.natAbs x.den)         (And (Eq (TripleOrFlip.B x).den (instHSub.hSub x.num.natAbs x.den))           (And (x.den.Coprime (instHSub.hSub x.num.natAbs x.den))             (And               (Eq (TripleOrFlip.height (TripleOrFlip.B x)) (Nat.instMax.max x.den (instHSub.hSub x.num.natAbs x.den)))               (And (instLENat.le (TripleOrFlip.height (TripleOrFlip.B x)) (instHSub.hSub (TripleOrFlip.height x) 1))                 (instLTNat.lt (TripleOrFlip.height (TripleOrFlip.B x)) (TripleOrFlip.height x)))))))   (And     (∀ {x : Rat},       Rat.instLT.lt 1 x →         Exists fun k =>           And (instLENat.le 1 k)             (And (instLENat.le k (instHSub.hSub (TripleOrFlip.height x) 1))               (And (Rat.instLT.lt 0 (Nat.iterate TripleOrFlip.B k x))                 (And (Rat.instLE.le (Nat.iterate TripleOrFlip.B k x) 1)                   (And (∀ (j : Nat), instLTNat.lt j k → Rat.instLT.lt 1 (Nat.iterate TripleOrFlip.B j x))                     (∀ (j : Nat),                       instLENat.le j k → Eq (Nat.iterate TripleOrFlip.T j x) (Nat.iterate TripleOrFlip.B j x)))))))     (And (∀ {x : Rat}, Rat.instLT.lt 1 x → Not (∀ (n : Nat), Rat.instLT.lt 1 (Nat.iterate TripleOrFlip.B n x)))       (And (Irrational TripleOrFlip.phi)         (And           (∀ {x : Real},             Real.instLT.lt 1 x →               Iff (∀ (n : Nat), Real.instLT.lt 1 (Nat.iterate TripleOrFlip.B_real n x)) (Eq x TripleOrFlip.phi))           (And             (∀ {x : Rat},               Rat.instLT.lt 0 x →                 And (TripleOrFlip.IsCanonicalCF (TripleOrFlip.contFrac x))                   (Eq (TripleOrFlip.evalCF (TripleOrFlip.contFrac x)) x))             (∀ {a₀ : Nat} {tail : List Nat},               TripleOrFlip.IsCanonicalCF (List.cons a₀ tail) →                 Rat.instLT.lt 1 (TripleOrFlip.evalCF (List.cons a₀ tail)) →                   And (instLENat.le 1 a₀)                     (And                       (Eq a₀ 1 →                         And (Ne tail List.nil)                           (And (TripleOrFlip.IsCanonicalCF tail)                             (And                               (Eq (TripleOrFlip.B (TripleOrFlip.evalCF (List.cons a₀ tail))) (TripleOrFlip.evalCF tail))                               (Eq (TripleOrFlip.contFrac (TripleOrFlip.B (TripleOrFlip.evalCF (List.cons a₀ tail))))                                 tail))))                       (And                         (Eq (TripleOrFlip.evalCF (List.cons a₀ tail)) 2 →                           And (Eq a₀ 2)                             (And (Eq tail List.nil)                               (And                                 (Eq (TripleOrFlip.B (TripleOrFlip.evalCF (List.cons a₀ tail)))                                   (TripleOrFlip.evalCF (List.cons 1 List.nil)))                                 (Eq (TripleOrFlip.contFrac (TripleOrFlip.B (TripleOrFlip.evalCF (List.cons a₀ tail))))                                   (List.cons 1 List.nil)))))                         (instLENat.le 2 a₀ →                           Ne (TripleOrFlip.evalCF (List.cons a₀ tail)) 2 →                             And (TripleOrFlip.IsCanonicalCF (List.cons 0 (List.cons (instHSub.hSub a₀ 1) tail)))                               (And                                 (Eq (TripleOrFlip.B (TripleOrFlip.evalCF (List.cons a₀ tail)))                                   (TripleOrFlip.evalCF (List.cons 0 (List.cons (instHSub.hSub a₀ 1) tail))))                                 (And (Rat.instLT.lt 0 (TripleOrFlip.B (TripleOrFlip.evalCF (List.cons a₀ tail))))                                   (And (Rat.instLT.lt (TripleOrFlip.B (TripleOrFlip.evalCF (List.cons a₀ tail))) 1)                                     (Eq                                       (TripleOrFlip.contFrac (TripleOrFlip.B (TripleOrFlip.evalCF (List.cons a₀ tail))))                                       (List.cons 0 (List.cons (instHSub.hSub a₀ 1) tail)))))))))))))))",
+      "TripleOrFlip.paper_thm2_no_one_circuit": "And   (∀ {n : Nat},     instLENat.le 1 n →       Eq (instHPow.hPow TripleOrFlip.matB n)         (instHSMul.hSMul (instHPow.hPow (-1) n)           (EquivLike.toFunLike.coe Matrix.of             (Matrix.vecCons               (Matrix.vecCons (Nat.fib (instHSub.hSub n 1)).cast                 (Matrix.vecCons (Int.instNegInt.neg (Nat.fib n).cast) Matrix.vecEmpty))               (Matrix.vecCons                 (Matrix.vecCons (Int.instNegInt.neg (Nat.fib n).cast)                   (Matrix.vecCons (Nat.fib (instHAdd.hAdd n 1)).cast Matrix.vecEmpty))                 Matrix.vecEmpty)))))   (And     (∀ (m : Nat) {n : Nat},       instLENat.le 1 n →         And           (Eq             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow TripleOrFlip.matB n)                 (instHPow.hPow TripleOrFlip.matA m)).trace             (instHMul.hMul (instHPow.hPow (-1) n)               (instHAdd.hAdd (instHMul.hMul (instHPow.hPow 3 m) (Nat.fib (instHSub.hSub n 1)).cast)                 (Nat.fib (instHAdd.hAdd n 1)).cast)))           (Eq             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow TripleOrFlip.matB n)                 (instHPow.hPow TripleOrFlip.matA m)).det             (instHMul.hMul (instHPow.hPow (-1) n) (instHPow.hPow 3 m))))     (And       (∀ (M : Matrix (Fin 2) (Fin 2) Int) (x : Rat),         Eq (instHAdd.hAdd (instHMul.hMul (M 0 0).cast x) (M 0 1).cast)             (instHMul.hMul x (instHAdd.hAdd (instHMul.hMul (M 1 0).cast x) (M 1 1).cast)) →           Ne M.det 0 → Int.instLEInt.le (abs M.trace) (instHAdd.hAdd (abs M.det) 1))       (And         (∀ {m n : Nat},           instLENat.le 1 m →             instLENat.le 1 n → ∀ (x : Rat), Ne (Nat.iterate TripleOrFlip.B n (Nat.iterate TripleOrFlip.A m x)) x)         (And           (∀ {x : Rat} {m n : Nat},             instLENat.le 1 m →               instLENat.le 1 n →                 Eq (Nat.iterate TripleOrFlip.T (instHAdd.hAdd m n) x) x →                   (∀ (i : Nat), instLTNat.lt i m → Rat.instLE.le (Nat.iterate TripleOrFlip.T i x) 1) →                     (∀ (j : Nat),                         instLTNat.lt j n → Rat.instLT.lt 1 (Nat.iterate TripleOrFlip.T (instHAdd.hAdd m j) x)) →                       False)           (And             (∀ {x : Rat},               Rat.instLT.lt 0 x →                 ∀ {L : Nat},                   instLENat.le 1 L →                     Eq (Nat.iterate TripleOrFlip.T L x) x →                       And (instLENat.le 2 (TripleOrFlip.abTransitions x L))                         (instLENat.le 2 (TripleOrFlip.baTransitions x L)))             (And (Eq (TripleOrFlip.abTransitions 1 5) 2) (Eq (TripleOrFlip.baTransitions 1 5) 2)))))))",
+      "TripleOrFlip.paper_thm3_k2_convergence": "And (∀ {x : Rat}, Rat.instLT.lt 0 x → Exists fun t => Eq (Nat.iterate TripleOrFlip.T2 t x) 1)   (And (And (Eq (TripleOrFlip.T2 1) 2) (And (Eq (TripleOrFlip.T2 2) 1) (Eq (Nat.iterate TripleOrFlip.T2 2 1) 1)))     (And       (∀ {x : Rat},         Rat.instLT.lt 0 x →           ∀ {L : Nat}, instLENat.le 1 L → Eq (Nat.iterate TripleOrFlip.T2 L x) x → Or (Eq x 1) (Eq x 2))       (And         (∀ {x : Rat},           Rat.instLT.lt 0 x →             Ne x 1 →               ∀ (t : Nat),                 instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T2 t x))                   (instHSub.hSub (instHMul.hMul 2 (TripleOrFlip.height x)) 2))         (And (Eq (TripleOrFlip.T2 (249 / 499)) (498 / 499))           (And (Eq (TripleOrFlip.T2 (498 / 499)) (996 / 499))             (And (Eq (TripleOrFlip.height (249 / 499)) 499)               (And (Eq (TripleOrFlip.height (Nat.iterate TripleOrFlip.T2 2 (249 / 499))) 996)                 (Eq (TripleOrFlip.height (Nat.iterate TripleOrFlip.T2 2 (249 / 499)))                   (instHSub.hSub (instHMul.hMul 2 (TripleOrFlip.height (249 / 499))) 2)))))))))",
+      "TripleOrFlip.paper_prop4_non_conjugacy": "And   (∀ {y : TripleOrFlip.PosRat},     Rat.instLE.le y.val 3 → Eq (Fintype.card (Subtype fun x => Eq (TripleOrFlip.TPos x) y)) 2)   (And     (∀ {y : TripleOrFlip.PosRat},       Rat.instLT.lt 3 y.val → Eq (Fintype.card (Subtype fun x => Eq (TripleOrFlip.TPos x) y)) 1)     (And (∀ {x : Rat}, Rat.instLT.lt 0 x → Ne (TripleOrFlip.T x) x)       (And         (∀ {a b : Rat} (ha : Rat.instLT.lt 0 a) (hb : Rat.instLT.lt 0 b),           And (Eq (TripleOrFlip.javaheriPhiNonneg a b ha hb ⟨0, ⋯⟩) ⟨0, ⋯⟩)             (And               (∀ (y : TripleOrFlip.NonnegRat),                 Eq (Fintype.card (Subtype fun x => Eq (TripleOrFlip.javaheriPhiNonneg a b ha hb x) y)) 2)               (Not                 (Exists fun Φ =>                   ∀ (x : TripleOrFlip.PosRat),                     Eq (EquivLike.toFunLike.coe Φ (TripleOrFlip.TPos x))                       (TripleOrFlip.javaheriPhiNonneg a b ha hb (EquivLike.toFunLike.coe Φ x))))))         (And (Eq (TripleOrFlip.javaheriThetaNonneg ⟨0, ⋯⟩) ⟨0, ⋯⟩)           (And             (∀ (y : TripleOrFlip.NonnegRat),               Eq (Fintype.card (Subtype fun x => Eq (TripleOrFlip.javaheriThetaNonneg x) y)) 2)             (Not               (Exists fun Φ =>                 ∀ (x : TripleOrFlip.PosRat),                   Eq (EquivLike.toFunLike.coe Φ (TripleOrFlip.TPos x))                     (TripleOrFlip.javaheriThetaNonneg (EquivLike.toFunLike.coe Φ x)))))))))",
+      "TripleOrFlip.paper_prop5_cycles_and_witnesses": "And   (And (Eq (TripleOrFlip.T 1) 3)     (And (Eq (TripleOrFlip.T 3) (1 / 2))       (And (Eq (TripleOrFlip.T (1 / 2)) (3 / 2))         (And (Eq (TripleOrFlip.T (3 / 2)) 2)           (And (Eq (TripleOrFlip.T 2) 1) (And (Eq (Nat.iterate TripleOrFlip.T 5 1) 1) TripleOrFlip.fiveCycle.Nodup))))))   (And     (∀ {H : Nat},       instLENat.le 1 H →         Eq (TripleOrFlip.posRatsLeHeight H).card           (instHSub.hSub (instHMul.hMul 2 ((Finset.Icc 1 H).sum fun h => h.totient)) 1))     (And       (And (Real.instLT.lt 0 TripleOrFlip.xStar)         (And (Real.instLT.lt TripleOrFlip.xStar 1)           (And (Real.instLT.lt 1 (instHMul.hMul 3 TripleOrFlip.xStar))             (And (Eq (TripleOrFlip.T_real TripleOrFlip.xStar) (instHMul.hMul 3 TripleOrFlip.xStar))               (And (Eq (TripleOrFlip.T_real (instHMul.hMul 3 TripleOrFlip.xStar)) TripleOrFlip.xStar)                 (And (Eq (Nat.iterate TripleOrFlip.T_real 2 TripleOrFlip.xStar) TripleOrFlip.xStar)                   (And                     (HasDerivAt (fun x => TripleOrFlip.B_real (TripleOrFlip.A_real x))                       (instHDiv.hDiv (Real.instNeg.neg (instHAdd.hAdd 7 (Real.sqrt 13))) 6) TripleOrFlip.xStar)                     (And (Real.instLT.lt (instHDiv.hDiv (Real.instNeg.neg (instHAdd.hAdd 7 (Real.sqrt 13))) 6) (-1))                       (Eq                         ((EquivLike.toFunLike.coe Matrix.of                               (Matrix.vecCons (Matrix.vecCons 0 (Matrix.vecCons 1 Matrix.vecEmpty))                                 (Matrix.vecCons (Matrix.vecCons 3 (Matrix.vecCons (-1) Matrix.vecEmpty))                                   Matrix.vecEmpty))).mulVec                           (Matrix.vecCons TripleOrFlip.xStar (Matrix.vecCons 1 Matrix.vecEmpty)))                         (instHSMul.hSMul (instHDiv.hDiv 1 TripleOrFlip.xStar)                           (Matrix.vecCons TripleOrFlip.xStar (Matrix.vecCons 1 Matrix.vecEmpty))))))))))))       (And         (And (Eq (TripleOrFlip.siblingT 1) 2)           (And (Eq (TripleOrFlip.siblingT 2) (1 / 3))             (And (Eq (TripleOrFlip.siblingT (1 / 3)) (2 / 3))               (And (Eq (TripleOrFlip.siblingT (2 / 3)) (4 / 3))                 (And (Eq (TripleOrFlip.siblingT (4 / 3)) 1)                   (And (Eq (Nat.iterate TripleOrFlip.siblingT 5 1) 1) TripleOrFlip.siblingFiveCycle.Nodup))))))         (And           (Iff TripleOrFlip.Conjecture6             (And               (∀ (x : TripleOrFlip.PosRat),                 Exists fun M => ∀ (t : Nat), instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T t x.val)) M)               (∀ (x : TripleOrFlip.PosRat) (n : Nat),                 instLTNat.lt 0 n →                   Eq (Nat.iterate TripleOrFlip.T n x.val) x.val →                     SetLike.instMembership.mem TripleOrFlip.fiveCycleFinset x.val)))           (And             (∀ {x : Rat},               Rat.instLT.lt 0 x →                 ∀ {L : Nat},                   instLENat.le 1 L →                     instLENat.le L 20 →                       Eq (Nat.iterate TripleOrFlip.T L x) x → SetLike.instMembership.mem TripleOrFlip.fiveCycleFinset x)             (And               (And (Eq (Nat.iterate TripleOrFlip.T 6 (4 / 7)) 1)                 (And                   (∀ (i : Nat),                     instLENat.le i 6 → instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T i (4 / 7))) 12)                   (And (Eq (TripleOrFlip.height (Nat.iterate TripleOrFlip.T 1 (4 / 7))) 12)                     (Eq                       (Finset.filter                           (fun i =>                             And (Rat.instLE.le (Nat.iterate TripleOrFlip.T i (4 / 7)) 1)                               (Nat.instDvd.dvd 3 (Nat.iterate TripleOrFlip.T i (4 / 7)).den))                           (Finset.range 6)).card                       1))))               (And                 (And (Eq (Nat.iterate TripleOrFlip.T 9 (2 / 7)) 1)                   (And                     (∀ (i : Nat),                       instLENat.le i 9 → instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T i (2 / 7))) 21)                     (And (Eq (TripleOrFlip.height (Nat.iterate TripleOrFlip.T 4 (2 / 7))) 21)                       (Eq                         (Finset.filter                             (fun i =>                               And (Rat.instLE.le (Nat.iterate TripleOrFlip.T i (2 / 7)) 1)                                 (Nat.instDvd.dvd 3 (Nat.iterate TripleOrFlip.T i (2 / 7)).den))                             (Finset.range 9)).card                         2))))                 (And                   (And (Eq (Nat.iterate TripleOrFlip.T 17 5) 1)                     (And                       (∀ (i : Nat),                         instLENat.le i 17 → instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T i 5)) 24)                       (And (Eq (TripleOrFlip.height (Nat.iterate TripleOrFlip.T 11 5)) 24)                         (Eq                           (Finset.filter                               (fun i =>                                 And (Rat.instLE.le (Nat.iterate TripleOrFlip.T i 5) 1)                                   (Nat.instDvd.dvd 3 (Nat.iterate TripleOrFlip.T i 5).den))                               (Finset.range 17)).card                           2))))                   (And                     (And                       (Eq (TripleOrFlip.contFrac (1189 / 1549))                         (List.cons 0                           (List.cons 1                             (List.cons 3                               (List.cons 3 (List.cons 3 (List.cons 3 (List.cons 3 (List.cons 3 List.nil)))))))))                       (And (Eq (Nat.iterate TripleOrFlip.T 103 (1189 / 1549)) 1)                         (And                           (∀ (i : Nat),                             instLENat.le i 103 →                               instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T i (1189 / 1549))) 2433927)                           (And (Eq (TripleOrFlip.height (Nat.iterate TripleOrFlip.T 51 (1189 / 1549))) 2433927)                             (Eq                               (Finset.filter                                   (fun i =>                                     And (Rat.instLE.le (Nat.iterate TripleOrFlip.T i (1189 / 1549)) 1)                                       (Nat.instDvd.dvd 3 (Nat.iterate TripleOrFlip.T i (1189 / 1549)).den))                                   (Finset.range 103)).card                               10)))))                     (And                       (And (Eq (Nat.iterate TripleOrFlip.T 134 (40 / 469)) 1)                         (And                           (∀ (i : Nat),                             instLENat.le i 134 →                               instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T i (40 / 469))) 202929)                           (Eq (TripleOrFlip.height (Nat.iterate TripleOrFlip.T 43 (40 / 469))) 202929)))                       (And                         (And (Eq (Nat.iterate TripleOrFlip.T 181 (901 / 864)) 1)                           (And                             (∀ (i : Nat),                               instLENat.le i 181 →                                 instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T i (901 / 864))) 8952)                             (Eq (TripleOrFlip.height (Nat.iterate TripleOrFlip.T 87 (901 / 864))) 8952)))                         (And                           (And (Eq (TripleOrFlip.T4 1) 4)                             (And (Eq (TripleOrFlip.T4 4) (1 / 3))                               (And (Eq (TripleOrFlip.T4 (1 / 3)) (4 / 3))                                 (And (Eq (TripleOrFlip.T4 (4 / 3)) 3)                                   (And (Eq (TripleOrFlip.T4 3) (1 / 2))                                     (And (Eq (TripleOrFlip.T4 (1 / 2)) 2)                                       (And (Eq (TripleOrFlip.T4 2) 1)                                         (And (Eq (Nat.iterate TripleOrFlip.T4 7 1) 1)                                           (List.cons 1                                               (List.cons 4                                                 (List.cons (1 / 3)                                                   (List.cons (4 / 3)                                                     (List.cons 3                                                       (List.cons (1 / 2) (List.cons 2 List.nil))))))).Nodup))))))))                           (And                             (And (Eq (Nat.iterate TripleOrFlip.T4 40 (203 / 605)) (203 / 605))                               (And (∀ (t : Nat), Ne (Nat.iterate TripleOrFlip.T4 t (203 / 605)) 1)                                 (And                                   (∀ (t : Nat), Rat.instLE.le (203 / 605) (Nat.iterate TripleOrFlip.T4 t (203 / 605)))                                   (And                                     (∀ (t : Nat),                                       instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T4 t (203 / 605)))                                         1012)                                     (Eq (Nat.iterate TripleOrFlip.T4 14 (50 / 83)) (203 / 605))))))                             (And                               (And (Eq (Nat.iterate TripleOrFlip.T4 40 (2216 / 919)) (2216 / 919))                                 (And (∀ (t : Nat), Ne (Nat.iterate TripleOrFlip.T4 t (2216 / 919)) 1)                                   (And                                     (∀ (t : Nat),                                       Rat.instLE.le (1109 / 3309) (Nat.iterate TripleOrFlip.T4 t (2216 / 919)))                                     (∀ (t : Nat),                                       instLENat.le (TripleOrFlip.height (Nat.iterate TripleOrFlip.T4 t (2216 / 919)))                                         11236))))                               (And                                 (And                                   (Eq (TripleOrFlip.height (Nat.iterate TripleOrFlip.T4 5943 (82 / 457)))                                     5931884444394170888628060627757172)                                   (Eq (Nat.iterate TripleOrFlip.T4 12084 (82 / 457)) 1))                                 (And (Eq (Nat.iterate TripleOrFlip.mut2 2 (25 / 41)) (41 / 68))                                   (And (Eq (Nat.iterate TripleOrFlip.mut2 26 (41 / 68)) (41 / 68))                                     (And (Eq (Nat.iterate TripleOrFlip.mut2 18 (41 / 68)) (28 / 327))                                       (And                                         (∀ (t : Nat),                                           Rat.instLE.le (28 / 327) (Nat.iterate TripleOrFlip.mut2 t (41 / 68)))                                         (∀ (t : Nat),                                           Ne (Nat.iterate TripleOrFlip.mut2 t (25 / 41)) 1))))))))))))))))))))"
     },
+    "verify_axiom_queries_count": 210,
     "trusted_definition_surface": [
       "TripleOrFlip.A (TripleOrFlip.Basic)",
       "TripleOrFlip.A_real (TripleOrFlip.Basic)",
@@ -2501,7 +2601,7 @@
       "TripleOrFlip.javaheriPre1 (TripleOrFlip.NonConjugacy)",
       "TripleOrFlip.javaheriPre1._proof_1 (TripleOrFlip.NonConjugacy)",
       "TripleOrFlip.javaheriPre2 (TripleOrFlip.NonConjugacy)",
-      "TripleOrFlip.javaheriPre2._proof_2 (TripleOrFlip.NonConjugacy)",
+      "TripleOrFlip.javaheriPre2._proof_1 (TripleOrFlip.NonConjugacy)",
       "TripleOrFlip.javaheriThetaNonneg (TripleOrFlip.NonConjugacy)",
       "TripleOrFlip.javaheriThetaNonneg._proof_1 (TripleOrFlip.NonConjugacy)",
       "TripleOrFlip.javaheriThetaNonneg._proof_2 (TripleOrFlip.NonConjugacy)",
@@ -2543,7 +2643,9 @@
       "TripleOrFlip.xStar._proof_2 (TripleOrFlip.Basic)"
     ],
     "custom_definition_count": 154,
-    "spec_comparator_checked": 112,
+    "spec_comparator_checked": 141,
+    "spec_comparator_theorems_checked": 63,
+    "spec_comparator_definitions_checked": 78,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -2570,9 +2672,12 @@
       "TripleOrFlip.det_matB_pow_mul_matA_pow": "∀ (m n : ℕ), (TripleOrFlip.matB ^ n * TripleOrFlip.matA ^ m).det = (-1) ^ n * 3 ^ m",
       "TripleOrFlip.int_eigenvalues_of_rat_fixed_point": "∀ (M : Matrix (Fin 2) (Fin 2) ℤ) (x : ℚ), ↑(M 0 0) * x + ↑(M 0 1) = x * (↑(M 1 0) * x + ↑(M 1 1)) → (∃ (r : ℤ), r ^ 2 = M.trace ^ 2 - 4 * M.det) ∧ (∃ (lam1 : ℤ) (lam2 : ℤ), lam1 + lam2 = M.trace ∧ lam1 * lam2 = M.det) ∧ (M.det ≠ 0 → |M.trace| ≤ |M.det| + 1)",
       "TripleOrFlip.no_rat_fixed_point_Bn_Am": "∀ {m n : ℕ}, 1 ≤ m → 1 ≤ n → ∀ (x : ℚ), TripleOrFlip.B^[n] (TripleOrFlip.A^[m] x) ≠ x",
+      "TripleOrFlip.no_one_circuit_cycle": "∀ {x : ℚ} {m n : ℕ}, 1 ≤ m → 1 ≤ n → TripleOrFlip.T^[m + n] x = x → (∀ i < m, TripleOrFlip.T^[i] x ≤ 1) → (∀ j < n, 1 < TripleOrFlip.T^[m + j] x) → False",
       "TripleOrFlip.cycle_has_two_circuits": "∀ {x : ℚ}, 0 < x → ∀ {L : ℕ}, 1 ≤ L → TripleOrFlip.T^[L] x = x → 2 ≤ TripleOrFlip.abTransitions x L ∧ 2 ≤ TripleOrFlip.baTransitions x L",
       "TripleOrFlip.fiveCycle_is_two_circuit": "TripleOrFlip.abTransitions 1 5 = 2 ∧ TripleOrFlip.baTransitions 1 5 = 2",
       "TripleOrFlip.T2_reaches_one": "∀ {x : ℚ}, 0 < x → ∃ (t : ℕ), TripleOrFlip.T2^[t] x = 1",
+      "TripleOrFlip.T2_one": "TripleOrFlip.T2 1 = 2",
+      "TripleOrFlip.T2_two": "TripleOrFlip.T2 2 = 1",
       "TripleOrFlip.T2_two_cycle_closes": "TripleOrFlip.T2^[2] 1 = 1",
       "TripleOrFlip.T2_unique_cycle": "∀ {x : ℚ}, 0 < x → ∀ {L : ℕ}, 1 ≤ L → TripleOrFlip.T2^[L] x = x → x = 1 ∨ x = 2",
       "TripleOrFlip.T2_height_bound": "∀ {x : ℚ}, 0 < x → x ≠ 1 → ∀ (t : ℕ), TripleOrFlip.height (TripleOrFlip.T2^[t] x) ≤ 2 * TripleOrFlip.height x - 2",
@@ -2586,11 +2691,18 @@
       "TripleOrFlip.javaheriThetaNonneg_fixes_zero": "TripleOrFlip.javaheriThetaNonneg ⟨0, ⋯⟩ = ⟨0, ⋯⟩",
       "TripleOrFlip.card_preimage_javaheriTheta": "∀ (y : TripleOrFlip.NonnegRat), Fintype.card { x : TripleOrFlip.NonnegRat // TripleOrFlip.javaheriThetaNonneg x = y } = 2",
       "TripleOrFlip.not_conjugate_javaheriTheta": "¬∃ (Φ : TripleOrFlip.PosRat ≃ TripleOrFlip.NonnegRat), ∀ (x : TripleOrFlip.PosRat), Φ (TripleOrFlip.TPos x) = TripleOrFlip.javaheriThetaNonneg (Φ x)",
+      "TripleOrFlip.T_one": "TripleOrFlip.T 1 = 3",
+      "TripleOrFlip.T_three": "TripleOrFlip.T 3 = 1 / 2",
+      "TripleOrFlip.T_half": "TripleOrFlip.T (1 / 2) = 3 / 2",
+      "TripleOrFlip.T_three_halves": "TripleOrFlip.T (3 / 2) = 2",
+      "TripleOrFlip.T_two": "TripleOrFlip.T 2 = 1",
       "TripleOrFlip.T_fiveCycle_closes": "TripleOrFlip.T^[5] 1 = 1",
       "TripleOrFlip.fiveCycle_nodup": "TripleOrFlip.fiveCycle.Nodup",
       "TripleOrFlip.card_posRatsLeHeight": "∀ {H : ℕ}, 1 ≤ H → (TripleOrFlip.posRatsLeHeight H).card = 2 * ∑ h ∈ Finset.Icc 1 H, h.totient - 1",
+      "TripleOrFlip.xStar_real_two_cycle": "0 < TripleOrFlip.xStar ∧ TripleOrFlip.xStar < 1 ∧ 1 < 3 * TripleOrFlip.xStar ∧ TripleOrFlip.T_real TripleOrFlip.xStar = 3 * TripleOrFlip.xStar ∧ TripleOrFlip.T_real (3 * TripleOrFlip.xStar) = TripleOrFlip.xStar",
       "TripleOrFlip.T_real_two_cycle_xStar": "TripleOrFlip.T_real^[2] TripleOrFlip.xStar = TripleOrFlip.xStar",
       "TripleOrFlip.hasDerivAt_BA_xStar": "HasDerivAt (fun (x : ℝ) => TripleOrFlip.B_real (TripleOrFlip.A_real x)) (-(7 + √13) / 6) TripleOrFlip.xStar",
+      "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one": "HasDerivAt (fun (x : ℝ) => TripleOrFlip.B_real (TripleOrFlip.A_real x)) (-(7 + √13) / 6) TripleOrFlip.xStar ∧ -(7 + √13) / 6 < -1",
       "TripleOrFlip.matBA_eigenvector_xStar": "!![0, 1; 3, -1].mulVec ![TripleOrFlip.xStar, 1] = (1 / TripleOrFlip.xStar) • ![TripleOrFlip.xStar, 1]",
       "TripleOrFlip.siblingT_fiveCycle": "TripleOrFlip.siblingT 1 = 2 ∧ TripleOrFlip.siblingT 2 = 1 / 3 ∧ TripleOrFlip.siblingT (1 / 3) = 2 / 3 ∧ TripleOrFlip.siblingT (2 / 3) = 4 / 3 ∧ TripleOrFlip.siblingT (4 / 3) = 1",
       "TripleOrFlip.siblingT_fiveCycle_closes": "TripleOrFlip.siblingT^[5] 1 = 1",
@@ -2629,9 +2741,12 @@
       "TripleOrFlip.det_matB_pow_mul_matA_pow": "c2d7a795a29998589c107c0482b5de3d367889cac319b6b6af72d1aa632353f8",
       "TripleOrFlip.int_eigenvalues_of_rat_fixed_point": "ebeb3209a95bb75ef341c3552231beb3ffbcfeb2ef4b16b6848807485ced7582",
       "TripleOrFlip.no_rat_fixed_point_Bn_Am": "b02aad923316c77ea29ae0376671621e0d8a1a175875e7283f0fb4920f1016de",
+      "TripleOrFlip.no_one_circuit_cycle": "a1b25bd1da62f914ff6c75f48134bb12eca56dbcbc2bc7f325c8a04005949a6f",
       "TripleOrFlip.cycle_has_two_circuits": "c429d2b7cdcf4776c21b481fbf157c2d2b15df0f3ae93bf438230235960aae62",
       "TripleOrFlip.fiveCycle_is_two_circuit": "564842700047bc049dd7b59f92ded0c5260c6ea4154c2a70b8a855a179089bb0",
       "TripleOrFlip.T2_reaches_one": "ef3d89a22a19904eec90a1dd138b57e62388385905ae084d3b74b3d3e8e7ec2f",
+      "TripleOrFlip.T2_one": "1f8b6ce31fb8c55c6a2ae7fb82beb64dc34ae1b7baa074e4a3b9c3b5301ff621",
+      "TripleOrFlip.T2_two": "eff3b791a84dd3631ac1d15487754663c8418eb5ca51aba80f3262a684970f61",
       "TripleOrFlip.T2_two_cycle_closes": "12866b594ea2b34a410740c2024475e5a87483bde8353c47119ac990d1750053",
       "TripleOrFlip.T2_unique_cycle": "e7cfdcc3894e2c5fc38538755c1418686c1c3f11ab69146aaea816b7be437f77",
       "TripleOrFlip.T2_height_bound": "93446fa69dc3a15758a529162487f02d928ce5497e84f59898b3e982b531e65d",
@@ -2645,11 +2760,18 @@
       "TripleOrFlip.javaheriThetaNonneg_fixes_zero": "3d8fac27287c1ba3d689c2d75ed9aba65c746dea6f0edd0d1bdb717aa6856343",
       "TripleOrFlip.card_preimage_javaheriTheta": "03bb304916142038363632c1bf8978a6a2891f78be30b24db64d6d2f31a408c4",
       "TripleOrFlip.not_conjugate_javaheriTheta": "86870e42d27366c72a214cf313532c3c4b32579e2cebdb0c95a0b047f1993b31",
+      "TripleOrFlip.T_one": "303e03b6fcc6c71b9a375fe227acd1277045bce8e5de496cf9025652abb8ba38",
+      "TripleOrFlip.T_three": "adea69324bb5367b8f13d9a6a2a3a4858ad37d347b931ab72a67accdfcf2ec6f",
+      "TripleOrFlip.T_half": "dee3945c788abc256e1459bd18aca98ac6b24b39bae2e0026c1716cef613036a",
+      "TripleOrFlip.T_three_halves": "3b7642be866896fbe006077d393bfc2c96198a72559f93b1abbd0a213f6db831",
+      "TripleOrFlip.T_two": "f5be15333087825d6cdd13a4fdbe5a26966d8b54660a4de1a52fcffcb1b226f8",
       "TripleOrFlip.T_fiveCycle_closes": "be6680d993547a76db2f2288cfc3cba3e659230c272a92538ea03d4bba2f84cd",
       "TripleOrFlip.fiveCycle_nodup": "3f381451cc112d861cd8ac10034ac9ba274cdd7f5e8a02dbf974f8c037c53e3d",
       "TripleOrFlip.card_posRatsLeHeight": "b4429e3a20f4f20dd10f45b738abf6450766cb8bd6c40e0b5144e4205702fecb",
+      "TripleOrFlip.xStar_real_two_cycle": "9d462f8ae180023cd4908504df5c85b4256f9602b4dff30d7fe6376cba13f48a",
       "TripleOrFlip.T_real_two_cycle_xStar": "156aaeb26783369be104b34cd8ea9444f5f86cad240197c8137ebdfd2ed6d332",
       "TripleOrFlip.hasDerivAt_BA_xStar": "6073bf8584815535f834314a64e07401707ad04fb1290a384609722b3d0f1af7",
+      "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one": "822eb7f24a5c656fa40412932783e98339a2f94cc2d3e2776fb24c45a51b56cc",
       "TripleOrFlip.matBA_eigenvector_xStar": "aca0a2e1e9c568f1d7bd976dd88910d81be9b7edbf9c2be2fac55096eb0c7298",
       "TripleOrFlip.siblingT_fiveCycle": "ff517663be0eeefcfee02e8916d232a1be459f8354210071725a318ae826999a",
       "TripleOrFlip.siblingT_fiveCycle_closes": "31c7a0e1d02f771cb13edee491bcd92dc115e92e4476dea91725d8f33a288824",
@@ -2688,9 +2810,12 @@
       "TripleOrFlip.det_matB_pow_mul_matA_pow": 2,
       "TripleOrFlip.int_eigenvalues_of_rat_fixed_point": 3,
       "TripleOrFlip.no_rat_fixed_point_Bn_Am": 5,
+      "TripleOrFlip.no_one_circuit_cycle": 7,
       "TripleOrFlip.cycle_has_two_circuits": 5,
       "TripleOrFlip.fiveCycle_is_two_circuit": 0,
       "TripleOrFlip.T2_reaches_one": 2,
+      "TripleOrFlip.T2_one": 0,
+      "TripleOrFlip.T2_two": 0,
       "TripleOrFlip.T2_two_cycle_closes": 0,
       "TripleOrFlip.T2_unique_cycle": 5,
       "TripleOrFlip.T2_height_bound": 4,
@@ -2704,11 +2829,18 @@
       "TripleOrFlip.javaheriThetaNonneg_fixes_zero": 0,
       "TripleOrFlip.card_preimage_javaheriTheta": 1,
       "TripleOrFlip.not_conjugate_javaheriTheta": 0,
+      "TripleOrFlip.T_one": 0,
+      "TripleOrFlip.T_three": 0,
+      "TripleOrFlip.T_half": 0,
+      "TripleOrFlip.T_three_halves": 0,
+      "TripleOrFlip.T_two": 0,
       "TripleOrFlip.T_fiveCycle_closes": 0,
       "TripleOrFlip.fiveCycle_nodup": 0,
       "TripleOrFlip.card_posRatsLeHeight": 2,
+      "TripleOrFlip.xStar_real_two_cycle": 0,
       "TripleOrFlip.T_real_two_cycle_xStar": 0,
       "TripleOrFlip.hasDerivAt_BA_xStar": 0,
+      "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one": 0,
       "TripleOrFlip.matBA_eigenvector_xStar": 0,
       "TripleOrFlip.siblingT_fiveCycle": 0,
       "TripleOrFlip.siblingT_fiveCycle_closes": 0,
@@ -2726,6 +2858,75 @@
       "TripleOrFlip.T4_extra_40_cycle_2216_919": 0,
       "TripleOrFlip.T4_record_climber_82_457": 0,
       "TripleOrFlip.mut2_extra_26_cycle_25_41": 0
+    },
+    "witness_coverage": {
+      "TripleOrFlip.Tk_pos": "required",
+      "TripleOrFlip.mem_preimagesTPos": "required",
+      "TripleOrFlip.javaheriPhi_nonneg": "required",
+      "TripleOrFlip.mem_preimagesJavaheri": "required",
+      "TripleOrFlip.B_num_den": "required",
+      "TripleOrFlip.B_coprime": "required",
+      "TripleOrFlip.flip_height_descent": "required",
+      "TripleOrFlip.flip_finite_return": "required",
+      "TripleOrFlip.no_rational_infinite_flip_orbit": "required",
+      "TripleOrFlip.irrational_phi": "inapplicable",
+      "TripleOrFlip.real_infinite_flip_orbit_iff_phi": "required",
+      "TripleOrFlip.isCanonicalCF_contFrac": "inapplicable",
+      "TripleOrFlip.evalCF_contFrac": "required",
+      "TripleOrFlip.flip_cf_shift": "required",
+      "TripleOrFlip.matB_pow": "required",
+      "TripleOrFlip.trace_matB_pow_mul_matA_pow": "required",
+      "TripleOrFlip.det_matB_pow_mul_matA_pow": "inapplicable",
+      "TripleOrFlip.int_eigenvalues_of_rat_fixed_point": "required",
+      "TripleOrFlip.no_rat_fixed_point_Bn_Am": "required",
+      "TripleOrFlip.no_one_circuit_cycle": "required",
+      "TripleOrFlip.cycle_has_two_circuits": "required",
+      "TripleOrFlip.fiveCycle_is_two_circuit": "inapplicable",
+      "TripleOrFlip.T2_reaches_one": "required",
+      "TripleOrFlip.T2_one": "inapplicable",
+      "TripleOrFlip.T2_two": "inapplicable",
+      "TripleOrFlip.T2_two_cycle_closes": "inapplicable",
+      "TripleOrFlip.T2_unique_cycle": "required",
+      "TripleOrFlip.T2_height_bound": "required",
+      "TripleOrFlip.T2_tightness_249_499": "inapplicable",
+      "TripleOrFlip.card_preimage_TPos_le_three": "required",
+      "TripleOrFlip.card_preimage_TPos_gt_three": "required",
+      "TripleOrFlip.T_no_fixed_point": "required",
+      "TripleOrFlip.javaheriPhiNonneg_fixes_zero": "required",
+      "TripleOrFlip.card_preimage_javaheriPhi": "required",
+      "TripleOrFlip.not_conjugate_javaheriPhi": "required",
+      "TripleOrFlip.javaheriThetaNonneg_fixes_zero": "inapplicable",
+      "TripleOrFlip.card_preimage_javaheriTheta": "required",
+      "TripleOrFlip.not_conjugate_javaheriTheta": "inapplicable",
+      "TripleOrFlip.T_one": "inapplicable",
+      "TripleOrFlip.T_three": "inapplicable",
+      "TripleOrFlip.T_half": "inapplicable",
+      "TripleOrFlip.T_three_halves": "inapplicable",
+      "TripleOrFlip.T_two": "inapplicable",
+      "TripleOrFlip.T_fiveCycle_closes": "inapplicable",
+      "TripleOrFlip.fiveCycle_nodup": "inapplicable",
+      "TripleOrFlip.card_posRatsLeHeight": "required",
+      "TripleOrFlip.xStar_real_two_cycle": "inapplicable",
+      "TripleOrFlip.T_real_two_cycle_xStar": "inapplicable",
+      "TripleOrFlip.hasDerivAt_BA_xStar": "inapplicable",
+      "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one": "inapplicable",
+      "TripleOrFlip.matBA_eigenvector_xStar": "inapplicable",
+      "TripleOrFlip.siblingT_fiveCycle": "inapplicable",
+      "TripleOrFlip.siblingT_fiveCycle_closes": "inapplicable",
+      "TripleOrFlip.siblingFiveCycle_nodup": "inapplicable",
+      "TripleOrFlip.conjecture6_iff_bounded_and_unique_cycle": "inapplicable",
+      "TripleOrFlip.unique_cycle_len_le_20": "required",
+      "TripleOrFlip.worked_orbit_4_7": "inapplicable",
+      "TripleOrFlip.worked_orbit_2_7": "inapplicable",
+      "TripleOrFlip.worked_orbit_5": "inapplicable",
+      "TripleOrFlip.worked_orbit_1189_1549": "inapplicable",
+      "TripleOrFlip.record_orbit_40_469": "inapplicable",
+      "TripleOrFlip.record_orbit_901_864": "inapplicable",
+      "TripleOrFlip.T4_seven_cycle": "inapplicable",
+      "TripleOrFlip.T4_extra_40_cycle_203_605": "inapplicable",
+      "TripleOrFlip.T4_extra_40_cycle_2216_919": "inapplicable",
+      "TripleOrFlip.T4_record_climber_82_457": "inapplicable",
+      "TripleOrFlip.mut2_extra_26_cycle_25_41": "inapplicable"
     },
     "nonvacuity": {
       "TripleOrFlip.Tk_pos": "∃ (k : ℕ) (_ : 1 ≤ k) (x : ℚ) (_ : 0 < x), True",
@@ -2747,9 +2948,12 @@
       "TripleOrFlip.det_matB_pow_mul_matA_pow": "∃ (m : ℕ) (n : ℕ), True",
       "TripleOrFlip.int_eigenvalues_of_rat_fixed_point": "∃ (M : Matrix (Fin 2) (Fin 2) ℤ) (x : ℚ) (_ : ↑(M 0 0) * x + ↑(M 0 1) = x * (↑(M 1 0) * x + ↑(M 1 1))), True",
       "TripleOrFlip.no_rat_fixed_point_Bn_Am": "∃ (m : ℕ) (n : ℕ) (_ : 1 ≤ m) (_ : 1 ≤ n) (x : ℚ), True",
+      "TripleOrFlip.no_one_circuit_cycle": "∃ (x : ℚ) (m : ℕ) (n : ℕ) (_ : 1 ≤ m) (_ : 1 ≤ n) (_ : TripleOrFlip.T^[m + n] x = x) (_ : ∀ i < m, TripleOrFlip.T^[i] x ≤ 1), True",
       "TripleOrFlip.cycle_has_two_circuits": "∃ (x : ℚ) (_ : 0 < x) (L : ℕ) (_ : 1 ≤ L) (_ : TripleOrFlip.T^[L] x = x), True",
       "TripleOrFlip.fiveCycle_is_two_circuit": "True",
       "TripleOrFlip.T2_reaches_one": "∃ (x : ℚ) (_ : 0 < x), True",
+      "TripleOrFlip.T2_one": "True",
+      "TripleOrFlip.T2_two": "True",
       "TripleOrFlip.T2_two_cycle_closes": "True",
       "TripleOrFlip.T2_unique_cycle": "∃ (x : ℚ) (_ : 0 < x) (L : ℕ) (_ : 1 ≤ L) (_ : TripleOrFlip.T2^[L] x = x), True",
       "TripleOrFlip.T2_height_bound": "∃ (x : ℚ) (_ : 0 < x) (_ : x ≠ 1) (t : ℕ), True",
@@ -2763,11 +2967,18 @@
       "TripleOrFlip.javaheriThetaNonneg_fixes_zero": "True",
       "TripleOrFlip.card_preimage_javaheriTheta": "∃ (y : TripleOrFlip.NonnegRat), True",
       "TripleOrFlip.not_conjugate_javaheriTheta": "True",
+      "TripleOrFlip.T_one": "True",
+      "TripleOrFlip.T_three": "True",
+      "TripleOrFlip.T_half": "True",
+      "TripleOrFlip.T_three_halves": "True",
+      "TripleOrFlip.T_two": "True",
       "TripleOrFlip.T_fiveCycle_closes": "True",
       "TripleOrFlip.fiveCycle_nodup": "True",
       "TripleOrFlip.card_posRatsLeHeight": "∃ (H : ℕ) (_ : 1 ≤ H), True",
+      "TripleOrFlip.xStar_real_two_cycle": "True",
       "TripleOrFlip.T_real_two_cycle_xStar": "True",
       "TripleOrFlip.hasDerivAt_BA_xStar": "True",
+      "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one": "True",
       "TripleOrFlip.matBA_eigenvector_xStar": "True",
       "TripleOrFlip.siblingT_fiveCycle": "True",
       "TripleOrFlip.siblingT_fiveCycle_closes": "True",
@@ -2804,12 +3015,14 @@
       "TripleOrFlip.T2_height_bound": [
         "TripleOrFlipSanity.T2_height_bound_nonvacuous"
       ],
+      "TripleOrFlip.T2_one": [],
       "TripleOrFlip.T2_reaches_one": [
         "TripleOrFlipSanity.T2_reaches_one_nonvacuous",
         "TripleOrFlipSanity.T_no_fixed_point_nonvacuous",
         "TripleOrFlipSanity.evalCF_contFrac_nonvacuous"
       ],
       "TripleOrFlip.T2_tightness_249_499": [],
+      "TripleOrFlip.T2_two": [],
       "TripleOrFlip.T2_two_cycle_closes": [],
       "TripleOrFlip.T2_unique_cycle": [
         "TripleOrFlipSanity.T2_unique_cycle_nonvacuous"
@@ -2819,12 +3032,17 @@
       "TripleOrFlip.T4_record_climber_82_457": [],
       "TripleOrFlip.T4_seven_cycle": [],
       "TripleOrFlip.T_fiveCycle_closes": [],
+      "TripleOrFlip.T_half": [],
       "TripleOrFlip.T_no_fixed_point": [
         "TripleOrFlipSanity.T2_reaches_one_nonvacuous",
         "TripleOrFlipSanity.T_no_fixed_point_nonvacuous",
         "TripleOrFlipSanity.evalCF_contFrac_nonvacuous"
       ],
+      "TripleOrFlip.T_one": [],
       "TripleOrFlip.T_real_two_cycle_xStar": [],
+      "TripleOrFlip.T_three": [],
+      "TripleOrFlip.T_three_halves": [],
+      "TripleOrFlip.T_two": [],
       "TripleOrFlip.Tk_pos": [
         "TripleOrFlipSanity.Tk_pos_nonvacuous"
       ],
@@ -2848,9 +3066,7 @@
       "TripleOrFlip.cycle_has_two_circuits": [
         "TripleOrFlipSanity.cycle_has_two_circuits_nonvacuous"
       ],
-      "TripleOrFlip.det_matB_pow_mul_matA_pow": [
-        "TripleOrFlipSanity.det_matB_pow_mul_matA_pow_nonvacuous"
-      ],
+      "TripleOrFlip.det_matB_pow_mul_matA_pow": [],
       "TripleOrFlip.evalCF_contFrac": [
         "TripleOrFlipSanity.T2_reaches_one_nonvacuous",
         "TripleOrFlipSanity.T_no_fixed_point_nonvacuous",
@@ -2876,13 +3092,12 @@
         "TripleOrFlipSanity.no_rational_infinite_flip_orbit_nonvacuous"
       ],
       "TripleOrFlip.hasDerivAt_BA_xStar": [],
+      "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one": [],
       "TripleOrFlip.int_eigenvalues_of_rat_fixed_point": [
         "TripleOrFlipSanity.int_eigenvalues_of_rat_fixed_point_nonvacuous"
       ],
       "TripleOrFlip.irrational_phi": [],
-      "TripleOrFlip.isCanonicalCF_contFrac": [
-        "TripleOrFlipSanity.isCanonicalCF_contFrac_nonvacuous"
-      ],
+      "TripleOrFlip.isCanonicalCF_contFrac": [],
       "TripleOrFlip.javaheriPhiNonneg_fixes_zero": [
         "TripleOrFlipSanity.javaheriPhiNonneg_fixes_zero_nonvacuous",
         "TripleOrFlipSanity.not_conjugate_javaheriPhi_nonvacuous"
@@ -2903,6 +3118,9 @@
         "TripleOrFlipSanity.mem_preimagesTPos_nonvacuous"
       ],
       "TripleOrFlip.mut2_extra_26_cycle_25_41": [],
+      "TripleOrFlip.no_one_circuit_cycle": [
+        "TripleOrFlipSanity.no_one_circuit_cycle_nonvacuous"
+      ],
       "TripleOrFlip.no_rat_fixed_point_Bn_Am": [
         "TripleOrFlipSanity.no_rat_fixed_point_Bn_Am_nonvacuous"
       ],
@@ -2935,7 +3153,8 @@
       "TripleOrFlip.worked_orbit_1189_1549": [],
       "TripleOrFlip.worked_orbit_2_7": [],
       "TripleOrFlip.worked_orbit_4_7": [],
-      "TripleOrFlip.worked_orbit_5": []
+      "TripleOrFlip.worked_orbit_5": [],
+      "TripleOrFlip.xStar_real_two_cycle": []
     },
     "surface": [
       "TripleOrFlip.Tk",
@@ -2978,8 +3197,8 @@
       "TripleOrFlip.javaheriThetaNonneg",
       "TripleOrFlip.fiveCycle",
       "TripleOrFlip.posRatsLeHeight",
-      "TripleOrFlip.xStar",
       "TripleOrFlip.T_real",
+      "TripleOrFlip.xStar",
       "TripleOrFlip.A_real",
       "TripleOrFlip.siblingT",
       "TripleOrFlip.siblingFiveCycle",
@@ -3023,8 +3242,8 @@
       "TripleOrFlip.javaheriThetaNonneg",
       "TripleOrFlip.fiveCycle",
       "TripleOrFlip.posRatsLeHeight",
-      "TripleOrFlip.xStar",
       "TripleOrFlip.T_real",
+      "TripleOrFlip.xStar",
       "TripleOrFlip.A_real",
       "TripleOrFlip.siblingT",
       "TripleOrFlip.siblingFiveCycle",
@@ -3155,10 +3374,43 @@
         "file": "Challenge",
         "line": null,
         "kind": "division_operator",
+        "declaration": "TripleOrFlip.T_half",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
         "declaration": "TripleOrFlip.T_real",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "TripleOrFlip.T_three",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "TripleOrFlip.T_three_halves",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
         ],
         "source": "kernel"
       },
@@ -3306,6 +3558,27 @@
         "line": null,
         "kind": "junk_value_api",
         "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
+        "details": [
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
         "details": [
           "Real.sqrt"
         ],
@@ -3713,23 +3986,6 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TripleOrFlip.NonnegRat",
-          "TripleOrFlip.preimagesJavaheri",
-          "TripleOrFlip.javaheriPre1",
-          "TripleOrFlip.javaheriPre2"
-        ],
-        "name": "TripleOrFlip.preimagesJavaheri.eq_1",
-        "statement": "∀ (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (y : TripleOrFlip.NonnegRat), TripleOrFlip.preimagesJavaheri a b ha hb y = {TripleOrFlip.javaheriPre1 a ha y, TripleOrFlip.javaheriPre2 b hb y}"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "TripleOrFlip.siblingFiveCycle"
@@ -3878,6 +4134,20 @@
         ],
         "name": "TripleOrFlipSanity.aReal_neg",
         "statement": "TripleOrFlip.A_real 2 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TripleOrFlip.T"
+        ],
+        "name": "TripleOrFlipSanity.no_one_circuit_cycle_nonvacuous",
+        "statement": "∃ (x : ℚ) (m : ℕ) (n : ℕ) (_ : 1 ≤ m) (_ : 1 ≤ n) (_ : TripleOrFlip.T^[m + n] x = x) (_ : ∀ i < m, TripleOrFlip.T^[i] x ≤ 1), True"
       },
       {
         "axioms": [
@@ -5234,13 +5504,93 @@
         "name": "TripleOrFlipSanity.preimagesTPos_affirm",
         "statement": "(TripleOrFlip.preimagesTPos ⟨3, TripleOrFlipSanity.preA_affirm._proof_1⟩).card = 2"
       }
-    ]
-  },
-  "reader_copy_rewrites": {
-    "lake-manifest.json": {
-      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
-      "reader_sha256": "bb3abdc309889d0ceac8513092fb90bbf034efe371290930d54dc6bb51a931a3",
-      "reason": "manifest-name-sync"
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "TripleOrFlipSanity.A_affirm",
+        "TripleOrFlipSanity.B_affirm",
+        "TripleOrFlipSanity.T_affirm",
+        "TripleOrFlipSanity.Tk_affirm",
+        "TripleOrFlipSanity.aReal_affirm",
+        "TripleOrFlipSanity.abTransitions_affirm",
+        "TripleOrFlipSanity.bReal_affirm",
+        "TripleOrFlipSanity.baTransitions_affirm",
+        "TripleOrFlipSanity.branchOf_affirm",
+        "TripleOrFlipSanity.conjecture6_affirm",
+        "TripleOrFlipSanity.contFracAux_affirm",
+        "TripleOrFlipSanity.contFrac_affirm",
+        "TripleOrFlipSanity.evalCF_affirm",
+        "TripleOrFlipSanity.fiveCycleFinset_affirm",
+        "TripleOrFlipSanity.fiveCycle_affirm",
+        "TripleOrFlipSanity.height_affirm",
+        "TripleOrFlipSanity.isCanonicalCF_affirm",
+        "TripleOrFlipSanity.isCanonicalTail_affirm",
+        "TripleOrFlipSanity.javaheriPhiNonneg_affirm",
+        "TripleOrFlipSanity.javaheriPhi_affirm",
+        "TripleOrFlipSanity.javaheriPre1_affirm",
+        "TripleOrFlipSanity.javaheriPre2_affirm",
+        "TripleOrFlipSanity.javaheriThetaNonneg_affirm",
+        "TripleOrFlipSanity.matA_affirm",
+        "TripleOrFlipSanity.matB_affirm",
+        "TripleOrFlipSanity.mut2_affirm",
+        "TripleOrFlipSanity.phi_affirm",
+        "TripleOrFlipSanity.posRatsLeHeight_affirm",
+        "TripleOrFlipSanity.preA_affirm",
+        "TripleOrFlipSanity.preB_affirm",
+        "TripleOrFlipSanity.preimagesJavaheri_affirm",
+        "TripleOrFlipSanity.preimagesTPos_affirm",
+        "TripleOrFlipSanity.siblingFiveCycle_affirm",
+        "TripleOrFlipSanity.siblingT_affirm",
+        "TripleOrFlipSanity.t2_affirm",
+        "TripleOrFlipSanity.t4_affirm",
+        "TripleOrFlipSanity.tPos_affirm",
+        "TripleOrFlipSanity.tReal_affirm",
+        "TripleOrFlipSanity.tkPos_affirm",
+        "TripleOrFlipSanity.xStar_affirm"
+      ],
+      "negative": [
+        "TripleOrFlipSanity.A_neg",
+        "TripleOrFlipSanity.B_neg",
+        "TripleOrFlipSanity.T_neg",
+        "TripleOrFlipSanity.Tk_neg",
+        "TripleOrFlipSanity.aReal_neg",
+        "TripleOrFlipSanity.abTransitions_neg",
+        "TripleOrFlipSanity.bReal_neg",
+        "TripleOrFlipSanity.baTransitions_neg",
+        "TripleOrFlipSanity.branchOf_neg",
+        "TripleOrFlipSanity.conjecture6_neg",
+        "TripleOrFlipSanity.contFracAux_neg",
+        "TripleOrFlipSanity.contFrac_neg",
+        "TripleOrFlipSanity.evalCF_neg",
+        "TripleOrFlipSanity.fiveCycleFinset_neg",
+        "TripleOrFlipSanity.fiveCycle_neg",
+        "TripleOrFlipSanity.height_neg",
+        "TripleOrFlipSanity.isCanonicalCF_neg",
+        "TripleOrFlipSanity.isCanonicalTail_neg",
+        "TripleOrFlipSanity.javaheriPhiNonneg_neg",
+        "TripleOrFlipSanity.javaheriPhi_neg",
+        "TripleOrFlipSanity.javaheriPre1_neg",
+        "TripleOrFlipSanity.javaheriPre2_neg",
+        "TripleOrFlipSanity.javaheriThetaNonneg_neg",
+        "TripleOrFlipSanity.matA_neg",
+        "TripleOrFlipSanity.matB_neg",
+        "TripleOrFlipSanity.mut2_neg",
+        "TripleOrFlipSanity.phi_neg",
+        "TripleOrFlipSanity.posRatsLeHeight_neg",
+        "TripleOrFlipSanity.preA_neg",
+        "TripleOrFlipSanity.preB_neg",
+        "TripleOrFlipSanity.preimagesJavaheri_neg",
+        "TripleOrFlipSanity.preimagesTPos_neg",
+        "TripleOrFlipSanity.siblingFiveCycle_neg",
+        "TripleOrFlipSanity.siblingT_neg",
+        "TripleOrFlipSanity.t2_neg",
+        "TripleOrFlipSanity.t4_neg",
+        "TripleOrFlipSanity.tPos_neg",
+        "TripleOrFlipSanity.tReal_neg",
+        "TripleOrFlipSanity.threshold_mutant_rejected",
+        "TripleOrFlipSanity.tkPos_neg",
+        "TripleOrFlipSanity.xStar_neg"
+      ]
     }
   }
 }

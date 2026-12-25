@@ -8,15 +8,16 @@ module
 
 public import TripleOrFlip
 
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
 
 /-!
 # Definition Calibration and Hypothesis-Satisfiability Witnesses for `TripleOrFlip`
 
 Provides affirmative and negative calibration tests for every public definition in
-`Challenge.lean`, a boundary-threshold mutant check, and exact kernel-bound
-hypothesis-satisfiability witnesses (`*_nonvacuous`) for all 31 binder-bearing theorems
-(27 compared + 4 well-definedness helpers) in `Challenge.lean`.
+`Challenge.lean`, a boundary-threshold mutant check, and `*_nonvacuous`
+witnesses for 32 binder-bearing theorems (28 compared + 4 well-definedness helpers) in
+`Challenge.lean`. For `no_one_circuit_cycle` the witness covers the hypotheses preceding the
+impossible final `B`-run.
 -/
 
 @[expose] public section
@@ -222,7 +223,8 @@ theorem threshold_mutant_rejected :
   rw [T_one]
   norm_num
 
-/-! ### Hypothesis-satisfiability witnesses for all 31 binder-bearing theorems in `Challenge.lean` -/
+/-! ### Hypothesis-satisfiability witnesses for 32 binder-bearing theorems in `Challenge.lean`
+(for `no_one_circuit_cycle`, all hypotheses except the final `B`-run) -/
 
 theorem Tk_pos_nonvacuous :
     ∃ (k : ℕ), ∃ (_ : 1 ≤ k), ∃ (x : ℚ), ∃ (_ : 0 < x), True :=
@@ -284,6 +286,17 @@ theorem int_eigenvalues_of_rat_fixed_point_nonvacuous :
 theorem no_rat_fixed_point_Bn_Am_nonvacuous :
     ∃ (m n : ℕ), ∃ (_ : 1 ≤ m), ∃ (_ : 1 ≤ n), ∃ (_x : ℚ), True :=
   ⟨1, 1, le_rfl, le_rfl, 1, trivial⟩
+
+/-- `no_one_circuit_cycle` concludes `False`, so its final hypothesis `hB` is the negated
+claim; the remaining hypotheses hold on the 5-cycle with `x = 1`, `m = 1`, `n = 4`. -/
+theorem no_one_circuit_cycle_nonvacuous :
+    ∃ (x : ℚ) (m n : ℕ), ∃ (_ : 1 ≤ m), ∃ (_ : 1 ≤ n), ∃ (_ : T^[m + n] x = x),
+      ∃ (_ : ∀ i < m, T^[i] x ≤ 1), True :=
+  ⟨1, 1, 4, le_rfl, by norm_num, T_fiveCycle_closes,
+    fun i hi => by
+      obtain rfl : i = 0 := by omega
+      exact le_rfl,
+    trivial⟩
 
 theorem cycle_has_two_circuits_nonvacuous :
     ∃ (x : ℚ), ∃ (_ : 0 < x), ∃ (L : ℕ), ∃ (_ : 1 ≤ L), ∃ (_ : T^[L] x = x), True :=

@@ -10,15 +10,16 @@ public import TripleOrFlip
 /-!
 # Axiom Verification Audit for `TripleOrFlip`
 
-Prints the Lean 4 kernel axioms used by the 203 explicitly queried public
-theorems and lemmas of `TripleOrFlip` (excluding the compiler-generated
+Prints the Lean 4 kernel axioms used by the 210 explicitly queried public
+theorems and lemmas of `TripleOrFlip`, the five paper-level theorems of
+`TripleOrFlip/PaperDraft3.lean` among them (excluding the compiler-generated
 auxiliary equation theorem `TripleOrFlip.preimagesJavaheri.eq_1` and
 `TripleOrFlip/Sanity.lean`). A clean audit must show ONLY Lean's standard
 axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
 `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
 
--- Basic.lean (55 public theorems)
+-- Basic.lean (57 public theorems)
 #print axioms TripleOrFlip.Tk_of_le_one
 #print axioms TripleOrFlip.Tk_of_gt_one
 #print axioms TripleOrFlip.T_of_le_one
@@ -69,6 +70,8 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
 #print axioms TripleOrFlip.xStar_multiplier_eq
 #print axioms TripleOrFlip.xStar_multiplier_lt_neg_one
 #print axioms TripleOrFlip.hasDerivAt_BA_xStar
+#print axioms TripleOrFlip.xStar_real_two_cycle
+#print axioms TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one
 #print axioms TripleOrFlip.inv_xStar_eq
 #print axioms TripleOrFlip.matBA_eigenvector_xStar
 #print axioms TripleOrFlip.siblingT_fiveCycle
@@ -254,3 +257,10 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
 #print axioms TripleOrFlip.inState_foldDfa
 #print axioms TripleOrFlip.leafExcluded_contradiction
 #print axioms TripleOrFlip.unique_cycle_len_le_20
+
+-- PaperDraft3.lean (5 public theorems)
+#print axioms TripleOrFlip.paper_thm1_flip_descent
+#print axioms TripleOrFlip.paper_thm2_no_one_circuit
+#print axioms TripleOrFlip.paper_thm3_k2_convergence
+#print axioms TripleOrFlip.paper_prop4_non_conjugacy
+#print axioms TripleOrFlip.paper_prop5_cycles_and_witnesses

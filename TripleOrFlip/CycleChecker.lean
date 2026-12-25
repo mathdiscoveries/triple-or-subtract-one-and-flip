@@ -20,8 +20,9 @@ Init-only module (zero Mathlib overhead) implementing:
 - Structural binary-search integer square root `isqrtBin` and exact leaf exclusion test
   `leafExcluded` checking `|tr| > |det| + 1`, `disc < 0`, `r^2 < disc < (r + 1)^2`, or the
   sole 5-cycle matrix `ABBAB = [[-3, 2], [12, -5]]`.
-- Pure structural DFS `checkCycles` and its complete soundness theorem `checkCycles_sound`,
-  plus tree-splitting lemma `checkCycles_branch` for heartbeat-clean init-only shards.
+- Pure structural DFS `checkCycles` and its soundness theorem `checkCycles_sound` (for suffixes
+  whose final DFA state meets the closing conditions), plus tree-splitting lemma
+  `checkCycles_branch` for heartbeat-clean init-only shards.
 -/
 
 @[expose] public section
@@ -76,8 +77,9 @@ def leafExcluded (a b c d : Int) (detAbs : Nat) (detPos : Bool) : Bool :=
         let r : Nat := isqrtBin n 31 0 (detAbs + 4)
         r * r < n && n < (r + 1) * (r + 1)
 
-/-- Pure structural DFS checking every DFA-valid suffix of length `rem` ending in `B`
-with no `A`-run exceeding `m0` and at least one `A` if `seen2 = false`. -/
+/-- DFS over length-`rem` suffixes ending in `B`, with `A`-runs of length at most `m0` and
+at least one `A` if `seen2 = false`. The leaf test requires a live final state, equal to `0`
+for `m0 ≥ 2` and different from `5` for `m0 = 1`. -/
 def checkCycles (m0 : Nat) :
     Nat → Nat → Nat → Bool → Int → Int → Int → Int → Nat → Bool → Bool
   | 0, _, _, _, _, _, _, _, _, _ => true
@@ -211,8 +213,8 @@ theorem checkCycles_branch (m0 rem st curA : Nat) (seen2 : Bool)
   · rename_i hge
     exact hB (by omega)
 
-/-- Complete soundness of `checkCycles`: if the pure-kernel DFS returns `true`, then every
-valid suffix itinerary `w` ends in a matrix satisfying `leafExcluded = true`. -/
+/-- If `checkCycles` returns `true`, each `ValidTail` with a live final DFA state satisfying
+the two closing conditions ends in a matrix satisfying `leafExcluded = true`. -/
 theorem checkCycles_sound (m0 : Nat) :
     ∀ (w : List Bool) (st curA : Nat) (seen2 : Bool)
       (a b c d : Int) (detAbs : Nat) (detPos : Bool),

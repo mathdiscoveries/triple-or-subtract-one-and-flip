@@ -7,7 +7,7 @@ module
 
 public import TripleOrFlip.Basic
 
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
 
 /-!
 # Conjecture 6: Global Convergence of `T` and Its Equivalent Characterization
@@ -70,7 +70,8 @@ def Conjecture6 : Prop :=
   ∀ x : PosRat, ∃ t : ℕ, T^[t] x.val = 1
 
 /-- Equivalent dynamical formulation of Conjecture 6:
-every orbit has bounded rational height, and `{1, 3, 1/2, 3/2, 2}` is the unique rational cycle. -/
+each positive rational orbit has bounded height, and every positive rational periodic point
+belongs to `{1, 3, 1/2, 3/2, 2}`. -/
 theorem conjecture6_iff_bounded_and_unique_cycle :
     Conjecture6 ↔
       (∀ x : PosRat, ∃ M : ℕ, ∀ t : ℕ, height (T^[t] x.val) ≤ M) ∧

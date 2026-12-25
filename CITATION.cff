@@ -2,13 +2,13 @@ cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 title: "Structural Bounds and Evidence for the Triple-or-Subtract-One-and-Flip Map (Lean 4 Formalization)"
-abstract: "Pure-kernel Lean 4.35 + Mathlib formalization covering all 5 of 5 proved main results for T(x) = 3x (x <= 1) and 1/(x - 1) (x > 1) on positive rationals (53 compared Lean declarations prepared in comparator.json for Palomar Comparator verification against Challenge.lean on submission—33 structural and real-analytic theorems plus 20 certified concrete rational cycle, orbit, and witness evaluations including 1 negative-mutation control mut2—pending; Solution.lean and the 203 public theorems and lemmas explicitly listed in TripleOrFlip/Verify.lean, or 208 audited declarations in TripleOrFlip/VerifyDraft3.lean including the 5 paper_* bundles, use zero sorry, zero native_decide, and only standard axioms, whereas Challenge.lean intentionally holds 53 sorry placeholders plus 4 proved helper lemmas). Conjecture 6 remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+abstract: "Pure-kernel Lean 4.35 + Mathlib formalization covering all 5 of 5 proved main results for T(x) = 3x (x <= 1) and 1/(x - 1) (x > 1) on positive rationals (63 compared Lean declarations prepared in comparator.json for Palomar Comparator verification against Challenge.lean on submission—36 structural and real-analytic theorems plus 27 certified concrete rational cycle, orbit, and witness evaluations including 1 negative-mutation control mut2—pending; Solution.lean and the 210 public theorems and lemmas explicitly listed in TripleOrFlip/Verify.lean, or 208 audited declarations in TripleOrFlip/VerifyDraft3.lean including the 5 paper_* bundles, use zero sorry, zero native_decide, and only standard axioms, whereas Challenge.lean intentionally holds 63 sorry placeholders plus 4 proved helper lemmas). Conjecture 6 remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
     orcid: "https://orcid.org/0000-0001-6221-9014"
 version: "v3.0.0"
-date-released: "2026-12-09"
+date-released: "2026-12-19"
 license: "Apache-2.0"
 repository-code: "https://github.com/mathdiscoveries/triple-or-subtract-one-and-flip"
 url: "https://mathdiscoveries.org/results/triple-or-subtract-one-and-flip"

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Structural Bounds and Evidence for the Triple-or-Subtract-One-and-Flip Map"
-  description: "Studies T_k(x) = k*x (x <= 1) and 1/(x - 1) (x > 1) on positive rationals, focusing on T = T_3 with canonical 5-cycle 1 -> 3 -> 1/2 -> 3/2 -> 2 -> 1 and lowest-terms height H(p/q) = max(p, q). Proves exact flip height descent H(B(x)) <= H(x) - 1, finite return to (0, 1], real uniqueness and irrationality of the golden ratio, and canonical continued-fraction shift; rules out all rational 1-circuit fixed points B^n(A^m(x)) = x so every cycle switches branches at least twice each way; proves global convergence and sharp height bound 2H(x) - 2 for T_2; establishes in-degree asymmetry and non-conjugacy to Javaheri's maps; and certifies pure-kernel cycle uniqueness through length 20 plus worked orbits and T_4/mut2 controls. Proves 5 of 5 proved main results unconditionally in Lean 4 + Mathlib; Conjecture 6 remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/triple-or-subtract-one-and-flip"
+  description: "Studies T_k(x) = k*x (x <= 1) and 1/(x - 1) (x > 1) on positive rationals, focusing on T = T_3 with canonical 5-cycle 1 -> 3 -> 1/2 -> 3/2 -> 2 -> 1 and lowest-terms height H(p/q) = max(p, q). Proves for rational x > 1 that H(B(x)) <= H(x) - 1 and that consecutive flips return to (0, 1]; proves real uniqueness and irrationality of the golden ratio, and canonical continued-fraction shift; rules out B^n(A^m(x)) = x for m, n >= 1, so every positive rational cycle of T switches branches at least twice each way; proves that every positive rational reaches 1 under T_2 and that starts x != 1 satisfy the sharp orbit height bound 2H(x) - 2; establishes in-degree asymmetry and non-conjugacy to Javaheri's maps; and certifies pure-kernel cycle uniqueness through length 20 plus worked orbits and T_4/mut2 controls. Proves 5 of 5 proved main results unconditionally in Lean 4 + Mathlib; Conjecture 6 remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/triple-or-subtract-one-and-flip"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/triple-or-subtract-one-and-flip"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint. Proves all 5 of 5 proved main results unconditionally in pure-kernel Lean 4 + Mathlib (53 compared Lean declarations in comparator.json covering Theorems 1-3 and Propositions 4-5: 33 structural and real-analytic theorems—29 universally quantified plus 4 irrationality/real-2-cycle theorems at phi and x*—and 20 certified concrete rational cycle, orbit, and witness evaluations including 1 negative-mutation control mut2; 203 public theorems and lemmas explicitly listed in TripleOrFlip/Verify.lean, or 208 audited declarations in TripleOrFlip/VerifyDraft3.lean including the 5 paper_* conjunction bundles). Proposition 7 (hermetic Python height censuses through H <= 500/1,000, L <= 20 check, and controls) and separate earlier C/GMP sweeps through H <= 100,000 and L <= 40 (not replayed locally) are external computations in the companion paper; Conjecture 6 (global convergence to 1) remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint. Proves all 5 of 5 proved main results unconditionally in pure-kernel Lean 4 + Mathlib (63 compared Lean declarations in comparator.json covering Theorems 1-3 and Propositions 4-5: 36 structural and real-analytic theorems—30 universally quantified plus 6 irrationality/real-2-cycle theorems at phi and x*—and 27 certified concrete rational cycle, orbit, and witness evaluations including 1 negative-mutation control mut2; 210 public theorems and lemmas explicitly listed in TripleOrFlip/Verify.lean, or 208 audited declarations in TripleOrFlip/VerifyDraft3.lean including the 5 paper_* conjunction bundles). Proposition 7 (hermetic Python height censuses through H <= 500/1,000, L <= 20 check, and controls) and separate earlier C/GMP sweeps through H <= 100,000 and L <= 40 (not replayed locally) are external computations in the companion paper; Conjecture 6 (every positive rational eventually reaches 1 under T) remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "A Collatz-type conjecture on the set of rational numbers"
     authors:
       - "Mohammad Javaheri"
@@ -111,7 +111,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "All 5 of 5 proved main results (Theorems 1, 2, 3 and Propositions 4, 5) are proved unconditionally in pure-kernel Lean 4.35 + Mathlib (53 compared Lean declarations prepared in comparator.json for Palomar Comparator verification against Challenge.lean on submission: 33 structural and real-analytic theorems—29 universally quantified plus 4 irrationality/real-2-cycle theorems at phi and x*—and 20 certified concrete rational cycle, orbit, and witness evaluations including 1 negative-mutation control mut2; Comparator verification remains pending and no Comparator report is pinned in this package; Solution.lean and the 203 public theorems and lemmas explicitly listed in TripleOrFlip/Verify.lean—208 audited declarations in TripleOrFlip/VerifyDraft3.lean including the 5 paper_* bundles—use zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound], whereas Challenge.lean intentionally contains 53 sorry placeholders for the 53 compared declarations plus 4 proved well-definedness helpers Tk_pos, mem_preimagesTPos, javaheriPhi_nonneg, and mem_preimagesJavaheri per the Comparator interface; TripleOrFlip/Sanity.lean provides separate calibration and hypothesis-satisfiability tests). Conjecture 6 (global convergence to 1) remains open; Proposition 7 (hermetic Python censuses through H <= 500/1,000 and L <= 20) and separate earlier C/GMP sweeps through H <= 100,000 and L <= 40 (not replayed locally) are external computations not formalized in Lean."
+  scope: "All 5 of 5 proved main results (Theorems 1, 2, 3 and Propositions 4, 5, each stated as one theorem `paper_*` in `TripleOrFlip/PaperDraft3.lean`) are proved unconditionally in pure-kernel Lean 4.35 + Mathlib (63 compared Lean declarations prepared in comparator.json for Palomar Comparator verification against Challenge.lean on submission: 36 structural and real-analytic theorems—30 universally quantified plus 6 irrationality/real-2-cycle theorems at phi and x*—and 27 certified concrete rational cycle, orbit, and witness evaluations including 1 negative-mutation control mut2; Comparator verification remains pending and no Comparator report is pinned in this package; Solution.lean and the 210 public theorems and lemmas explicitly listed in TripleOrFlip/Verify.lean—208 audited declarations in TripleOrFlip/VerifyDraft3.lean including the 5 paper_* bundles—use zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound], whereas Challenge.lean intentionally contains 63 sorry placeholders for the 63 compared declarations plus 4 proved well-definedness helpers Tk_pos, mem_preimagesTPos, javaheriPhi_nonneg, and mem_preimagesJavaheri per the Comparator interface; TripleOrFlip/Sanity.lean provides separate calibration and hypothesis-satisfiability tests). Conjecture 6 (every positive rational eventually reaches 1 under T) remains open; Proposition 7 (hermetic Python censuses through H <= 500/1,000 and L <= 20) and separate earlier C/GMP sweeps through H <= 100,000 and L <= 40 (not replayed locally) are external computations not formalized in Lean."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -130,13 +130,13 @@ automation:
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks on Solution.lean and the library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model identities/versions are unrecorded in sanitized reader exports (where models is empty), and raw prompt/session transcripts are not stored in this repository. No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "All 5 of 5 proved main results (Theorems 1, 2, 3 and Propositions 4, 5) are proved unconditionally in Lean 4 with zero external axioms or hypotheses. Conjecture 6 (global convergence to 1) remains open and is stated as Conjecture6 without claiming proof. Proposition 7 (hermetic exact-rational Python height censuses through H <= 500/1,000 and L <= 20 check) and separate earlier C/GMP sweeps through H <= 100,000 and L <= 40 (not replayed locally) are outside Lean 4."
+  divergences: "All 5 of 5 proved main results (Theorems 1, 2, 3 and Propositions 4, 5, each stated as one theorem `paper_*` in `TripleOrFlip/PaperDraft3.lean`) are proved unconditionally in Lean 4 with zero external axioms or hypotheses. Conjecture 6 (every positive rational eventually reaches 1 under T) remains open and is stated as Conjecture6 without claiming proof. Proposition 7 (hermetic exact-rational Python height censuses through H <= 500/1,000 and L <= 20 check) and separate earlier C/GMP sweeps through H <= 100,000 and L <= 40 (not replayed locally) are outside Lean 4."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Locally verified via full-kernel Lean 4.35 build of TripleOrFlip/Verify.lean (203 public theorems and lemmas explicitly listed in TripleOrFlip/Verify.lean, or 208 audited declarations in TripleOrFlip/VerifyDraft3.lean including the 5 paper_* conjunction bundles; 53 compared Lean declarations prepared in comparator.json for Palomar Comparator verification: 33 structural and real-analytic theorems plus 20 certified concrete rational cycle, orbit, and witness evaluations including 1 negative-mutation control mut2; zero sorry in Solution.lean and library modules, zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only; Challenge.lean intentionally contains 53 sorry placeholders for the 53 compared declarations plus 4 proved well-definedness helpers Tk_pos, mem_preimagesTPos, javaheriPhi_nonneg, and mem_preimagesJavaheri per the Palomar Comparator interface). Comparator checking of Solution.lean against Challenge.lean is not evidenced by this package: no Comparator report is pinned here, and Solution.lean and comparator.json are not hashed in TripleOrFlip/receipt.json inputs_sha256. Mechanical Lean checking and automated editorial review in the Palomar submission pipeline are pending submission. Beyond local Lean and axiom checking, an automated statement-fidelity assessment documented in TripleOrFlip/fidelity.json inspected all 53 compared formal declarations and 4 auxiliary well-definedness lemmas in Challenge.lean, all 46 exposed definitions in Challenge.lean, the 31 kernel-bound hypothesis-satisfiability witnesses and affirmative/negative calibration tests in TripleOrFlip/Sanity.lean, and all 56 flagged domain guards and footgun sign-offs (totalized rational/real division, truncating natural subtraction, Real.sqrt, Finset.range, and cyclic modulo indexing) against the 59 catalog claims (53 exact compared declarations—33 structural/real-analytic theorems and 20 certified concrete cycle, orbit, and witness evaluations—covering all 5 proved main results, 4 exact auxiliary helper lemmas, and 2 unformalized claims: conj_global_convergence and prop_external_sweeps), with 0 blocking discrepancies recorded in TripleOrFlip/fidelity.json. No human mathematician has yet refereed the proof."
+  notes: "Locally verified via full-kernel Lean 4.35 build of TripleOrFlip/Verify.lean (210 public theorems and lemmas explicitly listed in TripleOrFlip/Verify.lean, or 208 audited declarations in TripleOrFlip/VerifyDraft3.lean including the 5 paper_* conjunction bundles; 63 compared Lean declarations prepared in comparator.json for Palomar Comparator verification: 36 structural and real-analytic theorems plus 27 certified concrete rational cycle, orbit, and witness evaluations including 1 negative-mutation control mut2; zero sorry in Solution.lean and library modules, zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only; Challenge.lean intentionally contains 63 sorry placeholders for the 63 compared declarations plus 4 proved well-definedness helpers Tk_pos, mem_preimagesTPos, javaheriPhi_nonneg, and mem_preimagesJavaheri per the Palomar Comparator interface). Comparator checking of Solution.lean against Challenge.lean is not evidenced by this package: no Comparator report is pinned here, and Solution.lean and comparator.json are not hashed in TripleOrFlip/receipt.json inputs_sha256. Mechanical Lean checking and automated editorial review in the Palomar submission pipeline are pending submission. Beyond local Lean and axiom checking, an automated statement-fidelity assessment documented in TripleOrFlip/fidelity.json inspected all 63 compared formal declarations and 4 auxiliary well-definedness lemmas in Challenge.lean, all 45 definitions and instances written in Challenge.lean, the 30 kernel-required hypothesis-satisfiability witnesses (32 *_nonvacuous theorems and affirmative/negative calibration tests in TripleOrFlip/Sanity.lean, plus 37 zero-substantive-binder theorems classified inapplicable), and all 61 flagged domain guards and footgun sign-offs (totalized rational/real division, truncating natural subtraction, Real.sqrt, and cyclic modulo indexing) against the 69 catalog claims (63 exact compared declarations—36 structural/real-analytic theorems and 27 certified concrete cycle, orbit, and witness evaluations—covering all 5 proved main results, 4 exact auxiliary helper lemmas, and 2 unformalized claims: conj_global_convergence and prop_external_sweeps), with 0 blocking discrepancies recorded in TripleOrFlip/fidelity.json. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "TripleOrFlip"
@@ -171,12 +171,18 @@ alignment:
       informal: "Theorem 2: integer eigenvalues and, when det(M) != 0, |tr(M)| <= |det(M)| + 1 for 2x2 integer matrices with a rational projective fixed point."
     - name: "no_rat_fixed_point_Bn_Am"
       informal: "Theorem 2: B^n(A^m(x)) != x for all m, n >= 1 and all rational x."
+    - name: "no_one_circuit_cycle"
+      informal: "Theorem 2: T has no rational 1-circuit cycle (m >= 1 consecutive A steps then n >= 1 consecutive B steps)."
     - name: "cycle_has_two_circuits"
       informal: "Theorem 2: every positive rational cycle of T has at least two A -> B and two B -> A transitions."
     - name: "fiveCycle_is_two_circuit"
       informal: "Theorem 2: the canonical 5-cycle attains equality with two A -> B and two B -> A transitions."
     - name: "T2_reaches_one"
       informal: "Theorem 3: every positive rational reaches 1 under the companion map T_2."
+    - name: "T2_one"
+      informal: "Theorem 3: T_2(1) = 2."
+    - name: "T2_two"
+      informal: "Theorem 3: T_2(2) = 1."
     - name: "T2_two_cycle_closes"
       informal: "Theorem 3: T_2^2(1) = 1."
     - name: "T2_unique_cycle"
@@ -196,23 +202,37 @@ alignment:
     - name: "card_preimage_javaheriPhi"
       informal: "Proposition 4(3): Javaheri's phi_{a,b} (a, b > 0) is everywhere 2-to-1 on NonnegRat."
     - name: "not_conjugate_javaheriPhi"
-      informal: "Proposition 4(3): no bijection PosRat <-> NonnegRat conjugates TPos to any phi_{a,b} (a, b > 0)."
+      informal: "Proposition 4(4): no bijection PosRat <-> NonnegRat conjugates TPos to any phi_{a,b} (a, b > 0)."
     - name: "javaheriThetaNonneg_fixes_zero"
       informal: "Proposition 4(3): Javaheri's theta = phi_{3,2} fixes 0 on NonnegRat."
     - name: "card_preimage_javaheriTheta"
       informal: "Proposition 4(3): Javaheri's theta is everywhere 2-to-1 on NonnegRat."
     - name: "not_conjugate_javaheriTheta"
-      informal: "Proposition 4(3): no bijection PosRat <-> NonnegRat conjugates TPos to theta."
+      informal: "Proposition 4(4): no bijection PosRat <-> NonnegRat conjugates TPos to theta."
+    - name: "T_one"
+      informal: "Abstract / Proposition 5(1): T(1) = 3."
+    - name: "T_three"
+      informal: "Abstract / Proposition 5(1): T(3) = 1/2."
+    - name: "T_half"
+      informal: "Abstract / Proposition 5(1): T(1/2) = 3/2."
+    - name: "T_three_halves"
+      informal: "Abstract / Proposition 5(1): T(3/2) = 2."
+    - name: "T_two"
+      informal: "Abstract / Proposition 5(1): T(2) = 1."
     - name: "T_fiveCycle_closes"
       informal: "Proposition 5(1): T^5(1) = 1."
     - name: "fiveCycle_nodup"
       informal: "Proposition 5(1): the 5 states [1, 3, 1/2, 3/2, 2] of the canonical 5-cycle are pairwise distinct."
     - name: "card_posRatsLeHeight"
       informal: "Proposition 5(1): exact count 2 * sum_{h=1}^H phi(h) - 1 of positive rationals of height <= H (H >= 1)."
+    - name: "xStar_real_two_cycle"
+      informal: "Proposition 5(1): 0 < x* < 1, 1 < 3x*, T_real(x*) = 3x*, and T_real(3x*) = x*."
     - name: "T_real_two_cycle_xStar"
       informal: "Proposition 5(1): x* = (1 + sqrt(13))/6 generates a real 2-cycle under T_real."
     - name: "hasDerivAt_BA_xStar"
       informal: "Proposition 5(1): derivative of B_real o A_real at x* is -(7 + sqrt(13))/6."
+    - name: "hasDerivAt_BA_xStar_lt_neg_one"
+      informal: "Proposition 5(1): derivative of B_real o A_real at x* is -(7 + sqrt(13))/6 and -(7 + sqrt(13))/6 < -1."
     - name: "matBA_eigenvector_xStar"
       informal: "Proposition 5(1): projective matrix eigenvector identity at x*."
     - name: "siblingT_fiveCycle"
@@ -222,9 +242,9 @@ alignment:
     - name: "siblingFiveCycle_nodup"
       informal: "Proposition 5(1): the 5 states of siblingFiveCycle are pairwise distinct."
     - name: "conjecture6_iff_bounded_and_unique_cycle"
-      informal: "Proposition 5(2): Conjecture 6 holds iff every orbit has bounded height and {1, 3, 1/2, 3/2, 2} is the unique cycle."
+      informal: "Proposition 5(1): Conjecture 6 holds iff each positive rational orbit has bounded height and every positive rational periodic point belongs to {1, 3, 1/2, 3/2, 2}."
     - name: "unique_cycle_len_le_20"
-      informal: "Proposition 5(4): pure-kernel DFA cycle exclusion proving the 5-cycle unique for all 1 <= L <= 20."
+      informal: "Proposition 5(2): every positive rational x satisfying T^L(x) = x for some 1 <= L <= 20 belongs to the 5-cycle."
     - name: "worked_orbit_4_7"
       informal: "Proposition 5(3): exact orbit, peak height 12, and 1 cancellation for 4/7."
     - name: "worked_orbit_2_7"
@@ -240,12 +260,12 @@ alignment:
     - name: "T4_seven_cycle"
       informal: "Proposition 5(3): exact 7-cycle [1, 4, 1/3, 4/3, 3, 1/2, 2] of T_4."
     - name: "T4_extra_40_cycle_203_605"
-      informal: "Proposition 5(3): exact extra 40-cycle of T_4 at 203/605 avoiding 1 (entered from 50/83 at step 14)."
+      informal: "Proposition 5(3): T_4 returns to 203/605 after 40 steps and its orbit avoids 1 (T_4^14(50/83) = 203/605). That 40 is the least period is checked in Python (Proposition 7(3))."
     - name: "T4_extra_40_cycle_2216_919"
-      informal: "Proposition 5(3): second extra 40-cycle of T_4 at 2216/919 avoiding 1."
+      informal: "Proposition 5(3): T_4 returns to 2216/919 after 40 steps and its orbit avoids 1. The least period is checked in Python (Proposition 7(3))."
     - name: "T4_record_climber_82_457"
       informal: "Proposition 5(3): 82/457 hits a 34-digit height at step 5,943 and reaches 1 at step 12,084 under T_4."
     - name: "mut2_extra_26_cycle_25_41"
-      informal: "Proposition 5(3): negative-mutation control mut2 enters a 26-cycle avoiding 1 from 25/41."
+      informal: "Proposition 5(3): under the negative-mutation control mut2, 25/41 reaches 41/68 in 2 steps, 41/68 returns after 26 steps, and the orbit avoids 1. The least period is checked in Python (Proposition 7(3))."
 
 acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to M. Javaheri (2012, doi:10.1016/j.jnt.2012.05.005, arXiv:1010.3692; 2026, doi:10.1016/j.jnt.2025.11.013, unread), L. Halbeisen and N. Hungerbuhler (1997, doi:10.4064/aa-78-3-227-239, abstract only), M. B. Nathanson (2013, arXiv:1401.0012, abstract only), J. C. Lagarias and A. Weiss (1992, doi:10.1214/aoap/1177005779, abstract only), R. K. Guy (2004, doi:10.1007/978-0-387-26677-0, unread), and J. C. Lagarias (arXiv:math/0309224, arXiv:math/0608208)."

@@ -11,7 +11,16 @@ public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Theorem 2: Non-Existence of Rational One-Circuit Cycles
@@ -26,9 +35,9 @@ Formalizes Theorem 2 (`thm_no_one_circuit`) in full:
 - Complete exclusion of rational fixed points of `B^[n] ∘ A^[m]` for all `m, n ≥ 1` and all
   `x : ℚ` (Case `n ≥ 2`: `|tr M| ≥ 3^m + 2 > 3^m + 1`; Case `n = 1`: `u(u + 1) = 3^m`
   contradicts parity).
-- Full dynamical corollary: `T` has no pure-`A` cycle, no pure-`B` cycle, and no rational
-  1-circuit cycle; every rational cycle of `T` has at least two `A → B` transitions and at
-  least two `B → A` transitions (at least two maximal runs of `A` and two maximal runs of `B`).
+- On positive rationals, `T` has no pure-`A`, pure-`B`, or 1-circuit cycle. Every positive
+  rational periodic orbit has at least two `A → B` and two `B → A` transitions, hence at least
+  two maximal runs of each branch.
 -/
 
 @[expose] public section
@@ -421,7 +430,7 @@ theorem T_iterate_eq_B_iterate {x : ℚ} {n : ℕ} (hB : ∀ j < n, 1 < T^[j] x)
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
       T_of_gt_one (hB n (Nat.lt_succ_self n)), hprev]
 
-/-- No rational cycle of `T` consists purely of `A` steps. -/
+/-- No positive rational cycle of `T` consists purely of `A` steps. -/
 theorem no_pure_A_cycle {x : ℚ} (hx : 0 < x) {L : ℕ} (hL : 1 ≤ L) (hcyc : T^[L] x = x) :
     ∃ i < L, branchOf (T^[i] x) = .B := by
   by_contra h
@@ -440,7 +449,7 @@ theorem no_pure_A_cycle {x : ℚ} (hx : 0 < x) {L : ℕ} (hL : 1 ≤ L) (hcyc : 
     linarith
   nlinarith
 
-/-- No rational cycle of `T` consists purely of `B` steps. -/
+/-- No positive rational cycle of `T` consists purely of `B` steps. -/
 theorem no_pure_B_cycle {x : ℚ} (_hx : 0 < x) {L : ℕ} (hL : 1 ≤ L) (hcyc : T^[L] x = x) :
     ∃ i < L, branchOf (T^[i] x) = .A := by
   by_contra h
@@ -647,7 +656,7 @@ private theorem baTransitions_shift {x : ℚ} {L : ℕ} (hL : 0 < L) (hcyc : T^[
       rw [← Function.iterate_add_apply, iterate_mod_eq hL hcyc ((i + 1) % L + s), h1]
       exact hb.2.2
 
-/-- Theorem 2 (full dynamical corollary): every rational cycle of `T` has at least two
+/-- Theorem 2 (full dynamical corollary): every positive rational cycle of `T` has at least two
 maximal runs of triplings (`A`) and two maximal runs of flips (`B`), i.e., at least two
 `A → B` transitions and at least two `B → A` transitions around the cycle. -/
 theorem cycle_has_two_circuits {x : ℚ} (hx : 0 < x) {L : ℕ} (hL : 1 ≤ L) (hcyc : T^[L] x = x) :

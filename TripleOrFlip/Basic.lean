@@ -11,19 +11,29 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Matrix.Mul
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Rat.Floor
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Core Definitions for the Triple-or-Subtract-One-and-Flip Map
 
 Defines the one-parameter family `Tk k : ℚ → ℚ` (`k * x` for `x ≤ 1`, `1 / (x - 1)` for `x > 1`),
 the main map `T := Tk 3`, the reduced-pair step `stepPair` with coprimality preservation and exact
-agreement with `Tk`, rational height `height`, the exact count `2 * ∑_{h=1}^H φ(h) - 1` of positive
-rationals of height `≤ H`, the closed 5-cycle `1 → 3 → 1/2 → 3/2 → 2 → 1`, the repelling real
-2-cycle `xStar = (1 + √13) / 6` with its derivative and eigenvector identity, and the sibling map
+agreement with `Tk`, rational height `height`, for `H ≥ 1` the exact count
+`2 * ∑_{h=1}^H φ(h) - 1` of positive rationals of height `≤ H`, the closed 5-cycle
+`1 → 3 → 1/2 → 3/2 → 2 → 1`, the repelling real 2-cycle
+`xStar = (1 + √13) / 6` with its derivative and eigenvector identity, and the sibling map
 `x ↦ 2x` (`x ≤ 1`), `1/(3x - 3)` (`x > 1`) with its 5-cycle `1 → 2 → 1/3 → 2/3 → 4/3 → 1`.
 -/
 
@@ -91,7 +101,7 @@ def TkPos (k : ℕ) (hk : 1 ≤ k) (x : PosRat) : PosRat :=
 
 /-- `T` restricted to `PosRat`. -/
 def TPos (x : PosRat) : PosRat :=
-  TkPos 3 (by decide) x
+  TkPos 3 (id (α := 1 ≤ 3) (Nat.le_succ_of_le (Nat.le_succ_of_le Nat.le.refl))) x
 
 theorem TkPos_val (k : ℕ) (hk : 1 ≤ k) (x : PosRat) :
     (TkPos k hk x).val = Tk k x.val := rfl
@@ -409,7 +419,8 @@ private theorem card_posRats_exact_height {h : ℕ} (hh : 2 ≤ h) :
     Finset.card_image_of_injOn hinj1, Finset.card_image_of_injOn hinj2, hphi]
   omega
 
-/-- Exact count of positive rationals of height at most `H`: `2 * ∑_{h=1}^H φ(h) - 1`. -/
+/-- Exact count of positive rationals of height at most `H` (for `H ≥ 1`):
+`2 * ∑_{h=1}^H φ(h) - 1`. -/
 theorem card_posRatsLeHeight {H : ℕ} (hH : 1 ≤ H) :
     (posRatsLeHeight H).card = 2 * (∑ h ∈ Finset.Icc 1 H, Nat.totient h) - 1 := by
   induction H, hH using Nat.le_induction with
@@ -576,6 +587,20 @@ theorem hasDerivAt_BA_xStar :
     simp [B_real, A_real, one_div]
   rw [hfun, ← hval]
   exact hinv
+
+/-- Proposition 5(1): `xStar ∈ (0, 1)`, `3 * xStar > 1`, and `xStar ↔ 3 * xStar` is a
+real 2-cycle of `T_real`. -/
+theorem xStar_real_two_cycle :
+    0 < xStar ∧ xStar < 1 ∧ 1 < 3 * xStar ∧
+      T_real xStar = 3 * xStar ∧ T_real (3 * xStar) = xStar :=
+  ⟨xStar_pos, xStar_lt_one, three_mul_xStar_gt_one, T_real_xStar, T_real_three_xStar⟩
+
+/-- Proposition 5(1): `(B ∘ A)'(xStar) = -(7 + √13) / 6 < -1`, so the real 2-cycle is
+repelling. -/
+theorem hasDerivAt_BA_xStar_lt_neg_one :
+    HasDerivAt (fun x : ℝ => B_real (A_real x)) (-(7 + Real.sqrt 13) / 6) xStar ∧
+      -(7 + Real.sqrt 13) / 6 < -1 :=
+  ⟨hasDerivAt_BA_xStar, xStar_multiplier_lt_neg_one⟩
 
 theorem inv_xStar_eq : 1 / xStar = (Real.sqrt 13 - 1) / 2 := by
   have hx : xStar ≠ 0 := ne_of_gt xStar_pos

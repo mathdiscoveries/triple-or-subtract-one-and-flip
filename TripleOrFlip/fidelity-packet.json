@@ -502,10 +502,34 @@
       "kind": "division_operator"
     },
     {
+      "declaration": "TripleOrFlip.T_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
       "declaration": "TripleOrFlip.T_real",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.T_three",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.T_three_halves",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
       ],
       "kind": "division_operator"
     },
@@ -611,6 +635,21 @@
     },
     {
       "declaration": "TripleOrFlip.hasDerivAt_BA_xStar",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
       "details": [
         "Real.sqrt"
       ],
@@ -841,6 +880,11 @@
       "statement_sha256": "93446fa69dc3a15758a529162487f02d928ce5497e84f59898b3e982b531e65d"
     },
     {
+      "name": "TripleOrFlip.T2_one",
+      "statement": "TripleOrFlip.T2 1 = 2",
+      "statement_sha256": "1f8b6ce31fb8c55c6a2ae7fb82beb64dc34ae1b7baa074e4a3b9c3b5301ff621"
+    },
+    {
       "name": "TripleOrFlip.T2_reaches_one",
       "statement": "∀ {x : ℚ}, 0 < x → ∃ (t : ℕ), TripleOrFlip.T2^[t] x = 1",
       "statement_sha256": "ef3d89a22a19904eec90a1dd138b57e62388385905ae084d3b74b3d3e8e7ec2f"
@@ -849,6 +893,11 @@
       "name": "TripleOrFlip.T2_tightness_249_499",
       "statement": "TripleOrFlip.T2 (249 / 499) = 498 / 499 ∧ TripleOrFlip.T2 (498 / 499) = 996 / 499 ∧ TripleOrFlip.height (249 / 499) = 499 ∧ TripleOrFlip.height (TripleOrFlip.T2^[2] (249 / 499)) = 996 ∧ TripleOrFlip.height (TripleOrFlip.T2^[2] (249 / 499)) = 2 * TripleOrFlip.height (249 / 499) - 2",
       "statement_sha256": "6d5253ec47f25ba96c87ddfee976025aac08928026ad455139e1f4fead1a3716"
+    },
+    {
+      "name": "TripleOrFlip.T2_two",
+      "statement": "TripleOrFlip.T2 2 = 1",
+      "statement_sha256": "eff3b791a84dd3631ac1d15487754663c8418eb5ca51aba80f3262a684970f61"
     },
     {
       "name": "TripleOrFlip.T2_two_cycle_closes",
@@ -886,14 +935,39 @@
       "statement_sha256": "be6680d993547a76db2f2288cfc3cba3e659230c272a92538ea03d4bba2f84cd"
     },
     {
+      "name": "TripleOrFlip.T_half",
+      "statement": "TripleOrFlip.T (1 / 2) = 3 / 2",
+      "statement_sha256": "dee3945c788abc256e1459bd18aca98ac6b24b39bae2e0026c1716cef613036a"
+    },
+    {
       "name": "TripleOrFlip.T_no_fixed_point",
       "statement": "∀ {x : ℚ}, 0 < x → TripleOrFlip.T x ≠ x",
       "statement_sha256": "2bf82c6f43e205f1fb2c5c3dbb24951b51f33c133ca675249492f7197e9b7cb3"
     },
     {
+      "name": "TripleOrFlip.T_one",
+      "statement": "TripleOrFlip.T 1 = 3",
+      "statement_sha256": "303e03b6fcc6c71b9a375fe227acd1277045bce8e5de496cf9025652abb8ba38"
+    },
+    {
       "name": "TripleOrFlip.T_real_two_cycle_xStar",
       "statement": "TripleOrFlip.T_real^[2] TripleOrFlip.xStar = TripleOrFlip.xStar",
       "statement_sha256": "156aaeb26783369be104b34cd8ea9444f5f86cad240197c8137ebdfd2ed6d332"
+    },
+    {
+      "name": "TripleOrFlip.T_three",
+      "statement": "TripleOrFlip.T 3 = 1 / 2",
+      "statement_sha256": "adea69324bb5367b8f13d9a6a2a3a4858ad37d347b931ab72a67accdfcf2ec6f"
+    },
+    {
+      "name": "TripleOrFlip.T_three_halves",
+      "statement": "TripleOrFlip.T (3 / 2) = 2",
+      "statement_sha256": "3b7642be866896fbe006077d393bfc2c96198a72559f93b1abbd0a213f6db831"
+    },
+    {
+      "name": "TripleOrFlip.T_two",
+      "statement": "TripleOrFlip.T 2 = 1",
+      "statement_sha256": "f5be15333087825d6cdd13a4fdbe5a26966d8b54660a4de1a52fcffcb1b226f8"
     },
     {
       "name": "TripleOrFlip.Tk_pos",
@@ -979,6 +1053,11 @@
       "statement_sha256": "6073bf8584815535f834314a64e07401707ad04fb1290a384609722b3d0f1af7"
     },
     {
+      "name": "TripleOrFlip.hasDerivAt_BA_xStar_lt_neg_one",
+      "statement": "HasDerivAt (fun (x : ℝ) => TripleOrFlip.B_real (TripleOrFlip.A_real x)) (-(7 + √13) / 6) TripleOrFlip.xStar ∧ -(7 + √13) / 6 < -1",
+      "statement_sha256": "822eb7f24a5c656fa40412932783e98339a2f94cc2d3e2776fb24c45a51b56cc"
+    },
+    {
       "cast_targets": [
         "Int.cast : ℤ → ℚ"
       ],
@@ -1040,6 +1119,11 @@
       "name": "TripleOrFlip.mut2_extra_26_cycle_25_41",
       "statement": "TripleOrFlip.mut2^[2] (25 / 41) = 41 / 68 ∧ TripleOrFlip.mut2^[26] (41 / 68) = 41 / 68 ∧ TripleOrFlip.mut2^[18] (41 / 68) = 28 / 327 ∧ (∀ (t : ℕ), 28 / 327 ≤ TripleOrFlip.mut2^[t] (41 / 68)) ∧ ∀ (t : ℕ), TripleOrFlip.mut2^[t] (25 / 41) ≠ 1",
       "statement_sha256": "eb05d9ffe178152b609cb5e20b1431ffe70c0268b2d040df3a7e8564e09da27a"
+    },
+    {
+      "name": "TripleOrFlip.no_one_circuit_cycle",
+      "statement": "∀ {x : ℚ} {m n : ℕ}, 1 ≤ m → 1 ≤ n → TripleOrFlip.T^[m + n] x = x → (∀ i < m, TripleOrFlip.T^[i] x ≤ 1) → (∀ j < n, 1 < TripleOrFlip.T^[m + j] x) → False",
+      "statement_sha256": "a1b25bd1da62f914ff6c75f48134bb12eca56dbcbc2bc7f325c8a04005949a6f"
     },
     {
       "name": "TripleOrFlip.no_rat_fixed_point_Bn_Am",
@@ -1126,6 +1210,11 @@
       "name": "TripleOrFlip.worked_orbit_5",
       "statement": "TripleOrFlip.T^[17] 5 = 1 ∧ (∀ i ≤ 17, TripleOrFlip.height (TripleOrFlip.T^[i] 5) ≤ 24) ∧ TripleOrFlip.height (TripleOrFlip.T^[11] 5) = 24 ∧ {i ∈ Finset.range 17 | TripleOrFlip.T^[i] 5 ≤ 1 ∧ 3 ∣ (TripleOrFlip.T^[i] 5).den}.card = 2",
       "statement_sha256": "117ce2a954a3416892fc4fd5e3f718d6d23f6b84de7f4818d846cec240969a9f"
+    },
+    {
+      "name": "TripleOrFlip.xStar_real_two_cycle",
+      "statement": "0 < TripleOrFlip.xStar ∧ TripleOrFlip.xStar < 1 ∧ 1 < 3 * TripleOrFlip.xStar ∧ TripleOrFlip.T_real TripleOrFlip.xStar = 3 * TripleOrFlip.xStar ∧ TripleOrFlip.T_real (3 * TripleOrFlip.xStar) = TripleOrFlip.xStar",
+      "statement_sha256": "9d462f8ae180023cd4908504df5c85b4256f9602b4dff30d7fe6376cba13f48a"
     }
   ]
 }

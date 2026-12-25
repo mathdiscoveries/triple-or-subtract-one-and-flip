@@ -8,7 +8,10 @@ module
 public import TripleOrFlip.Basic
 public import TripleOrFlip.FlipDescent
 
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.Ring
 
 /-!
 # Theorem 3: Complete Global Convergence and Height Bound for `T_2`
